@@ -1578,7 +1578,10 @@ SIDEBAR_BACKDROP_CORE_JS = """
     var win = ctx.win;
     if (!doc || !win) return;
 
-    if (window.frameElement) {
+    // Only hide our OWN helper iframe (components.html fallback). When this script is
+    // injected directly via st.html, window.frameElement is the iframe Streamlit Cloud
+    // wraps the whole app in; hiding that blanks the entire page.
+    if (window.__FINDOCS_IN_HELPER_IFRAME__ && window.frameElement) {
         window.frameElement.style.cssText = 'position:absolute!important;width:0!important;height:0!important;opacity:0!important;pointer-events:none!important;border:none!important;';
         if (window.frameElement.parentElement) {
             window.frameElement.parentElement.style.cssText = 'height:0!important;min-height:0!important;margin:0!important;padding:0!important;display:none!important;';
@@ -1588,16 +1591,21 @@ SIDEBAR_BACKDROP_CORE_JS = """
     function findCollapseButton() {
         return doc.querySelector('[data-testid="stSidebarCollapseButton"] button') ||
                doc.querySelector('[data-testid="stSidebarCollapseButton"]') ||
-               doc.querySelector('button[aria-label="Close sidebar"]') ||
-               doc.querySelector('[data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"]') ||
-               doc.querySelector('[data-testid="stSidebar"] button');
+               doc.querySelector('button[aria-label="Close sidebar"]');
+    }
+
+    function isSidebarOpen() {
+        var sidebar = doc.querySelector('[data-testid="stSidebar"]');
+        return !!sidebar && sidebar.getAttribute('aria-expanded') === 'true';
     }
 
     function doClose() {
-        var btn = findCollapseButton();
-        if (btn) {
-            btn.click();
-            btn.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: win }));
+        // The collapse button TOGGLES the sidebar. Several events (pointerdown, click)
+        // fire for one user click, so only press it while the sidebar is open and only
+        // once; otherwise it closes and immediately re-opens.
+        if (isSidebarOpen()) {
+            var btn = findCollapseButton();
+            if (btn) btn.click();
         }
         var bd = doc.getElementById('st-sidebar-backdrop');
         if (bd) {
@@ -1612,6 +1620,9 @@ SIDEBAR_BACKDROP_CORE_JS = """
         doc.removeEventListener('click', win._finDocsAutoClose, true);
         if (win._finDocsInterval) clearInterval(win._finDocsInterval);
     }
+
+    // Page body may not exist yet (script can run in <head>); nothing to attach to.
+    if (!doc.body) return;
 
     var bd = doc.getElementById('st-sidebar-backdrop');
     if (!bd) {
@@ -1676,6 +1687,7 @@ SIDEBAR_BACKDROP_CORE_JS = """
 
 SIDEBAR_BACKDROP_SCRIPT = f"""
 <script>
+window.__FINDOCS_IN_HELPER_IFRAME__ = true;
 {SIDEBAR_BACKDROP_CORE_JS}
 </script>
 """
