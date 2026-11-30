@@ -155,7 +155,7 @@ def build_page_context(results: list, live_table):
 
         full_page_map[sp] = page_excerpt
 
-        dir_info = get_unified_directive_for_page(item['page'], item['source']) if 'unified' in item['source'].lower() else None
+        dir_info = get_unified_directive_for_page(item['page'], item['source'], table=live_table) if 'unified' in item['source'].lower() else None
         dir_tag = f" | {dir_info[1]}" if dir_info else ""
         full_page_context.append(f"\n[कागजात: {item['source']} | पृष्ठ: {item['page']}{dir_tag}]:\n{page_excerpt}\n")
         total_chars += len(page_excerpt)

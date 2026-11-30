@@ -7,7 +7,8 @@ import re
 from core.lexicon import extract_meaningful_keywords, BANKING_DOMAIN_LEXICON, normalize_devanagari
 from core.preeti import decode_preeti_text
 from core.llm import MODELS_TO_TRY
-from core.routing import extract_target_directive_number, get_directive_ranges_for_pdf
+from core.routing import (extract_target_directive_number, get_directive_ranges_for_pdf,
+                          get_directive_for_page, get_directive_title, to_devanagari_digits)
 
 _TRANSLATION_CACHE = {}
 
@@ -651,6 +652,8 @@ def is_polysemous_cross_category(query: str) -> bool:
     clean_q = query.strip()
     return any(re.search(pat, clean_q, re.IGNORECASE) for pat in POLYSEMOUS_CROSS_DIRECTIVE_PATTERNS)
 
+# Curated cards for two very common bare topics. Kept until dynamic topic cards match their quality
+# (see tests/run_eval.py behaviour checks); every other card is built from the documents.
 BROAD_TOPICS = {
     "kyc": {
         "pattern": r'^(?:kyc|cdd|केवाईसी|ग्राहक\s*पहिचान|kyc\s*(?:rules?|guidelines?|information)|ग्राहक\s*पहिचान\s*(?:सम्बन्धी|बारेमा|व्यवस्था))(?:\s*\?*)?$',
@@ -676,30 +679,6 @@ BROAD_TOPICS = {
     }
 }
 
-UNIFIED_DIRECTIVE_CHAPTERS = {
-    1: {"name": "पुँजी कोष तथा जोखिम भारित सम्पत्ति (Capital Adequacy - CAR)", "short": "पुँजी कोष (CAR)", "keywords": ["पुँजी कोष", "capital adequacy", "risk weight", "जोखिम भारित", "tier 1", "tier 2", "प्राथमिक पुँजी", "पूरक पुँजी", "car"]},
-    2: {"name": "कर्जा वर्गीकरण तथा नोक्सानी व्यवस्था (Loan Classification & Provisioning)", "short": "कर्जा वर्गीकरण तथा नोक्सानी", "keywords": ["कर्जा वर्गीकरण", "npl", "खराब कर्जा", "loan loss", "नोक्सानी व्यवस्था", "सूक्ष्म निगरानी", "भाखा नाघेको", "पेनाल ब्याज", "penal interest", "पुनरतालिकीकरण"]},
-    3: {"name": "एकल ग्राहक कर्जा सीमा तथा सञ्चालक कर्जा (Single Obligor Limit)", "short": "एकल ग्राहक कर्जा सीमा (SOL)", "keywords": ["एकल ग्राहक", "single obligor", "sol", "सञ्चालक कर्जा", "पदाधिकारी कर्जा", "कन्सोर्टियम", "सह-वित्तीयकरण"]},
-    4: {"name": "लेखा नीति तथा वित्तीय विवरण (Accounting Policies & Reporting)", "short": "लेखा नीति तथा वित्तीय विवरण", "keywords": ["लेखा नीति", "accounting", "nfrs", "वित्तीय विवरण", "नाफा नोक्सान", "वासलात"]},
-    5: {"name": "जोखिम व्यवस्थापन मार्गदर्शन (Risk Management)", "short": "जोखिम व्यवस्थापन मार्गदर्शन", "keywords": ["जोखिम व्यवस्थापन", "risk management", "credit risk", "market risk", "operational risk", "तरलता जोखिम"]},
-    6: {"name": "संस्थागत सुशासन तथा सञ्चालक योग्यता (Corporate Governance)", "short": "संस्थागत सुशासन तथा योग्यता", "keywords": ["संस्थागत सुशासन", "corporate governance", "सञ्चालकको योग्यता", "कार्यकारी प्रमुख", "ceo", "स्वतन्त्र सञ्चालक", "सञ्चालक समिति"]},
-    7: {"name": "वैधानिक तरलता तथा अनिवार्य नगद (SLR & CRR)", "short": "वैधानिक तरलता (SLR) र अनिवार्य नगद (CRR)", "keywords": ["वैधानिक तरलता", "slr", "अनिवार्य नगद", "crr", "तरलता अनुपात", "liquidity"]},
-    8: {"name": "सेयर तथा धितोपत्र लगानी (Investment in Shares & Securities)", "short": "सेयर तथा धितोपत्र लगानी सीमा", "keywords": ["सेयर लगानी", "धितोपत्र", "securities", "शेयर", "shares", "डिबेन्चर", "म्युचुअल फण्ड", "लगानी सीमा"]},
-    9: {"name": "तथ्याङ्क तथा वित्तीय विवरण पेश गर्ने (Statistical Returns)", "short": "तथ्याङ्क तथा विवरण पेश गर्ने", "keywords": ["तथ्याङ्क", "विवरण पेश", "reporting", "returns", "राष्ट्र बैंकमा पठाउने"]},
-    10: {"name": "गैर-बैंकिङ सम्पत्ति तथा शाखा (NBA & Branch Operations)", "short": "गैर-बैंकिङ सम्पत्ति (NBA) र शाखा", "keywords": ["गैर-बैंकिङ सम्पत्ति", "nba", "शाखा कार्यालय", "शाखा खोल्ने", "लिलाम", "सकार"]},
-    11: {"name": "सञ्चालकको बैठक भत्ता तथा सुविधा (Board Remuneration & Facilities)", "short": "सञ्चालकको बैठक भत्ता तथा सुविधा", "keywords": ["बैठक भत्ता", "meeting fee", "सञ्चालकको भत्ता", "सञ्चालक सुविधा", "भ्रमण भत्ता"]},
-    12: {"name": "कर्जा सूचना तथा कालोसूची (Credit Information & Blacklisting)", "short": "कर्जा सूचना तथा कालोसूची", "keywords": ["कर्जा सूचना", "कालोसूची", "blacklist", "cib", "कालोसूची फुकुवा", "कर्जा अपलेखन"]},
-    13: {"name": "वित्तीय ग्राहक संरक्षण तथा गुनासो सुनुवाइ (Consumer Protection)", "short": "ग्राहक संरक्षण तथा गुनासो सुनुवाइ", "keywords": ["ग्राहक संरक्षण", "consumer protection", "गुनासो सुनुवाइ", "grievance"]},
-    14: {"name": "शाखाविहीन बैंकिङ तथा निक्षेप परिचालन (Branchless Banking & Deposits)", "short": "शाखाविहीन बैंकिङ तथा निक्षेप", "keywords": ["शाखाविहीन", "branchless", "निक्षेप खाता", "deposit", "बचत खाता", "मुद्दती निक्षेप", "ब्याज गणना"]},
-    15: {"name": "ब्याजदर, स्प्रेड दर तथा सेवा शुल्क (Interest Rates, Spread & Fees)", "short": "ब्याजदर, स्प्रेड दर तथा सेवा शुल्क", "keywords": ["ब्याजदर", "interest rate", "आधार दर", "base rate", "स्प्रेड दर", "spread", "सेवा शुल्क", "prepayment fee", "प्रिमियम"]},
-    16: {"name": "वित्तीय साक्षरता (Financial Literacy)", "short": "वित्तीय साक्षरता", "keywords": ["वित्तीय साक्षरता", "financial literacy", "सचेतना"]},
-    17: {"name": "विपन्न वर्ग कर्जा (Deprived Sector Lending)", "short": "विपन्न वर्ग कर्जा", "keywords": ["विपन्न वर्ग", "deprived sector", "घ वर्ग", "लघुवित्त", "microfinance"]},
-    18: {"name": "कर्मचारी सेवा सर्त तथा सुविधा (Employee Bylaws & Facilities)", "short": "कर्मचारी सेवा सर्त तथा सुविधा", "keywords": ["कर्मचारी सेवा", "कर्मचारी सुविधा", "तालिम", "बोनस", "कर्मचारी सापटी"]},
-    19: {"name": "सम्पत्ति शुद्धीकरण तथा ग्राहक पहिचान (AML/CFT & KYC)", "short": "सम्पत्ति शुद्धीकरण (AML) तथा KYC", "keywords": ["सम्पत्ति शुद्धीकरण", "aml", "kyc", "ग्राहक पहिचान", "cdd", "pep", "उच्च जोखिम"]},
-    20: {"name": "वित्तीय मध्यस्थता तथा एजेन्सी (Agent Operations)", "short": "वित्तीय मध्यस्थता तथा एजेन्सी", "keywords": ["वित्तीय मध्यस्थता", "एजेन्ट", "व्यावसायिक प्रतिनिधि"]},
-    21: {"name": "अन्य विविध व्यवस्था (Miscellaneous)", "short": "विविध व्यवस्था", "keywords": ["विविध व्यवस्था", "miscellaneous"]}
-}
-
 VERIFIED_SUGGESTION_PROMPTS = [
     {"label": "व्यक्तिगत आवासीय घर कर्जाको अधिकतम सीमा र LTV कति हो?", "query": "व्यक्तिगत आवासीय घर कर्जाको अधिकतम सीमा कति हो?"},
     {"label": "एकल ग्राहक कर्जा सीमा (Single Obligor Limit - SOL) कति प्रतिशत छ?", "query": "एकल ग्राहक कर्जा सीमा Single Obligor Limit कति प्रतिशत तोकिएको छ?"},
@@ -710,7 +689,7 @@ VERIFIED_SUGGESTION_PROMPTS = [
 ]
 
 UNCLEAR_QUERY_PATTERNS = [
-    r'^(?:hi|hello|hey|namaste|नमस्ते|नमस्कार|प्रणाम)(?:\s|$|[?,.!])',
+    r'^(?:hi|hello|hey|namaste|नमस्ते|नमस्कार|प्रणाम|help|मद्दत|सहयोग)(?:\s|$|[?,.!])',
     r'^(?:what|tell me|explain|how|why|can you|कस्तो|के|किन|कसरी|भन्नुस्|जानकारी)\s*[\?\.]*$',
     r'^(?:rule|rules|guideline|guidelines|policy|policies|limit|limits|provision|provisions|नियम|नीति|निर्देशन|व्यवस्था|सीमा)\s*[\?\.]*$'
 ]
@@ -775,39 +754,46 @@ def format_document_display_label(source_filename: str) -> str:
     clean_name = os.path.splitext(src)[0].replace('_', ' ').replace('-', ' ').title()
     return f"{clean_name}"
 
-def extract_matched_chapters_from_chunks(chunks: list) -> list:
-    """Detects which Unified Directive chapters are represented in retrieved chunks using headings and keywords."""
-    chapter_scores = {}
-    nep_map = {'०':'0','१':'1','२':'2','३':'3','४':'4','५':'5','६':'6','७':'7','८':'8','९':'9'}
+def extract_matched_chapters_from_chunks(chunks: list, table=None) -> list:
+    """
+    Which Unified Directive chapters the retrieved chunks come from, decided by each chunk's page
+    (directive page ranges and schedule ownership are read from the PDF itself, so this follows
+    whatever numbering the current document uses). Titles are the directive's own heading.
+
+    Returns [(directive_no, title, number_of_chunks)] for chapters with at least 2 chunks.
+    """
+    counts = {}
+    title_source = {}
     for c in chunks:
-        text = c.get('text', '')
-        m = re.search(r'निर्देशन\s*नं\.?\s*([०-९0-9]+)', text)
-        if m:
-            num_str = "".join(nep_map.get(ch, ch) for ch in m.group(1))
-            try:
-                num = int(num_str)
-                if num in UNIFIED_DIRECTIVE_CHAPTERS:
-                    chapter_scores[num] = chapter_scores.get(num, 0) + 5
-            except Exception:
-                pass
-        t_lower = text.lower()
-        for ch_num, ch_data in UNIFIED_DIRECTIVE_CHAPTERS.items():
-            matches = sum(1 for kw in ch_data["keywords"] if kw.lower() in t_lower)
-            if matches > 0:
-                chapter_scores[ch_num] = chapter_scores.get(ch_num, 0) + matches
+        src = c.get('source', '')
+        if 'unified' not in src.lower():
+            continue
+        found = get_directive_for_page(c.get('page'), src)
+        if not found:
+            continue
+        num = found[0]
+        counts[num] = counts.get(num, 0) + 1
+        title_source.setdefault(num, src)
 
-    sorted_chapters = sorted(chapter_scores.items(), key=lambda x: x[1], reverse=True)
-    return [(num, UNIFIED_DIRECTIVE_CHAPTERS[num]["short"], score) for num, score in sorted_chapters if score >= 2]
+    out = []
+    for num, n in sorted(counts.items(), key=lambda x: x[1], reverse=True):
+        if n < 2:
+            continue
+        title = get_directive_title(title_source[num], num, table) or f"निर्देशन नं. {to_devanagari_digits(num)}"
+        out.append((num, title, n))
+    return out
 
-def detect_query_disambiguation(query: str, retrieved_chunks: list, selected_cat: str = "all") -> tuple[bool, dict | None]:
+def detect_query_disambiguation(query: str, retrieved_chunks: list, selected_cat: str = "all", table=None) -> tuple[bool, dict | None]:
     """
     Intelligently determines whether a query is broad/ambiguous across directives or sub-topics
     using Option B: Dynamic Document & Chapter Clustering with Dominance Safeguards.
     1. Specificity Fast-Track (Safe, zero regression)
     2. Low-Confidence Suggestion (Did you mean?)
-    3. Broad Topic & Dynamic Multi-Document Clustering (1-Click Combined Category + Chapter)
+    3. Dynamic Multi-Document Clustering (1-Click Combined Category + Chapter)
     4. Intra-Document Chapter Disambiguation (Single Document / Multi-Chapter Split)
-    Runs 100% locally in Python (0 Groq tokens, < 1ms latency).
+    Chapter options are built from the directives the retrieved pages actually belong to, with the
+    titles printed in the PDF (no fixed topic lists). `table` is used to read those titles.
+    Runs 100% locally in Python (0 Groq tokens).
     """
     clean_q = query.strip()
     words = clean_q.split()
@@ -894,12 +880,12 @@ def detect_query_disambiguation(query: str, retrieved_chunks: list, selected_cat
             # Add Unified Directives - Extract specific chapters directly from the document
             unified_chunks = cat_chunks.get('unified', [])
             if unified_chunks:
-                matched_chapters = extract_matched_chapters_from_chunks(unified_chunks)
+                matched_chapters = extract_matched_chapters_from_chunks(unified_chunks, table)
                 if matched_chapters:
                     slots = max(1, 4 - len(combined_options))
                     for ch_num, ch_name, _ in matched_chapters[:slots]:
                         combined_options.append({
-                            "label": f"एकीकृत निर्देशन (अध्याय {ch_num}): {ch_name}",
+                            "label": f"एकीकृत निर्देशन (निर्देशन नं. {to_devanagari_digits(ch_num)}): {ch_name}",
                             "category": "unified",
                             "query": f"{clean_q} निर्देशन नं. {ch_num}"
                         })
@@ -921,8 +907,8 @@ def detect_query_disambiguation(query: str, retrieved_chunks: list, selected_cat
     # Step 4: Dynamic Intra-Document Chapter Disambiguation (Single Document / Multi-Chapter Split)
     if is_poly or len(words) <= 2:
         top_slice = retrieved_chunks[:8]
-        matched_chapters = extract_matched_chapters_from_chunks(top_slice)
-        
+        matched_chapters = extract_matched_chapters_from_chunks(top_slice, table)
+
         # Valid candidate chapters with score >= 2
         valid_chapters = [(num, name, score) for num, name, score in matched_chapters if score >= 2]
         if len(valid_chapters) >= 2:
@@ -935,7 +921,7 @@ def detect_query_disambiguation(query: str, retrieved_chunks: list, selected_cat
                 chapter_options = []
                 for num, name, _ in valid_chapters[:4]:
                     chapter_options.append({
-                        "label": f"एकीकृत निर्देशन (अध्याय {num}): {name}",
+                        "label": f"एकीकृत निर्देशन (निर्देशन नं. {to_devanagari_digits(num)}): {name}",
                         "category": "unified",
                         "query": f"{clean_q} निर्देशन नं. {num}"
                     })

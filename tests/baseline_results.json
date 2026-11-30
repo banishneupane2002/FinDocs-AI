@@ -24,7 +24,7 @@
      37
     ]
    ],
-   "ctx_chars": 10878
+   "ctx_chars": 10915
   },
   {
    "family": "LTV_FHB",
@@ -50,7 +50,7 @@
      37
     ]
    ],
-   "ctx_chars": 10821
+   "ctx_chars": 10897
   },
   {
    "family": "LTV_FHB",
@@ -76,7 +76,7 @@
      37
     ]
    ],
-   "ctx_chars": 9799
+   "ctx_chars": 9883
   },
   {
    "family": "LTV_FHB",
@@ -102,7 +102,7 @@
      25
     ]
    ],
-   "ctx_chars": 10939
+   "ctx_chars": 10936
   },
   {
    "family": "LTV_FHB",
@@ -128,7 +128,7 @@
      392
     ]
    ],
-   "ctx_chars": 9753
+   "ctx_chars": 9845
   },
   {
    "family": "LTV_RE",
@@ -154,7 +154,7 @@
      37
     ]
    ],
-   "ctx_chars": 9799
+   "ctx_chars": 9883
   },
   {
    "family": "LTV_RE",
@@ -180,7 +180,7 @@
      392
     ]
    ],
-   "ctx_chars": 10854
+   "ctx_chars": 10907
   },
   {
    "family": "LTV_RE",
@@ -206,7 +206,7 @@
      37
     ]
    ],
-   "ctx_chars": 10900
+   "ctx_chars": 10945
   },
   {
    "family": "SOL",
@@ -232,7 +232,7 @@
      34
     ]
    ],
-   "ctx_chars": 10776
+   "ctx_chars": 10837
   },
   {
    "family": "SOL",
@@ -258,7 +258,7 @@
      34
     ]
    ],
-   "ctx_chars": 10776
+   "ctx_chars": 10837
   },
   {
    "family": "SOL",
@@ -284,7 +284,7 @@
      33
     ]
    ],
-   "ctx_chars": 10837
+   "ctx_chars": 10913
   },
   {
    "family": "SOL",
@@ -314,7 +314,7 @@
      83
     ]
    ],
-   "ctx_chars": 9929
+   "ctx_chars": 10087
   },
   {
    "family": "SOL",
@@ -340,7 +340,7 @@
      16
     ]
    ],
-   "ctx_chars": 9195
+   "ctx_chars": 9239
   },
   {
    "family": "CRR",
@@ -366,7 +366,7 @@
      62
     ]
    ],
-   "ctx_chars": 10002
+   "ctx_chars": 10041
   },
   {
    "family": "CRR",
@@ -392,7 +392,7 @@
      414
     ]
    ],
-   "ctx_chars": 10464
+   "ctx_chars": 10489
   },
   {
    "family": "CRR",
@@ -418,7 +418,7 @@
      115
     ]
    ],
-   "ctx_chars": 10083
+   "ctx_chars": 10089
   },
   {
    "family": "CRR",
@@ -444,7 +444,7 @@
      368
     ]
    ],
-   "ctx_chars": 10751
+   "ctx_chars": 10901
   },
   {
    "family": "SLR",
@@ -470,7 +470,7 @@
      117
     ]
    ],
-   "ctx_chars": 9812
+   "ctx_chars": 9828
   },
   {
    "family": "SLR",
@@ -496,7 +496,7 @@
      117
     ]
    ],
-   "ctx_chars": 10514
+   "ctx_chars": 10564
   },
   {
    "family": "SLR",
@@ -522,7 +522,7 @@
      85
     ]
    ],
-   "ctx_chars": 9550
+   "ctx_chars": 9523
   },
   {
    "family": "WALLET",
@@ -552,7 +552,7 @@
      282
     ]
    ],
-   "ctx_chars": 9747
+   "ctx_chars": 9805
   },
   {
    "family": "WALLET",
@@ -604,7 +604,7 @@
      4
     ]
    ],
-   "ctx_chars": 9944
+   "ctx_chars": 9938
   },
   {
    "family": "OVERNIGHT",
@@ -630,7 +630,7 @@
      21
     ]
    ],
-   "ctx_chars": 8490
+   "ctx_chars": 8508
   },
   {
    "family": "OVERNIGHT",
@@ -660,7 +660,7 @@
      368
     ]
    ],
-   "ctx_chars": 6589
+   "ctx_chars": 6657
   },
   {
    "family": "IBFT",
@@ -690,7 +690,7 @@
      175
     ]
    ],
-   "ctx_chars": 8547
+   "ctx_chars": 8555
   },
   {
    "family": "IBFT",
@@ -716,7 +716,7 @@
      24
     ]
    ],
-   "ctx_chars": 9244
+   "ctx_chars": 9320
   },
   {
    "family": "CCTV",
@@ -746,7 +746,7 @@
      425
     ]
    ],
-   "ctx_chars": 10394
+   "ctx_chars": 10491
   },
   {
    "family": "CCTV",
@@ -776,7 +776,7 @@
      416
     ]
    ],
-   "ctx_chars": 7503
+   "ctx_chars": 7561
   },
   {
    "family": "TTR",
@@ -802,7 +802,7 @@
      37
     ]
    ],
-   "ctx_chars": 9216
+   "ctx_chars": 9315
   },
   {
    "family": "TTR",
@@ -841,7 +841,7 @@
      47
     ]
    ],
-   "ctx_chars": 6548
+   "ctx_chars": 6573
   },
   {
    "family": "ATM_2082",
@@ -871,7 +871,7 @@
      372
     ]
    ],
-   "ctx_chars": 8911
+   "ctx_chars": 8986
   },
   {
    "family": "ATM_2082",
@@ -901,7 +901,7 @@
      45
     ]
    ],
-   "ctx_chars": 8916
+   "ctx_chars": 9013
   },
   {
    "family": "NPL_FC24",
@@ -1043,7 +1043,7 @@
      80
     ]
    ],
-   "ctx_chars": 9187
+   "ctx_chars": 9323
   },
   {
    "family": "DIR_LOAN",
@@ -1069,7 +1069,7 @@
      36
     ]
    ],
-   "ctx_chars": 10871
+   "ctx_chars": 10934
   },
   {
    "family": "DIR_LOAN",
@@ -1095,7 +1095,7 @@
      57
     ]
    ],
-   "ctx_chars": 9574
+   "ctx_chars": 9524
   },
   {
    "family": "NBL",
@@ -1121,7 +1121,7 @@
      11
     ]
    ],
-   "ctx_chars": 10712
+   "ctx_chars": 10799
   },
   {
    "family": "SOL_2080",
@@ -1173,7 +1173,7 @@
      34
     ]
    ],
-   "ctx_chars": 10776
+   "ctx_chars": 10837
   },
   {
    "family": "CRR",
@@ -1199,7 +1199,7 @@
      117
     ]
    ],
-   "ctx_chars": 9812
+   "ctx_chars": 9828
   }
  ],
  "behaviour": [
@@ -1214,6 +1214,7 @@
     "सवारी साधन कर्जा (Auto / Vehicle Loan) LTV सीमा",
     "कर्जा नोक्सानी व्यवस्था तथा वर्गीकरण (NPL & Loan Loss Provision)"
    ],
+   "option_checks": [],
    "pages": []
   },
   {
@@ -1227,19 +1228,30 @@
     "ग्राहक विवरण आवधिक अद्यावधिक (Periodic Updating) गर्ने समयसीमा",
     "विद्युतीय ग्राहक पहिचान (e-KYC / Video KYC)"
    ],
+   "option_checks": [],
    "pages": []
   },
   {
    "q": "fees",
    "expect": "card",
-   "got": "card",
-   "card_type": "intra_chapter",
-   "options": [
-    "एकीकृत निर्देशन (अध्याय 1): पुँजी कोष (CAR)",
-    "एकीकृत निर्देशन (अध्याय 15): ब्याजदर, स्प्रेड दर तथा सेवा शुल्क",
-    "एकीकृत निर्देशन (अध्याय 8): सेयर तथा धितोपत्र लगानी सीमा"
-   ],
-   "pages": []
+   "got": "answer",
+   "card_type": null,
+   "options": [],
+   "option_checks": [],
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     374
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     340
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     341
+    ]
+   ]
   },
   {
    "q": "deposit",
@@ -1248,7 +1260,14 @@
    "card_type": "cross_category",
    "options": [
     "भुक्तानी प्रणाली निर्देशन (Payment Directives - वालेट, QR तथा कार्ड)",
-    "एकीकृत निर्देशन (अध्याय 19): सम्पत्ति शुद्धीकरण (AML) तथा KYC"
+    "एकीकृत निर्देशन (निर्देशन नं. २१): विविध व्यवस्था"
+   ],
+   "option_checks": [
+    {
+     "option": "एकीकृत निर्देशन (निर्देशन नं. २१): विविध व्यवस्था",
+     "directive": 21,
+     "pages_in_directive": "4/4"
+    }
    ],
    "pages": []
   },
@@ -1263,6 +1282,7 @@
     "Finance Companies को लागि Minimum CRR र SLR कति छ?",
     "गैर-बैंकिङ सम्पत्ति (NBA) कति वर्षभित्र बिक्री गर्नुपर्छ?"
    ],
+   "option_checks": [],
    "pages": []
   },
   {
@@ -1276,17 +1296,21 @@
     "Finance Companies को लागि Minimum CRR र SLR कति छ?",
     "गैर-बैंकिङ सम्पत्ति (NBA) कति वर्षभित्र बिक्री गर्नुपर्छ?"
    ],
+   "option_checks": [],
    "pages": []
   },
   {
    "q": "help",
    "expect": "card",
    "got": "card",
-   "card_type": "cross_category",
+   "card_type": "suggestion",
    "options": [
-    "भुक्तानी प्रणाली निर्देशन (Payment Directives - वालेट, QR तथा कार्ड)",
-    "एकीकृत निर्देशन (Unified Directives - बैंकिङ तथा कर्जा कारोबार)"
+    "व्यक्तिगत आवासीय घर कर्जाको अधिकतम सीमा र LTV कति हो?",
+    "एकल ग्राहक कर्जा सीमा (Single Obligor Limit - SOL) कति प्रतिशत छ?",
+    "Finance Companies को लागि Minimum CRR र SLR कति छ?",
+    "गैर-बैंकिङ सम्पत्ति (NBA) कति वर्षभित्र बिक्री गर्नुपर्छ?"
    ],
+   "option_checks": [],
    "pages": []
   },
   {
@@ -1295,6 +1319,7 @@
    "got": "answer",
    "card_type": null,
    "options": [],
+   "option_checks": [],
    "pages": [
     [
      "Unified_directive_2082.pdf",
@@ -1316,6 +1341,7 @@
    "got": "answer",
    "card_type": null,
    "options": [],
+   "option_checks": [],
    "pages": [
     [
      "Unified_directive_2082.pdf",
@@ -1337,6 +1363,7 @@
    "got": "answer",
    "card_type": null,
    "options": [],
+   "option_checks": [],
    "pages": [
     [
      "Unified_directive_2082.pdf",
@@ -1358,6 +1385,7 @@
    "got": "answer",
    "card_type": null,
    "options": [],
+   "option_checks": [],
    "pages": [
     [
      "directive_2082.pdf",
@@ -1379,6 +1407,7 @@
    "got": "answer",
    "card_type": null,
    "options": [],
+   "option_checks": [],
    "pages": [
     [
      "Unified_directive_2082.pdf",
@@ -1400,6 +1429,7 @@
    "got": "answer",
    "card_type": null,
    "options": [],
+   "option_checks": [],
    "pages": [
     [
      "Unified_directive_2082.pdf",

@@ -30,6 +30,7 @@ import lancedb
 from sentence_transformers import SentenceTransformer
 from core import build_document_year_map, hybrid_search, detect_query_disambiguation
 from core.context import route_query, interleave_multi_year, build_page_context
+from core.routing import get_directive_for_page
 from eval_cases import FAMILIES, CASES, BEHAVIOUR
 
 BASELINE = os.path.join(ROOT, "tests", "baseline_results.json")
@@ -44,7 +45,7 @@ def build_context(question):
     """Same sequence as app.py, with the UI defaults (all categories, all documents) and no Groq."""
     matched_years, effective_doc, _, search_query = route_query(question, doc_year_map)
     results = hybrid_search(search_query, table, model, translated_terms="", selected_doc=effective_doc, top_k=8)
-    is_amb, info = detect_query_disambiguation(question, results, selected_cat="all")
+    is_amb, info = detect_query_disambiguation(question, results, selected_cat="all", table=table)
     if is_amb and info:
         return {"card": info, "context": "", "pages": [], "results": [(r["source"], int(r["page"])) for r in results]}
     results = interleave_multi_year(results, matched_years, doc_year_map)
@@ -90,9 +91,22 @@ def main():
         r = build_context(q)
         card = r["card"]
         got = "card" if card else "answer"
+        option_checks = []
+        # Simulate clicking each chapter option: its pages must belong to the directive it names.
+        for opt in (card or {}).get("options", []):
+            m = re.search(r"निर्देशन नं\. ?([0-9]+)$", opt.get("query", ""))
+            if not m:
+                continue
+            want = int(m.group(1))
+            clicked = build_context(opt["query"])
+            owners = [get_directive_for_page(p, s) for s, p in clicked["pages"] if "unified" in s.lower()]
+            inside = sum(1 for o in owners if o and o[0] == want)
+            option_checks.append({"option": opt["label"], "directive": want,
+                                  "pages_in_directive": f"{inside}/{len(owners)}"})
         out["behaviour"].append({"q": q, "expect": expect, "got": got,
                                  "card_type": card.get("type") if card else None,
                                  "options": [o["label"] for o in card["options"]] if card else [],
+                                 "option_checks": option_checks,
                                  "pages": r["pages"][:3]})
 
     json.dump(out, open(LATEST, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
@@ -104,6 +118,8 @@ def main():
         flag = "  " if not b["expect"] or b["expect"] == b["got"] else "!!"
         extra = f"{b['card_type']}: {b['options']}" if b["card_type"] else f"pages {b['pages']}"
         print(f" {flag} [{b['got']:6s}] {b['q'][:45]:45s} {extra[:150]}")
+        for oc in b.get("option_checks", []):
+            print(f"        click -> directive {oc['directive']}: {oc['pages_in_directive']} context pages inside it | {oc['option'][:70]}")
 
     if save:
         json.dump(out, open(BASELINE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)

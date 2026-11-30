@@ -609,7 +609,7 @@ def render_assistant_page():
             results = hybrid_search(search_query, live_table, embedding_model, translated_terms=translated_terms, selected_doc=effective_doc, top_k=8)
 
             # Check if query is ambiguous or needs clarification across directives / sub-topics (0 Groq tokens)
-            is_ambiguous, disambig_info = detect_query_disambiguation(active_query, results, selected_cat=selected_cat)
+            is_ambiguous, disambig_info = detect_query_disambiguation(active_query, results, selected_cat=selected_cat, table=live_table)
             if is_ambiguous and disambig_info:
                 status_placeholder.empty()
                 st.session_state.messages.append({
