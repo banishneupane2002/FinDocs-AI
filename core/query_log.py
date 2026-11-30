@@ -71,12 +71,25 @@ def _worksheet():
     account = None
     try:
         secrets = _secrets()
+        json_text = None
         try:
             cfg = secrets.get("query_log", None) if hasattr(secrets, "get") else None
             account = secrets.get("gcp_service_account", None) if hasattr(secrets, "get") else None
+            # Easiest option: the whole downloaded JSON key pasted as one block, e.g.
+            #   gcp_service_account_json = '''{ ...paste the file here... }'''
+            json_text = secrets.get("gcp_service_account_json", None) if hasattr(secrets, "get") else None
         except Exception:   # no secrets file at all (normal when running locally)
             cfg, account = None, None
+        if json_text:
+            try:
+                account = json.loads(json_text)
+            except Exception as exc:
+                _sheet_cache["error"] = (f"gcp_service_account_json is not valid JSON ({exc}). Paste the whole key "
+                                         "file between ''' and ''' exactly as downloaded.")
+                return None
         sheet_id = cfg.get("sheet_id") if cfg else None
+        if sheet_id and "/d/" in str(sheet_id):   # accept the full sheet URL too
+            sheet_id = str(sheet_id).split("/d/", 1)[1].split("/", 1)[0]
         if not cfg and not account:
             _sheet_cache["error"] = "No Google Sheet configured (no [query_log] / [gcp_service_account] in secrets)."
             return None
@@ -89,7 +102,11 @@ def _worksheet():
         account = dict(account)
         missing = [k for k in ("type", "client_email", "private_key", "token_uri") if not account.get(k)]
         if missing:
-            _sheet_cache["error"] = f"[gcp_service_account] is missing: {', '.join(missing)}."
+            hint = (" The private key spans several lines, which the Secrets format loses unless it is in "
+                    "quotes with \\n characters. Easier: replace the whole [gcp_service_account] section with "
+                    "gcp_service_account_json = '''<paste the entire JSON key file>'''."
+                    if "private_key" in missing else "")
+            _sheet_cache["error"] = f"[gcp_service_account] is missing: {', '.join(missing)}.{hint}"
             return None
         try:
             import gspread
