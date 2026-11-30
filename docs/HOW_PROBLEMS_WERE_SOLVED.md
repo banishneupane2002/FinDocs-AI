@@ -41,7 +41,7 @@ This guide explains **every single problem faced during development**, what caus
 20. [Problem 20: The "Ghost Citation" Hallucination Bug](#problem-20-the-ghost-citation-hallucination-bug)
 21. [Problem 21: The 200-Page PDF Manual Scrolling Fatigue](#problem-21-the-200-page-pdf-manual-scrolling-fatigue)
 
-**Part 2: The Retrieval Quality Audit:** [Problems 30–39](#part-2-the-retrieval-quality-audit-problems-3039)
+**Part 2: The Retrieval Quality Audit:** [Problems 30–41](#part-2-the-retrieval-quality-audit-problems-3041)
 
 ---
 
@@ -676,7 +676,7 @@ During end-to-end user testing of regulatory queries, two critical operational i
 
 ---
 
-## Part 2: The Retrieval Quality Audit (Problems 30–39)
+## Part 2: The Retrieval Quality Audit (Problems 30–41)
 
 The fixes below came from one audit question: **when an employee asks something, does the correct answer actually reach the AI?** The AI can only answer from the pages it is given (the "context"), so a wrong or missing page means a wrong or "not found" answer, however good the AI is.
 
@@ -847,6 +847,29 @@ Two things went wrong:
 
 ---
 
+### 40. Checking the Answer Key Before Trusting It (Supervisor's 20 Questions)
+
+#### In Simple Words
+A 20-question sheet with "expected answers" was used to test the system. Before using it, every expected answer was checked against the PDFs. Only about half were right: several came from older editions (spread 5% in 2077, margin-loan Rs 15 crore in 2081), some were simply wrong (real-estate LTV "30% inside the valley" — the 2082 directive says 50% everywhere; force settlement "T+2 to T+5" — it is T+1 / T+3 / T+30), and four are not in the 12 PDFs at all (working-capital guideline, independent-director cooling period, UBO 25% from the AML Act, LC ban from the BAFIA Act). For those four, *"not found"* is the correct answer until those documents are added.
+
+#### The Technical Solution
+* Only the 14 answers confirmed in the PDFs were added to `tests/eval_cases.py`, with the sheet's exact wording. All 14 reach the AI in the real-app test.
+* Lesson: an answer key must be verified against the source, otherwise tests teach the system wrong facts.
+
+---
+
+### 41. More Typewriter Glyphs — Fixed for Reading, Not Re-indexed (Measured)
+
+#### In Simple Words
+More leftover Preeti glyphs were found: `æगÆ` for "ग" (the finance-company class, 1,193 times), `§` = ट्ट, `¥` = र्, `ª` = ङ, `¢` = द्ध, `£` = घ्, `‰` = झ्, `Ì` = न्न, and `पफ`/`पुफ` for फ/फु (`मार्पफत`, `पुफकुवा`). The rules were added to `repair_devanagari()`.
+
+#### The Technical Solution — and why the index was NOT rebuilt
+* With the database rebuilt, natural Nepali questions using these words scored the same (5 of 6 old vs new), while 2 borderline test questions dropped (the embedding model happened to like the old spelling better). Search was already coping with these glyphs.
+* So the database was restored, and the repair is used where it clearly helps: the text the **AI reads** is repaired when the context is built (it now sees *"ग" वर्गका*, *(ङ)*, *फुकुवा*), and questions are normalised the same way. Test results are unchanged (0 regressions).
+* New documents indexed from now on are stored repaired. Before a full re-index, run both test modes and compare.
+
+---
+
 ### Summary Checklist
 
 | # | Challenge Solved | Primary Module | Benefit |
@@ -890,3 +913,5 @@ Two things went wrong:
 | **37** | Off-topic cut-off; open gaps | Measured and documented | Unsafe cut-off rejected; 8 known gaps listed |
 | **38** | Groq translation outvoted the question | Recorded translations + best-phrase vote at equal weight | Real app: 38 → 44 of 49 questions answered |
 | **39** | Older copies took the current rule's place; AI claimed "no limit" | Cap 4 for current document + AI rule 7 | Real app: 47 of 52 questions answered |
+| **40** | Supervisor answer sheet partly wrong | Every expected answer verified in the PDFs | 14 verified questions added; all reach the AI |
+| **41** | More leftover Preeti glyphs | Repair applied to AI context (index unchanged after measuring) | AI reads clean text; 0 regressions |
