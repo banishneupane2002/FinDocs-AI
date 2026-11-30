@@ -101,18 +101,65 @@ PREETI_CLEAN_REPLACEMENTS = [
     ('ब्ःीरऋँत्', 'AML/CFT'),
 ]
 
+# ---------------------------------------------------------------------------------------------
+# General repair of Preeti-converter output.
+# Every rule below only rewrites letter sequences that are INVALID in Unicode Devanagari
+# (e.g. a virama followed directly by a vowel sign), so correctly spelled text is never changed.
+# ---------------------------------------------------------------------------------------------
+_CONS = r'[क-हक़-य़]़?'                 # consonant (+ optional nukta)
+_CLUSTER = rf'(?:{_CONS}्)*{_CONS}'                         # consonant cluster, e.g. ट्र, क्ष
+_MATRA = r'[ा-ौॢॣ]'                          # dependent vowel sign
+
+# "ि" typed before a conjunct lands inside it:  राष्िट्रय -> राष्ट्रिय, निष्िक्रय -> निष्क्रिय
+_I_MATRA_INSIDE_CLUSTER = re.compile(rf'्ि({_CLUSTER})')
+# Reph "र्" placed after its consonant:  पनर्ेछ -> पर्नेछ, वगर्ीकरण -> वर्गीकरण, गनर्ु -> गर्नु
+_REPH_AFTER_CLUSTER = re.compile(rf'({_CLUSTER})र्({_MATRA})')
+# Preeti half-letter + "f" (= full letter) became virama + ा/ो/ौ:  निक्ष्ोप -> निक्षेप, व्यवस्थ्ाा -> व्यवस्था
+_HALF_PLUS_F = re.compile(r'्([ाोौ])')
+_HALF_PLUS_F_MAP = {'ा': '', 'ो': 'े', 'ौ': 'ै'}
+# Clause brackets typed in Preeti: "(" became ९ and ")" became ०, e.g. ९द्द० -> (द्द) -> (२), ९घ० -> (घ).
+# Requires letters inside, so real numbers such as १९० can never match.
+_PREETI_BRACKETS = re.compile(r'(?<![०-९\d])९((?:ज्ञ|द्द|द्ध|[क-ह](?:्[क-ह])?)(?:ज्ञ|द्द|द्ध)?)०(?![०-९\d])')
+# Glyphs the converter mapped to stray characters / two-letter sequences
+_GLYPH_FIXES = [
+    ('Ë', 'ङ्ग'),          # बैंकिË -> बैंकिङ्ग
+    ('Í', 'ङ्क'),          # मूल्याÍन -> मूल्याङ्कन
+    ('त्तिफ', 'क्ति'),     # नियुत्तिफ -> नियुक्ति
+    ('त्तफ', 'क्त'),       # चुत्तफा -> चुक्ता, उपयुत्तफ -> उपयुक्त
+    ('भफ', 'झ'),          # सम्भफनु -> सम्झनु, सुभफाव -> सुझाव
+    ('ाै', 'ौ'),   # ाै -> ौ  (काठमाडाैं -> काठमाडौं)
+    ('ाे', 'ो'),   # ाे -> ो
+]
+
+
+def repair_devanagari(text: str) -> str:
+    """Fixes the systematic spelling damage left by Preeti -> Unicode conversion."""
+    if not text:
+        return text
+    for bad, good in _GLYPH_FIXES:
+        text = text.replace(bad, good)
+    text = _PREETI_BRACKETS.sub(r'(\1)', text)
+    text = _I_MATRA_INSIDE_CLUSTER.sub(lambda m: '्' + m.group(1) + 'ि', text)
+    text = _REPH_AFTER_CLUSTER.sub(lambda m: 'र्' + m.group(1) + m.group(2), text)
+    text = _HALF_PLUS_F.sub(lambda m: _HALF_PLUS_F_MAP[m.group(1)], text)
+    return text
+
+
 def decode_preeti_text(text: str) -> str:
-    """Universal Preeti font decoder and Devanagari normalizer."""
+    """Universal Preeti font decoder and Devanagari normalizer (idempotent)."""
     if not text:
         return ""
-    # 1. Section numbers and points (e.g. द्ध. -> ४., (ज्ञ) -> (१))
-    for pat, rep in PREETI_SECTION_DIGIT_MAP:
-        text = re.sub(pat, rep, text)
-    # 2. Preeti vocabulary / compound word replacements
+    # 1. Known English words typed in Preeti font (must run before the general repair,
+    #    which would otherwise alter these garbled tokens)
     for garbled, clean in PREETI_CLEAN_REPLACEMENTS:
         text = text.replace(garbled, clean)
-    # 3. Standard Devanagari spelling / ligature fixes
+    # 2. Standard Devanagari spelling / ligature fixes
     for err, fix in PREETI_LIGATURE_FIXES:
         text = text.replace(err, fix)
+    # 3. General rule-based repair of converter damage
+    text = repair_devanagari(text)
+    # 4. Section numbers and points (e.g. द्ध. -> ४., (ज्ञ) -> (१)); after step 3 restores brackets
+    for pat, rep in PREETI_SECTION_DIGIT_MAP:
+        text = re.sub(pat, rep, text)
     return text
 

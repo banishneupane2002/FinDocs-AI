@@ -12,6 +12,7 @@ except ImportError:
         fitz = None
 import lancedb
 from sentence_transformers import SentenceTransformer
+from core.preeti import decode_preeti_text
 
 # Year Detection Helpers for Preeti cover glyphs and Devanagari numerals
 PREETI_NUM_MAP = {'!': '1', '@': '2', '#': '3', '$': '4', '%': '5', '^': '6', '&': '7', '*': '8', '(': '9', ')': '0'}
@@ -305,6 +306,9 @@ for filename, filepath, last_modified in files_to_process:
     
     file_chunks = 0
     for page_num, text in pages_data:
+        # Store clean text: English words typed in Preeti, broken ligatures and misplaced
+        # vowel signs / reph are repaired here, so keyword search matches correct spelling.
+        text = decode_preeti_text(text)
         chunks = chunk_page_text(text)
         for chunk in chunks:
             vector = embedding_model.encode(chunk).tolist()
