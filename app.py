@@ -45,7 +45,8 @@ from core import (
 )
 from core.context import route_query, interleave_multi_year, build_page_context
 from core.query_log import (log_event, new_id, answer_status, read_log,
-                            questions_with_feedback, backend_name)
+                            questions_with_feedback, backend_name, sheet_status,
+                            test_sheet_connection, LOCAL_LOG)
 
 
 def _record_feedback(log_id: str, question: str, widget_key: str):
@@ -1118,8 +1119,22 @@ def render_question_log():
     </div>
     """, unsafe_allow_html=True)
 
+    # Where questions are saved, and why the Google Sheet is not used if it is not
+    connected, status_msg = sheet_status()
+    col_status, col_test = st.columns([0.75, 0.25], vertical_alignment="center")
+    with col_status:
+        if connected:
+            st.success("Questions are saved to the Google Sheet.")
+        else:
+            st.warning(f"Questions are saved to a local file ({LOCAL_LOG}), not the Google Sheet. "
+                       f"Reason: {status_msg}")
+    with col_test:
+        if st.button("Test connection", key="test_sheet_btn", width="stretch"):
+            ok, msg = test_sheet_connection()
+            (st.success if ok else st.error)(msg)
+
     rows = questions_with_feedback(read_log())
-    st.caption(f"Saved to: {backend_name()}. Questions marked for review: not found, 👎, error, or a clarification card.")
+    st.caption("Questions marked for review: not found, 👎, error, or a clarification card.")
     if not rows:
         st.info("No questions recorded yet.")
         return

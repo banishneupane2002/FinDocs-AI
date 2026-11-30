@@ -23,7 +23,7 @@ COLUMNS = ["timestamp", "id", "event", "question", "status", "scope", "pages",
 # The exact "not found" sentence the LLM is instructed to use (core/llm.py, rule 7)
 NOT_FOUND_MARKERS = ("फेला परेन", "Information not found")
 
-_sheet_cache = {"ws": None, "tried": False}
+_sheet_cache = {"ws": None, "tried": False, "error": ""}
 _lock = threading.Lock()
 
 
@@ -44,27 +44,89 @@ def _secrets():
         return {}
 
 
+def _explain_sheet_error(exc: Exception, account: dict) -> str:
+    """Turns a Google/gspread failure into a plain-language fix."""
+    robot = account.get("client_email", "the service account email") if isinstance(account, dict) else "the service account email"
+    text = f"{type(exc).__name__}: {exc}"
+    low = text.lower()
+    if "has not been used in project" in low or "is disabled" in low or "sheets.googleapis.com" in low:
+        return "Google Sheets API is not enabled. In Google Cloud: APIs & Services -> Library -> Google Sheets API -> Enable."
+    if "spreadsheetnotfound" in low or "404" in low or "not found" in low:
+        return f"Sheet not found. Check sheet_id, and share the sheet with {robot} as Editor."
+    if "403" in low or "permission" in low or "does not have permission" in low:
+        return f"No permission. Share the sheet with {robot} as Editor."
+    if "private key" in low or "could not deserialize" in low or "pem" in low or "invalid_grant" in low or "jwt" in low:
+        return ("The private_key in secrets is not in the right format. Copy it exactly from the JSON file, "
+                "in double quotes, keeping the \\n characters.")
+    return f"Could not connect: {text[:300]}"
+
+
 def _worksheet():
-    """The configured Google Sheet tab, or None (then the local file is used)."""
+    """The configured Google Sheet tab, or None (then the local file is used).
+    The reason for a failure is kept in _sheet_cache["error"] and shown on the admin page."""
     if _sheet_cache["tried"]:
         return _sheet_cache["ws"]
     _sheet_cache["tried"] = True
+    _sheet_cache["error"] = ""
+    account = None
     try:
         secrets = _secrets()
-        cfg = secrets.get("query_log", {}) if hasattr(secrets, "get") else {}
-        account = secrets.get("gcp_service_account") if hasattr(secrets, "get") else None
+        try:
+            cfg = secrets.get("query_log", None) if hasattr(secrets, "get") else None
+            account = secrets.get("gcp_service_account", None) if hasattr(secrets, "get") else None
+        except Exception:   # no secrets file at all (normal when running locally)
+            cfg, account = None, None
         sheet_id = cfg.get("sheet_id") if cfg else None
-        if not (sheet_id and account):
+        if not cfg and not account:
+            _sheet_cache["error"] = "No Google Sheet configured (no [query_log] / [gcp_service_account] in secrets)."
             return None
-        import gspread
-        client = gspread.service_account_from_dict(dict(account))
-        ws = client.open_by_key(sheet_id).sheet1
+        if not sheet_id:
+            _sheet_cache["error"] = "Secrets have no [query_log] section with sheet_id = \"...\"."
+            return None
+        if not account:
+            _sheet_cache["error"] = "Secrets have no [gcp_service_account] section (the JSON key fields)."
+            return None
+        account = dict(account)
+        missing = [k for k in ("type", "client_email", "private_key", "token_uri") if not account.get(k)]
+        if missing:
+            _sheet_cache["error"] = f"[gcp_service_account] is missing: {', '.join(missing)}."
+            return None
+        try:
+            import gspread
+        except ImportError:
+            _sheet_cache["error"] = "The gspread package is not installed. Reboot the app so requirements.txt is installed."
+            return None
+        client = gspread.service_account_from_dict(account)
+        ws = client.open_by_key(str(sheet_id).strip()).sheet1
         if not ws.row_values(1):
             ws.append_row(COLUMNS, value_input_option="RAW")
         _sheet_cache["ws"] = ws
-    except Exception:
+    except Exception as exc:
         _sheet_cache["ws"] = None
+        _sheet_cache["error"] = _explain_sheet_error(exc, account or {})
     return _sheet_cache["ws"]
+
+
+def sheet_status() -> tuple[bool, str]:
+    """(connected, message) for the admin page."""
+    ws = _worksheet()
+    if ws is not None:
+        return True, "Connected to Google Sheet."
+    return False, _sheet_cache["error"] or "Not connected."
+
+
+def test_sheet_connection() -> tuple[bool, str]:
+    """Retries the connection (e.g. after fixing secrets or sharing) and writes one test row."""
+    _sheet_cache.update(ws=None, tried=False, error="")
+    ok, msg = sheet_status()
+    if ok:
+        try:
+            _write({"timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                    "id": new_id(), "event": "connection_test", "question": "(connection test)"})
+            return True, "Connected. A test row was written to the sheet."
+        except Exception as exc:
+            return False, _explain_sheet_error(exc, {})
+    return False, msg
 
 
 def backend_name() -> str:
