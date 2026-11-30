@@ -43,6 +43,7 @@ from core import (
     get_unified_directive_for_page,
     MODELS_TO_TRY
 )
+from core.context import route_query, interleave_multi_year, build_page_context
 
 # 2. Page Configuration
 st.set_page_config(
@@ -591,47 +592,10 @@ def render_assistant_page():
         try:
             live_table = table if table is not None else get_live_table()
             doc_year_map = build_document_year_map(live_table)
-            available_years = set.union(*doc_year_map.values()) if doc_year_map else set()
-            matched_years = extract_query_years(active_query, available_years)
-
-            effective_doc = None if selected_doc in ["Auto (AI-Detected Document)", "All Documents"] else selected_doc
-            routed_badge = None
-
-            if effective_doc is None:
-                target_scope_cat = pending_cat
-                if not target_scope_cat:
-                    q_lower = active_query.lower()
-                    if any(k in q_lower for k in ["भुक्तानी प्रणाली निर्देशन", "भुक्तानी निर्देशन", "payment directive"]):
-                        target_scope_cat = "payment"
-                    elif any(k in q_lower for k in ["सुपरीवेक्षण प्रतिवेदन", "वार्षिक प्रतिवेदन", "supervision report", "annual report"]):
-                        target_scope_cat = "report"
-                    elif any(k in q_lower for k in ["एकीकृत निर्देशन", "unified directive"]):
-                        target_scope_cat = "unified"
-
-                if target_scope_cat:
-                    cat_matched_docs = [d for d in doc_year_map.keys() if categorize_file(d) == target_scope_cat]
-                    if cat_matched_docs:
-                        effective_doc = cat_matched_docs if len(cat_matched_docs) > 1 else cat_matched_docs[0]
-                        routed_badge = f"Scoped to {CATEGORY_OPTIONS.get(target_scope_cat, target_scope_cat)}"
-
-            # Fiscal Year Auto-Routing: Dynamically locks scope to all primary regulatory documents of target year
-            if len(matched_years) == 1:
-                target_yr = list(matched_years)[0]
-                candidate_pool = effective_doc if isinstance(effective_doc, (list, set, tuple)) else ([effective_doc] if effective_doc else list(doc_year_map.keys()))
-                matching_in_year = [d for d in candidate_pool if target_yr in doc_year_map.get(d, set())]
-                primary_matching = [d for d in matching_in_year if str(target_yr) in d]
-                docs_for_year = primary_matching if primary_matching else matching_in_year
-                if docs_for_year:
-                    effective_doc = docs_for_year if len(docs_for_year) > 1 else docs_for_year[0]
-                    doc_names_str = ", ".join(f"`{d}`" for d in (docs_for_year if isinstance(docs_for_year, list) else [docs_for_year]))
-                    routed_badge = f"Auto-routed to FY {target_yr} ({doc_names_str})"
-            elif len(matched_years) > 1:
-                yrs_str = ", ".join(str(y) for y in sorted(matched_years))
-                routed_badge = f"Comparative Multi-Year Query (analyzing across years: {yrs_str})"
-
-            search_query = clean_query_for_search(active_query, matched_years) if effective_doc else active_query
-            if not search_query.strip():
-                search_query = active_query
+            matched_years, effective_doc, routed_badge, search_query = route_query(
+                active_query, doc_year_map, selected_doc=selected_doc,
+                pending_cat=pending_cat, category_labels=CATEGORY_OPTIONS
+            )
 
             status_placeholder.markdown("""
             <div class="system-status-indicator">
@@ -663,66 +627,10 @@ def render_assistant_page():
                 st.rerun()
 
             # For comparative multi-year queries, interleave results across matched documents
-            if len(matched_years) > 1:
-                target_docs = set()
-                for yr in matched_years:
-                    for d, yrs in doc_year_map.items():
-                        if yr in yrs:
-                            target_docs.add(d)
-                if target_docs:
-                    by_doc = {d: [] for d in target_docs}
-                    for item in results:
-                        if item['source'] in by_doc:
-                            by_doc[item['source']].append(item)
-                    interleaved = []
-                    for i in range(3):
-                        for d in sorted(by_doc.keys()):
-                            if i < len(by_doc[d]):
-                                interleaved.append(by_doc[d][i])
-                    if interleaved:
-                        results = interleaved
+            results = interleave_multi_year(results, matched_years, doc_year_map)
 
             # Parent Document Context Windowing with Preeti decoding
-            seen_pages = set()
-            full_page_context = []
-            full_page_map = {}
-            total_chars = 0
-
-            for item in results:
-                sp = (item['source'], item['page'])
-                if sp not in seen_pages:
-                    seen_pages.add(sp)
-                    try:
-                        page_records = live_table.search().where(f"source = '{item['source']}' AND page = {item['page']}").select(["text"]).to_pandas()
-                        full_page_text = "\n".join(page_records['text'].tolist())
-                    except Exception:
-                        full_page_text = item['text']
-
-                    full_page_text = decode_preeti_text(full_page_text)
-
-                    # Targeted Clause Windowing: If page is very long (> 2400 chars), center window around the matched clause
-                    if len(full_page_text) > 2400:
-                        chunk_txt = decode_preeti_text(item.get('text', ''))
-                        pos = full_page_text.find(chunk_txt[:80]) if len(chunk_txt) >= 80 else -1
-                        if pos != -1:
-                            start = max(0, pos - 400)
-                            end = min(len(full_page_text), pos + len(chunk_txt) + 600)
-                            page_excerpt = full_page_text[start:end]
-                        else:
-                            page_excerpt = full_page_text[:2400]
-                    else:
-                        page_excerpt = full_page_text
-
-                    full_page_map[sp] = page_excerpt
-
-                    dir_info = get_unified_directive_for_page(item['page'], item['source']) if 'unified' in item['source'].lower() else None
-                    dir_tag = f" | {dir_info[1]}" if dir_info else ""
-                    full_page_context.append(f"\n[कागजात: {item['source']} | पृष्ठ: {item['page']}{dir_tag}]:\n{page_excerpt}\n")
-                    total_chars += len(page_excerpt)
-                    if len(seen_pages) >= 5 or total_chars >= 8000:
-                        break
-
-            context_text = "\n".join(full_page_context)
+            context_text, full_page_map = build_page_context(results, live_table)
             system_prompt = build_rag_prompt(context_text)
 
             status_placeholder.markdown("""

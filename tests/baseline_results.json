@@ -1,0 +1,1547 @@
+{
+ "cases": [
+  {
+   "family": "LTV_FHB",
+   "style": "en",
+   "q": "What is the maximum LTV ratio for a first home buyer?",
+   "status": "PASS",
+   "note": "Unified_directive_2082.pdf:40",
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     40
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     33
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     41
+    ],
+    [
+     "Unified_directive_2081.pdf",
+     37
+    ],
+    [
+     "Unified-Directives-2078.pdf",
+     37
+    ]
+   ],
+   "ctx_chars": 10344
+  },
+  {
+   "family": "LTV_FHB",
+   "style": "np",
+   "q": "पहिलो पटक घर खरिद गर्ने व्यक्तिलाई घर कर्जामा LTV कति प्रतिशत हुन्छ?",
+   "status": "PASS",
+   "note": "Unified_directive_2082.pdf:40",
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     40
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     397
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     41
+    ],
+    [
+     "Unified_directive_2081.pdf",
+     37
+    ],
+    [
+     "Unified-Directives-2077.pdf",
+     150
+    ]
+   ],
+   "ctx_chars": 9316
+  },
+  {
+   "family": "LTV_FHB",
+   "style": "sloppy",
+   "q": "first home loan how much percent of house value bank can give",
+   "status": "PASS",
+   "note": "Unified_directive_2082.pdf:40",
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     40
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     397
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     396
+    ],
+    [
+     "Unified_directive_2081.pdf",
+     37
+    ],
+    [
+     "Annual_Report_2024.pdf",
+     27
+    ]
+   ],
+   "ctx_chars": 9645
+  },
+  {
+   "family": "LTV_FHB",
+   "style": "roman",
+   "q": "pahilo ghar kinne lai kati LTV dina milcha",
+   "status": "PASS",
+   "note": "Unified_directive_2082.pdf:40",
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     40
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     171
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     26
+    ],
+    [
+     "Unified_directive_2081.pdf",
+     25
+    ],
+    [
+     "directive_2082.pdf",
+     28
+    ]
+   ],
+   "ctx_chars": 7705
+  },
+  {
+   "family": "LTV_FHB",
+   "style": "short",
+   "q": "home loan LTV",
+   "status": "PASS",
+   "note": "Unified_directive_2082.pdf:40",
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     397
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     396
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     40
+    ],
+    [
+     "Unified_directive_2081.pdf",
+     392
+    ],
+    [
+     "Annual_Report_2024.pdf",
+     27
+    ]
+   ],
+   "ctx_chars": 10258
+  },
+  {
+   "family": "LTV_RE",
+   "style": "en",
+   "q": "What is the LTV limit for real estate loans?",
+   "status": "PASS",
+   "note": "Unified_directive_2082.pdf:40",
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     40
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     396
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     397
+    ],
+    [
+     "Unified_directive_2081.pdf",
+     37
+    ],
+    [
+     "Unified-Directives-2077.pdf",
+     150
+    ]
+   ],
+   "ctx_chars": 8771
+  },
+  {
+   "family": "LTV_RE",
+   "style": "np",
+   "q": "रियल स्टेट कर्जाको LTV कति हो?",
+   "status": "PARTIAL",
+   "note": "retrieved Unified_directive_2082.pdf:40,Unified_directive_2082.pdf:397,Unified_directive_2082.pdf:33",
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     40
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     397
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     33
+    ],
+    [
+     "Unified_directive_2081.pdf",
+     392
+    ],
+    [
+     "Unified-Directives-2078.pdf",
+     37
+    ]
+   ],
+   "ctx_chars": 9128
+  },
+  {
+   "family": "LTV_RE",
+   "style": "sloppy",
+   "q": "real estat lone ltv kati",
+   "status": "PASS",
+   "note": "Unified_directive_2082.pdf:40,Unified_directive_2082.pdf:26",
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     40
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     26
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     397
+    ],
+    [
+     "Unified_directive_2081.pdf",
+     37
+    ],
+    [
+     "Annual_Report_2024.pdf",
+     10
+    ]
+   ],
+   "ctx_chars": 8544
+  },
+  {
+   "family": "SOL",
+   "style": "en",
+   "q": "What is the single obligor limit?",
+   "status": "PARTIAL",
+   "note": "retrieved Unified_directive_2082.pdf:36,Unified_directive_2082.pdf:37,Unified_directive_2082.pdf:448",
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     36
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     37
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     448
+    ],
+    [
+     "Unified_directive_2081.pdf",
+     34
+    ],
+    [
+     "directive_2082.pdf",
+     22
+    ]
+   ],
+   "ctx_chars": 9671
+  },
+  {
+   "family": "SOL",
+   "style": "np",
+   "q": "एकल ग्राहक कर्जा सीमा कति छ?",
+   "status": "PARTIAL",
+   "note": "retrieved Unified_directive_2082.pdf:36,Unified_directive_2082.pdf:448,Unified_directive_2082.pdf:39",
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     36
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     448
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     39
+    ],
+    [
+     "Unified_directive_2081.pdf",
+     34
+    ],
+    [
+     "Unified-Directives-2078.pdf",
+     34
+    ]
+   ],
+   "ctx_chars": 9435
+  },
+  {
+   "family": "SOL",
+   "style": "sloppy",
+   "q": "maximum loan we can give to one customer group",
+   "status": "STALE",
+   "note": "Unified_directive_2081.pdf:33",
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     36
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     40
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     385
+    ],
+    [
+     "Unified_directive_2081.pdf",
+     33
+    ],
+    [
+     "Unified_directive_2080.pdf",
+     65
+    ]
+   ],
+   "ctx_chars": 8612
+  },
+  {
+   "family": "SOL",
+   "style": "typo",
+   "q": "singel obliger limt",
+   "status": "PARTIAL",
+   "note": "retrieved Unified_directive_2082.pdf:335,Unified_directive_2082.pdf:271,Unified_directive_2082.pdf:227",
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     335
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     271
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     227
+    ],
+    [
+     "Unified_directive_2081.pdf",
+     330
+    ],
+    [
+     "directive_2082.pdf",
+     83
+    ]
+   ],
+   "ctx_chars": 8884
+  },
+  {
+   "family": "SOL",
+   "style": "short",
+   "q": "SOL?",
+   "status": "PASS",
+   "note": "Unified_directive_2082.pdf:36",
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     37
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     36
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     448
+    ],
+    [
+     "directive_2082.pdf",
+     16
+    ],
+    [
+     "Unified_directive_2081.pdf",
+     34
+    ]
+   ],
+   "ctx_chars": 8303
+  },
+  {
+   "family": "CRR",
+   "style": "en",
+   "q": "What is the CRR requirement for finance companies?",
+   "status": "PARTIAL",
+   "note": "retrieved Unified_directive_2082.pdf:450,Unified_directive_2082.pdf:268,Unified_directive_2082.pdf:84",
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     450
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     268
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     84
+    ],
+    [
+     "directive_2082.pdf",
+     62
+    ],
+    [
+     "Unified_directive_2081.pdf",
+     443
+    ]
+   ],
+   "ctx_chars": 8700
+  },
+  {
+   "family": "CRR",
+   "style": "np",
+   "q": "वित्त कम्पनीले कति प्रतिशत अनिवार्य नगद मौज्दात राख्नुपर्छ?",
+   "status": "PASS",
+   "note": "Unified_directive_2082.pdf:118",
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     120
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     118
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     117
+    ],
+    [
+     "Unified_directive_2081.pdf",
+     414
+    ],
+    [
+     "Unified-Directives-2077.pdf",
+     332
+    ]
+   ],
+   "ctx_chars": 7892
+  },
+  {
+   "family": "CRR",
+   "style": "roman",
+   "q": "crr kati ho",
+   "status": "PASS",
+   "note": "Unified_directive_2082.pdf:118",
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     197
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     118
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     120
+    ],
+    [
+     "Unified_directive_2081.pdf",
+     115
+    ],
+    [
+     "Unified-Directives-2078.pdf",
+     391
+    ]
+   ],
+   "ctx_chars": 9558
+  },
+  {
+   "family": "CRR",
+   "style": "sloppy",
+   "q": "how much cash reserve we need to keep in nrb",
+   "status": "PARTIAL",
+   "note": "retrieved Unified_directive_2082.pdf:373,Unified_directive_2082.pdf:372,Unified_directive_2082.pdf:197",
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     373
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     372
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     197
+    ],
+    [
+     "Unified_directive_2081.pdf",
+     368
+    ],
+    [
+     "Unified_directive_2080.pdf",
+     129
+    ]
+   ],
+   "ctx_chars": 8548
+  },
+  {
+   "family": "SLR",
+   "style": "en",
+   "q": "What is the statutory liquidity ratio for finance companies?",
+   "status": "PASS",
+   "note": "Unified_directive_2082.pdf:120",
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     120
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     121
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     450
+    ],
+    [
+     "Unified_directive_2081.pdf",
+     117
+    ],
+    [
+     "directive_2082.pdf",
+     62
+    ]
+   ],
+   "ctx_chars": 9927
+  },
+  {
+   "family": "SLR",
+   "style": "np",
+   "q": "ग वर्गको वैधानिक तरलता अनुपात कति हो?",
+   "status": "PASS",
+   "note": "Unified_directive_2082.pdf:120",
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     120
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     384
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     419
+    ],
+    [
+     "Unified_directive_2081.pdf",
+     117
+    ],
+    [
+     "Unified_directive_2080.pdf",
+     217
+    ]
+   ],
+   "ctx_chars": 8970
+  },
+  {
+   "family": "SLR",
+   "style": "short",
+   "q": "SLR",
+   "status": "PASS",
+   "note": "Unified_directive_2082.pdf:120",
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     121
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     120
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     54
+    ],
+    [
+     "directive_2082.pdf",
+     85
+    ],
+    [
+     "Unified_directive_2081.pdf",
+     117
+    ]
+   ],
+   "ctx_chars": 10132
+  },
+  {
+   "family": "WALLET",
+   "style": "en",
+   "q": "What is the daily limit for transferring from a wallet to a bank account?",
+   "status": "PARTIAL",
+   "note": "retrieved directive_2082.pdf:47,directive_2082.pdf:22,directive_2082.pdf:20",
+   "pages": [
+    [
+     "directive_2082.pdf",
+     47
+    ],
+    [
+     "directive_2082.pdf",
+     22
+    ],
+    [
+     "directive_2082.pdf",
+     20
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     238
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     282
+    ]
+   ],
+   "ctx_chars": 8434
+  },
+  {
+   "family": "WALLET",
+   "style": "np",
+   "q": "वालेटबाट बैंक खातामा दैनिक कति रकम पठाउन मिल्छ?",
+   "status": "PASS",
+   "note": "directive_2082.pdf:21",
+   "pages": [
+    [
+     "directive_2082.pdf",
+     21
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     195
+    ],
+    [
+     "directive_2082.pdf",
+     22
+    ],
+    [
+     "directive_2082.pdf",
+     35
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     119
+    ]
+   ],
+   "ctx_chars": 9212
+  },
+  {
+   "family": "WALLET",
+   "style": "roman",
+   "q": "wallet bata bank ma kati pathauna milcha",
+   "status": "PARTIAL",
+   "note": "retrieved directive_2082.pdf:4,directive_2082.pdf:48,directive_2082.pdf:83",
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     171
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     23
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     128
+    ],
+    [
+     "directive_2082.pdf",
+     4
+    ],
+    [
+     "directive_2082.pdf",
+     48
+    ]
+   ],
+   "ctx_chars": 8261
+  },
+  {
+   "family": "OVERNIGHT",
+   "style": "en",
+   "q": "What is the maximum overnight balance allowed in a wallet?",
+   "status": "PASS",
+   "note": "directive_2082.pdf:20,directive_2082.pdf:22,directive_2082.pdf:21",
+   "pages": [
+    [
+     "directive_2082.pdf",
+     20
+    ],
+    [
+     "directive_2082.pdf",
+     22
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     180
+    ],
+    [
+     "directive_2082.pdf",
+     21
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     220
+    ]
+   ],
+   "ctx_chars": 9420
+  },
+  {
+   "family": "OVERNIGHT",
+   "style": "sloppy",
+   "q": "how much money can stay in esewa wallet at night",
+   "status": "PARTIAL",
+   "note": "retrieved directive_2082.pdf:48,directive_2082.pdf:47,directive_2082.pdf:49",
+   "pages": [
+    [
+     "directive_2082.pdf",
+     48
+    ],
+    [
+     "directive_2082.pdf",
+     47
+    ],
+    [
+     "directive_2082.pdf",
+     49
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     180
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     368
+    ]
+   ],
+   "ctx_chars": 5116
+  },
+  {
+   "family": "IBFT",
+   "style": "en",
+   "q": "What is the maximum IBFT fee per transaction?",
+   "status": "PASS",
+   "note": "directive_2082.pdf:24,directive_2082.pdf:23",
+   "pages": [
+    [
+     "directive_2082.pdf",
+     24
+    ],
+    [
+     "directive_2082.pdf",
+     21
+    ],
+    [
+     "directive_2082.pdf",
+     23
+    ],
+    [
+     "directive_2081.pdf",
+     24
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     175
+    ]
+   ],
+   "ctx_chars": 7717
+  },
+  {
+   "family": "IBFT",
+   "style": "sloppy",
+   "q": "charge for sending money to other bank from mobile app",
+   "status": "PASS",
+   "note": "directive_2082.pdf:24",
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     181
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     231
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     275
+    ],
+    [
+     "directive_2082.pdf",
+     24
+    ],
+    [
+     "directive_2082.pdf",
+     20
+    ]
+   ],
+   "ctx_chars": 8442
+  },
+  {
+   "family": "CCTV",
+   "style": "en",
+   "q": "How many days must ATM CCTV footage be kept?",
+   "status": "PASS",
+   "note": "directive_2082.pdf:7",
+   "pages": [
+    [
+     "directive_2082.pdf",
+     20
+    ],
+    [
+     "directive_2082.pdf",
+     45
+    ],
+    [
+     "directive_2082.pdf",
+     7
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     385
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     425
+    ]
+   ],
+   "ctx_chars": 9161
+  },
+  {
+   "family": "CCTV",
+   "style": "sloppy",
+   "q": "atm camera recording kati din rakhnu parcha",
+   "status": "PARTIAL",
+   "note": "retrieved directive_2082.pdf:20,directive_2082.pdf:45,directive_2082.pdf:47",
+   "pages": [
+    [
+     "directive_2082.pdf",
+     20
+    ],
+    [
+     "directive_2082.pdf",
+     45
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     409
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     189
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     416
+    ]
+   ],
+   "ctx_chars": 7159
+  },
+  {
+   "family": "TTR",
+   "style": "en",
+   "q": "What is the deadline for threshold transaction reporting?",
+   "status": "PASS",
+   "note": "directive_2082.pdf:80",
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     170
+    ],
+    [
+     "directive_2082.pdf",
+     80
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     443
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     37
+    ],
+    [
+     "directive_2082.pdf",
+     81
+    ]
+   ],
+   "ctx_chars": 9211
+  },
+  {
+   "family": "TTR",
+   "style": "short",
+   "q": "TTR",
+   "status": "CARD",
+   "note": "cross_category",
+   "pages": [],
+   "ctx_chars": 0
+  },
+  {
+   "family": "ATM_2082",
+   "style": "en",
+   "q": "What is the daily ATM cash withdrawal limit on a debit card?",
+   "status": "PASS",
+   "note": "directive_2082.pdf:20",
+   "pages": [
+    [
+     "directive_2082.pdf",
+     20
+    ],
+    [
+     "directive_2082.pdf",
+     45
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     409
+    ],
+    [
+     "directive_2081.pdf",
+     20
+    ],
+    [
+     "directive_2082.pdf",
+     47
+    ]
+   ],
+   "ctx_chars": 6812
+  },
+  {
+   "family": "ATM_2082",
+   "style": "np",
+   "q": "डेबिट कार्डबाट दैनिक कति नगद झिक्न पाइन्छ?",
+   "status": "PASS",
+   "note": "directive_2082.pdf:20",
+   "pages": [
+    [
+     "directive_2082.pdf",
+     45
+    ],
+    [
+     "directive_2082.pdf",
+     20
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     410
+    ],
+    [
+     "directive_2082.pdf",
+     5
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     372
+    ]
+   ],
+   "ctx_chars": 8464
+  },
+  {
+   "family": "ATM_2082",
+   "style": "compare",
+   "q": "Compare debit card daily cash withdrawal limit between 2081 and 2082",
+   "status": "PASS",
+   "note": "directive_2082.pdf:20",
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     425
+    ],
+    [
+     "directive_2081.pdf",
+     20
+    ],
+    [
+     "directive_2082.pdf",
+     20
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     409
+    ],
+    [
+     "directive_2082.pdf",
+     45
+    ]
+   ],
+   "ctx_chars": 8547
+  },
+  {
+   "family": "NPL_FC24",
+   "style": "en",
+   "q": "What was the NPL ratio of finance companies in mid-July 2024?",
+   "status": "PASS",
+   "note": "Annual_Report_2024.pdf:13",
+   "pages": [
+    [
+     "Annual_Report_2024.pdf",
+     13
+    ],
+    [
+     "Annual_Report_2024.pdf",
+     28
+    ],
+    [
+     "Annual_Report_2024.pdf",
+     26
+    ],
+    [
+     "Annual_Report_2024.pdf",
+     21
+    ],
+    [
+     "Annual_Report_2024.pdf",
+     36
+    ]
+   ],
+   "ctx_chars": 10046
+  },
+  {
+   "family": "NPL_FC24",
+   "style": "np",
+   "q": "२०२४ मा वित्त कम्पनीहरूको खराब कर्जा अनुपात कति थियो?",
+   "status": "PARTIAL",
+   "note": "retrieved Annual_Report_2024.pdf:32,Annual_Report_2024.pdf:26,Annual_Report_2024.pdf:41",
+   "pages": [
+    [
+     "Annual_Report_2024.pdf",
+     32
+    ],
+    [
+     "Annual_Report_2024.pdf",
+     26
+    ],
+    [
+     "Annual_Report_2024.pdf",
+     41
+    ],
+    [
+     "Annual_Report_2024.pdf",
+     10
+    ],
+    [
+     "Annual_Report_2024.pdf",
+     92
+    ]
+   ],
+   "ctx_chars": 8928
+  },
+  {
+   "family": "NPL_FC24",
+   "style": "short",
+   "q": "fc npl 2024",
+   "status": "PASS",
+   "note": "Annual_Report_2024.pdf:13,Annual_Report_2024.pdf:90",
+   "pages": [
+    [
+     "Annual_Report_2024.pdf",
+     13
+    ],
+    [
+     "Annual_Report_2024.pdf",
+     92
+    ],
+    [
+     "Annual_Report_2024.pdf",
+     83
+    ],
+    [
+     "Annual_Report_2024.pdf",
+     41
+    ],
+    [
+     "Annual_Report_2024.pdf",
+     90
+    ]
+   ],
+   "ctx_chars": 8806
+  },
+  {
+   "family": "FC_PROFIT",
+   "style": "en",
+   "q": "Did finance companies make a profit in FY 2024/25?",
+   "status": "PASS",
+   "note": "Annual_Report_2025.pdf:41",
+   "pages": [
+    [
+     "Annual_Report_2025.pdf",
+     35
+    ],
+    [
+     "Annual_Report_2025.pdf",
+     41
+    ],
+    [
+     "Annual_Report_2025.pdf",
+     83
+    ],
+    [
+     "Annual_Report_2025.pdf",
+     23
+    ],
+    [
+     "Annual_Report_2025.pdf",
+     10
+    ]
+   ],
+   "ctx_chars": 7175
+  },
+  {
+   "family": "FC_PROFIT",
+   "style": "vague",
+   "q": "finance companies were in loss last year?",
+   "status": "PARTIAL",
+   "note": "retrieved Annual_Report_2025.pdf:89",
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     345
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     27
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     367
+    ],
+    [
+     "Unified_directive_2081.pdf",
+     340
+    ],
+    [
+     "Annual_Report_2024.pdf",
+     80
+    ]
+   ],
+   "ctx_chars": 8346
+  },
+  {
+   "family": "DIR_LOAN",
+   "style": "en",
+   "q": "Can directors take a loan from their own finance company?",
+   "status": "PARTIAL",
+   "note": "retrieved Unified_directive_2082.pdf:39,Unified_directive_2082.pdf:112,Unified_directive_2082.pdf:239",
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     39
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     112
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     239
+    ],
+    [
+     "Unified_directive_2081.pdf",
+     36
+    ],
+    [
+     "Unified-Directives-2078.pdf",
+     105
+    ]
+   ],
+   "ctx_chars": 10314
+  },
+  {
+   "family": "DIR_LOAN",
+   "style": "np",
+   "q": "सञ्चालकले आफ्नै संस्थाबाट कर्जा लिन पाउँछ?",
+   "status": "PARTIAL",
+   "note": "retrieved Unified_directive_2082.pdf:112,Unified_directive_2082.pdf:58,Unified_directive_2082.pdf:57",
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     112
+    ],
+    [
+     "directive_2082.pdf",
+     56
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     58
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     57
+    ],
+    [
+     "directive_2082.pdf",
+     63
+    ]
+   ],
+   "ctx_chars": 9721
+  },
+  {
+   "family": "NBL",
+   "style": "en",
+   "q": "When was Nepal Bank Limited established?",
+   "status": "PASS",
+   "note": "Annual_Report_2024.pdf:11,Annual_Report_2025.pdf:11",
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     279
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     235
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     203
+    ],
+    [
+     "Annual_Report_2024.pdf",
+     11
+    ],
+    [
+     "Annual_Report_2025.pdf",
+     11
+    ]
+   ],
+   "ctx_chars": 8370
+  },
+  {
+   "family": "SOL_2080",
+   "style": "year",
+   "q": "2080 को निर्देशन अनुसार एकल ग्राहक कर्जा सीमा कति थियो?",
+   "status": "PARTIAL",
+   "note": "retrieved Unified_directive_2080.pdf:65,Unified_directive_2080.pdf:177,Unified_directive_2080.pdf:136",
+   "pages": [
+    [
+     "Unified_directive_2080.pdf",
+     65
+    ],
+    [
+     "Unified_directive_2080.pdf",
+     177
+    ],
+    [
+     "Unified_directive_2080.pdf",
+     136
+    ],
+    [
+     "Unified_directive_2080.pdf",
+     66
+    ],
+    [
+     "Unified_directive_2080.pdf",
+     254
+    ]
+   ],
+   "ctx_chars": 8885
+  },
+  {
+   "family": "SOL",
+   "style": "noyear",
+   "q": "What is the single obligor limit in the 2083 directive?",
+   "status": "PASS",
+   "note": "Unified_directive_2082.pdf:36",
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     448
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     37
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     36
+    ],
+    [
+     "Unified_directive_2081.pdf",
+     34
+    ],
+    [
+     "directive_2082.pdf",
+     34
+    ]
+   ],
+   "ctx_chars": 9425
+  },
+  {
+   "family": "CRR",
+   "style": "multi",
+   "q": "What are the CRR and SLR for finance companies, and what is the penalty if not maintained?",
+   "status": "PARTIAL",
+   "note": "retrieved Unified_directive_2082.pdf:121,Unified_directive_2082.pdf:450,Unified_directive_2082.pdf:120",
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     121
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     450
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     120
+    ],
+    [
+     "Unified_directive_2081.pdf",
+     117
+    ],
+    [
+     "Unified-Directives-2077.pdf",
+     332
+    ]
+   ],
+   "ctx_chars": 9959
+  }
+ ],
+ "behaviour": [
+  {
+   "q": "loan",
+   "expect": "card",
+   "got": "card",
+   "card_type": "broad_topic",
+   "options": [
+    "व्यक्तिगत आवासीय घर कर्जा (Personal Residential Loan) सीमा र LTV",
+    "एकल ग्राहक कर्जा सीमा (Single Obligor Limit - SOL) कति प्रतिशत छ?",
+    "सवारी साधन कर्जा (Auto / Vehicle Loan) LTV सीमा",
+    "कर्जा नोक्सानी व्यवस्था तथा वर्गीकरण (NPL & Loan Loss Provision)"
+   ],
+   "pages": []
+  },
+  {
+   "q": "kyc",
+   "expect": "card",
+   "got": "card",
+   "card_type": "broad_topic",
+   "options": [
+    "ग्राहक पहिचान (KYC) फाराम तथा आवश्यक कागजात",
+    "उच्च जोखिम तथा PEPs (Politically Exposed Persons) सम्बन्धी व्यवस्था",
+    "ग्राहक विवरण आवधिक अद्यावधिक (Periodic Updating) गर्ने समयसीमा",
+    "विद्युतीय ग्राहक पहिचान (e-KYC / Video KYC)"
+   ],
+   "pages": []
+  },
+  {
+   "q": "fees",
+   "expect": "card",
+   "got": "card",
+   "card_type": "intra_chapter",
+   "options": [
+    "एकीकृत निर्देशन (अध्याय 1): पुँजी कोष (CAR)",
+    "एकीकृत निर्देशन (अध्याय 15): ब्याजदर, स्प्रेड दर तथा सेवा शुल्क",
+    "एकीकृत निर्देशन (अध्याय 8): सेयर तथा धितोपत्र लगानी सीमा"
+   ],
+   "pages": []
+  },
+  {
+   "q": "deposit",
+   "expect": "card",
+   "got": "card",
+   "card_type": "cross_category",
+   "options": [
+    "भुक्तानी प्रणाली निर्देशन (Payment Directives - वालेट, QR तथा कार्ड)",
+    "एकीकृत निर्देशन (अध्याय 19): सम्पत्ति शुद्धीकरण (AML) तथा KYC"
+   ],
+   "pages": []
+  },
+  {
+   "q": "rules",
+   "expect": "card",
+   "got": "card",
+   "card_type": "suggestion",
+   "options": [
+    "व्यक्तिगत आवासीय घर कर्जाको अधिकतम सीमा र LTV कति हो?",
+    "एकल ग्राहक कर्जा सीमा (Single Obligor Limit - SOL) कति प्रतिशत छ?",
+    "Finance Companies को लागि Minimum CRR र SLR कति छ?",
+    "गैर-बैंकिङ सम्पत्ति (NBA) कति वर्षभित्र बिक्री गर्नुपर्छ?"
+   ],
+   "pages": []
+  },
+  {
+   "q": "hi",
+   "expect": "card",
+   "got": "card",
+   "card_type": "suggestion",
+   "options": [
+    "व्यक्तिगत आवासीय घर कर्जाको अधिकतम सीमा र LTV कति हो?",
+    "एकल ग्राहक कर्जा सीमा (Single Obligor Limit - SOL) कति प्रतिशत छ?",
+    "Finance Companies को लागि Minimum CRR र SLR कति छ?",
+    "गैर-बैंकिङ सम्पत्ति (NBA) कति वर्षभित्र बिक्री गर्नुपर्छ?"
+   ],
+   "pages": []
+  },
+  {
+   "q": "help",
+   "expect": "card",
+   "got": "card",
+   "card_type": "cross_category",
+   "options": [
+    "भुक्तानी प्रणाली निर्देशन (Payment Directives - वालेट, QR तथा कार्ड)",
+    "एकीकृत निर्देशन (Unified Directives - बैंकिङ तथा कर्जा कारोबार)"
+   ],
+   "pages": []
+  },
+  {
+   "q": "interest rate",
+   "expect": null,
+   "got": "answer",
+   "card_type": null,
+   "options": [],
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     415
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     356
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     385
+    ]
+   ]
+  },
+  {
+   "q": "what about blacklist?",
+   "expect": null,
+   "got": "answer",
+   "card_type": null,
+   "options": [],
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     74
+    ],
+    [
+     "directive_2082.pdf",
+     59
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     75
+    ]
+   ]
+  },
+  {
+   "q": "deposit rules for finance company",
+   "expect": "answer",
+   "got": "answer",
+   "card_type": null,
+   "options": [],
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     404
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     196
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     150
+    ]
+   ]
+  },
+  {
+   "q": "What is today's USD exchange rate?",
+   "expect": null,
+   "got": "answer",
+   "card_type": null,
+   "options": [],
+   "pages": [
+    [
+     "directive_2082.pdf",
+     53
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     333
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     257
+    ]
+   ]
+  },
+  {
+   "q": "Who is the CEO of Best Finance?",
+   "expect": null,
+   "got": "answer",
+   "card_type": null,
+   "options": [],
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     400
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     27
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     7
+    ]
+   ]
+  },
+  {
+   "q": "What is the fixed deposit interest rate at Best Finance?",
+   "expect": null,
+   "got": "answer",
+   "card_type": null,
+   "options": [],
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     135
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     7
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     139
+    ]
+   ]
+  }
+ ]
+}
