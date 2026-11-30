@@ -41,7 +41,7 @@ This guide explains **every single problem faced during development**, what caus
 20. [Problem 20: The "Ghost Citation" Hallucination Bug](#problem-20-the-ghost-citation-hallucination-bug)
 21. [Problem 21: The 200-Page PDF Manual Scrolling Fatigue](#problem-21-the-200-page-pdf-manual-scrolling-fatigue)
 
-**Part 2: The Retrieval Quality Audit:** [Problems 30–38](#part-2-the-retrieval-quality-audit-problems-3038)
+**Part 2: The Retrieval Quality Audit:** [Problems 30–39](#part-2-the-retrieval-quality-audit-problems-3039)
 
 ---
 
@@ -676,7 +676,7 @@ During end-to-end user testing of regulatory queries, two critical operational i
 
 ---
 
-## Part 2: The Retrieval Quality Audit (Problems 30–38)
+## Part 2: The Retrieval Quality Audit (Problems 30–39)
 
 The fixes below came from one audit question: **when an employee asks something, does the correct answer actually reach the AI?** The AI can only answer from the pages it is given (the "context"), so a wrong or missing page means a wrong or "not found" answer, however good the AI is.
 
@@ -828,6 +828,25 @@ The earlier tests could not see this because, to save tokens, they skipped the t
 
 ---
 
+### 39. Old Copies Taking the Place of the Current Rule (Mobile Banking Limit)
+
+#### In Simple Words
+A user asked *"mob banking limit"* and the AI answered that **no limit is prescribed**. That is wrong: `directive_2082.pdf` page 21 sets **Rs 3 lakh per day** for mobile apps (including QR) and **Rs 20 lakh per day** for web applications.
+
+Two things went wrong:
+1. **The page never reached the AI.** To avoid showing five pages of the same document, the search allowed at most 3 pages from the current directive and 1 page from each older version. Page 21 was the 4th-best page of the current directive, so its place went to **older copies** of the same rule (2078, 2079, 2080 editions). For a regulatory assistant that is backwards: an old copy is worth less than a 4th page of the current rules.
+2. **The AI drew a false conclusion.** Page 10 says each institution sets its own limit *within NRB's limits* ("यस बैंकबाट तोकिएको … सीमासम्बन्धी निर्देशनको अधीनमा"). Not seeing those NRB limits, the AI wrongly said there were none.
+
+#### The Technical Solution
+* The current document may now place **4** pages (was 3); older versions still get only 1. Values 4, 5 and 8 scored the same, so the smallest change was used.
+* With that change the translation weight was re-tuned (1.3 → 0.8), which also brought back the Nepali director-loan question lost in Problem 38.
+* **AI rule 7:** never conclude that a limit does not exist just because it is missing from the pages; if a clause refers to limits set elsewhere, say those limits are not in the retrieved pages.
+* Three mobile-banking questions (English, Nepali, *"mob banking limit"*) were added to the tests.
+* **Result:** 45 of 52 without translation, **47 of 52 in the real app**, 0 regressions.
+* **Still open:** *"mob banking limit"* itself (the short form *"mob"* is too vague for the search), and the Nepali wording when Groq's translation adds *"विद्युतीय भुक्तानी"* (electronic payment), which pulls in a different page. With the new rule 7, the AI should now say the NRB limits were not found in the retrieved pages instead of claiming there are none.
+
+---
+
 ### Summary Checklist
 
 | # | Challenge Solved | Primary Module | Benefit |
@@ -870,3 +889,4 @@ The earlier tests could not see this because, to save tokens, they skipped the t
 | **36** | Forms crowding out rules; reports penalised | Schedule weight 0.7, neutral-question fix | 37 of 45 questions answered (was 27) |
 | **37** | Off-topic cut-off; open gaps | Measured and documented | Unsafe cut-off rejected; 8 known gaps listed |
 | **38** | Groq translation outvoted the question | Recorded translations + best-phrase vote at equal weight | Real app: 38 → 44 of 49 questions answered |
+| **39** | Older copies took the current rule's place; AI claimed "no limit" | Cap 4 for current document + AI rule 7 | Real app: 47 of 52 questions answered |
