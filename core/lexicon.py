@@ -214,6 +214,7 @@ BANKING_DOMAIN_LEXICON = {
     'सुशासन': ['संस्थागत सुशासन', 'सुशासन'],
     'internet banking': ['इन्टरनेट बैंकिङ', 'Internet Banking Customers'],
     'इन्टरनेट बैंकिङ': ['इन्टरनेट बैंकिङ', 'Internet Banking Customers'],
+    'mob banking': ['mobile banking', 'मोबाइल बैंकिङ', 'मोबाइल बैंकिङ्ग', 'Mobile Banking'],
     'mobile banking': ['मोबाइल बैंकिङ', 'मोबाइल बैंकिङ्ग', 'Mobile Banking', 'प्रतिदिन', 'कारोबारको सीमा', 'मोबाइल एप्लिकेसन'],
     'मोबाइल बैंकिङ': ['मोबाइल बैंकिङ', 'मोबाइल बैंकिङ्ग', 'Mobile Banking', 'प्रतिदिन', 'कारोबारको सीमा', 'मोबाइल एप्लिकेसन'],
     'mobile banking customers': ['मोबाइल बैंकिङ ग्राहक', 'Mobile Banking Customers'],

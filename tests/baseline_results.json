@@ -20,11 +20,11 @@
      26
     ],
     [
-     "Unified_directive_2081.pdf",
-     37
+     "Unified_directive_2082.pdf",
+     41
     ]
    ],
-   "ctx_chars": 10961
+   "ctx_chars": 10888
   },
   {
    "family": "LTV_FHB",
@@ -46,11 +46,11 @@
      41
     ],
     [
-     "Unified_directive_2081.pdf",
-     37
+     "Unified_directive_2082.pdf",
+     26
     ]
    ],
-   "ctx_chars": 10891
+   "ctx_chars": 10872
   },
   {
    "family": "LTV_FHB",
@@ -98,11 +98,11 @@
      40
     ],
     [
-     "Unified_directive_2081.pdf",
-     167
+     "Unified_directive_2082.pdf",
+     120
     ]
    ],
-   "ctx_chars": 10951
+   "ctx_chars": 10921
   },
   {
    "family": "LTV_FHB",
@@ -135,7 +135,7 @@
    "style": "en",
    "q": "What is the LTV limit for real estate loans?",
    "status": "PASS",
-   "note": "Unified_directive_2082.pdf:40",
+   "note": "Unified_directive_2082.pdf:40,Unified_directive_2082.pdf:26",
    "pages": [
     [
      "Unified_directive_2082.pdf",
@@ -150,18 +150,18 @@
      396
     ],
     [
-     "Unified_directive_2081.pdf",
-     37
+     "Unified_directive_2082.pdf",
+     26
     ]
    ],
-   "ctx_chars": 9884
+   "ctx_chars": 9865
   },
   {
    "family": "LTV_RE",
    "style": "np",
    "q": "रियल स्टेट कर्जाको LTV कति हो?",
    "status": "PASS",
-   "note": "Unified_directive_2082.pdf:40",
+   "note": "Unified_directive_2082.pdf:40,Unified_directive_2082.pdf:26",
    "pages": [
     [
      "Unified_directive_2082.pdf",
@@ -176,11 +176,11 @@
      407
     ],
     [
-     "Unified_directive_2081.pdf",
-     37
+     "Unified_directive_2082.pdf",
+     26
     ]
    ],
-   "ctx_chars": 10298
+   "ctx_chars": 10279
   },
   {
    "family": "LTV_RE",
@@ -280,11 +280,11 @@
      33
     ],
     [
-     "Unified_directive_2081.pdf",
-     33
+     "Unified_directive_2082.pdf",
+     147
     ]
    ],
-   "ctx_chars": 10917
+   "ctx_chars": 10951
   },
   {
    "family": "SOL",
@@ -336,11 +336,11 @@
      37
     ],
     [
-     "directive_2082.pdf",
-     79
+     "Unified_directive_2082.pdf",
+     448
     ]
    ],
-   "ctx_chars": 9589
+   "ctx_chars": 10059
   },
   {
    "family": "CRR",
@@ -362,11 +362,11 @@
      118
     ],
     [
-     "Unified-Directives-2077.pdf",
-     437
+     "Unified_directive_2082.pdf",
+     70
     ]
    ],
-   "ctx_chars": 10304
+   "ctx_chars": 10320
   },
   {
    "family": "CRR",
@@ -388,11 +388,11 @@
      119
     ],
     [
-     "directive_2082.pdf",
-     66
+     "Unified_directive_2082.pdf",
+     419
     ]
    ],
-   "ctx_chars": 9895
+   "ctx_chars": 10491
   },
   {
    "family": "CRR",
@@ -414,8 +414,8 @@
      197
     ],
     [
-     "Unified_directive_2081.pdf",
-     117
+     "Unified_directive_2082.pdf",
+     119
     ]
    ],
    "ctx_chars": 10470
@@ -440,11 +440,11 @@
      118
     ],
     [
-     "Annual_Report_2024.pdf",
-     9
+     "Unified_directive_2082.pdf",
+     197
     ]
    ],
-   "ctx_chars": 9044
+   "ctx_chars": 10486
   },
   {
    "family": "SLR",
@@ -492,11 +492,11 @@
      17
     ],
     [
-     "Unified_directive_2081.pdf",
-     117
+     "Unified_directive_2082.pdf",
+     384
     ]
    ],
-   "ctx_chars": 10002
+   "ctx_chars": 9703
   },
   {
    "family": "SLR",
@@ -518,15 +518,11 @@
      186
     ],
     [
-     "directive_2082.pdf",
-     11
-    ],
-    [
-     "directive_2082.pdf",
-     79
+     "Unified_directive_2082.pdf",
+     54
     ]
    ],
-   "ctx_chars": 10280
+   "ctx_chars": 9895
   },
   {
    "family": "WALLET",
@@ -548,15 +544,15 @@
      47
     ],
     [
-     "directive_2081.pdf",
-     22
+     "directive_2082.pdf",
+     20
     ],
     [
-     "Unified_directive_2082.pdf",
-     17
+     "directive_2081.pdf",
+     22
     ]
    ],
-   "ctx_chars": 9471
+   "ctx_chars": 8602
   },
   {
    "family": "WALLET",
@@ -578,11 +574,15 @@
      21
     ],
     [
+     "directive_2082.pdf",
+     39
+    ],
+    [
      "Unified_directive_2082.pdf",
      195
     ]
    ],
-   "ctx_chars": 8693
+   "ctx_chars": 10529
   },
   {
    "family": "WALLET",
@@ -604,11 +604,11 @@
      23
     ],
     [
-     "directive_2082.pdf",
-     4
+     "Unified_directive_2082.pdf",
+     128
     ]
    ],
-   "ctx_chars": 10024
+   "ctx_chars": 10719
   },
   {
    "family": "OVERNIGHT",
@@ -641,7 +641,7 @@
    "style": "sloppy",
    "q": "how much money can stay in esewa wallet at night",
    "status": "PASS",
-   "note": "directive_2082.pdf:22",
+   "note": "directive_2082.pdf:22,directive_2082.pdf:21",
    "pages": [
     [
      "directive_2082.pdf",
@@ -656,15 +656,15 @@
      22
     ],
     [
-     "Unified_directive_2082.pdf",
-     180
+     "directive_2082.pdf",
+     21
     ],
     [
      "Unified_directive_2082.pdf",
-     198
+     180
     ]
    ],
-   "ctx_chars": 10660
+   "ctx_chars": 9677
   },
   {
    "family": "IBFT",
@@ -690,11 +690,11 @@
      181
     ],
     [
-     "Unified_directive_2082.pdf",
-     171
+     "directive_2082.pdf",
+     21
     ]
    ],
-   "ctx_chars": 10795
+   "ctx_chars": 9781
   },
   {
    "family": "IBFT",
@@ -742,15 +742,15 @@
      5
     ],
     [
-     "directive_2081.pdf",
-     7
+     "directive_2082.pdf",
+     21
     ],
     [
-     "Unified_directive_2082.pdf",
-     104
+     "directive_2081.pdf",
+     7
     ]
    ],
-   "ctx_chars": 9744
+   "ctx_chars": 9161
   },
   {
    "family": "CCTV",
@@ -772,15 +772,15 @@
      45
     ],
     [
-     "directive_2081.pdf",
-     20
+     "directive_2082.pdf",
+     72
     ],
     [
-     "Unified_directive_2082.pdf",
-     6
+     "directive_2081.pdf",
+     20
     ]
    ],
-   "ctx_chars": 8280
+   "ctx_chars": 9068
   },
   {
    "family": "TTR",
@@ -858,15 +858,15 @@
      7
     ],
     [
-     "directive_2081.pdf",
-     20
+     "directive_2082.pdf",
+     45
     ],
     [
-     "Unified_directive_2082.pdf",
-     17
+     "directive_2081.pdf",
+     20
     ]
    ],
-   "ctx_chars": 10485
+   "ctx_chars": 9015
   },
   {
    "family": "ATM_2082",
@@ -1064,15 +1064,15 @@
      10
     ],
     [
-     "Annual_Report_2024.pdf",
-     33
+     "Annual_Report_2025.pdf",
+     57
     ],
     [
-     "Unified_directive_2080.pdf",
-     56
+     "Annual_Report_2024.pdf",
+     33
     ]
    ],
-   "ctx_chars": 9962
+   "ctx_chars": 8568
   },
   {
    "family": "DIR_LOAN",
@@ -1198,11 +1198,11 @@
      37
     ],
     [
-     "Unified_directive_2081.pdf",
-     34
+     "Unified_directive_2082.pdf",
+     103
     ]
    ],
-   "ctx_chars": 10827
+   "ctx_chars": 10059
   },
   {
    "family": "CRR",
@@ -1224,11 +1224,11 @@
      118
     ],
     [
-     "Unified_directive_2081.pdf",
-     118
+     "Unified_directive_2082.pdf",
+     450
     ]
    ],
-   "ctx_chars": 8722
+   "ctx_chars": 9443
   },
   {
    "family": "RW_RESI",
@@ -1250,11 +1250,11 @@
      40
     ],
     [
-     "Annual_Report_2025.pdf",
-     28
+     "Unified_directive_2082.pdf",
+     226
     ]
    ],
-   "ctx_chars": 10347
+   "ctx_chars": 10900
   },
   {
    "family": "RW_OD",
@@ -1276,11 +1276,11 @@
      226
     ],
     [
-     "Annual_Report_2025.pdf",
-     28
+     "Unified_directive_2082.pdf",
+     225
     ]
    ],
-   "ctx_chars": 10328
+   "ctx_chars": 10881
   },
   {
    "family": "CAR_BREACH",
@@ -1302,8 +1302,8 @@
      203
     ],
     [
-     "Unified_directive_2081.pdf",
-     239
+     "Unified_directive_2082.pdf",
+     260
     ]
    ],
    "ctx_chars": 10867
@@ -1328,11 +1328,93 @@
      246
     ],
     [
-     "Unified_directive_2081.pdf",
-     262
+     "Unified_directive_2082.pdf",
+     223
     ]
    ],
-   "ctx_chars": 8932
+   "ctx_chars": 9020
+  },
+  {
+   "family": "MOBILE_LIMIT",
+   "style": "en",
+   "q": "What is the daily transaction limit for mobile banking?",
+   "status": "PASS",
+   "note": "directive_2082.pdf:21",
+   "pages": [
+    [
+     "directive_2082.pdf",
+     22
+    ],
+    [
+     "directive_2082.pdf",
+     21
+    ],
+    [
+     "directive_2082.pdf",
+     23
+    ],
+    [
+     "directive_2082.pdf",
+     10
+    ]
+   ],
+   "ctx_chars": 8215
+  },
+  {
+   "family": "MOBILE_LIMIT",
+   "style": "np",
+   "q": "मोबाइल बैंकिङको दैनिक कारोबार सीमा कति हो?",
+   "status": "PASS",
+   "note": "directive_2082.pdf:21",
+   "pages": [
+    [
+     "directive_2082.pdf",
+     10
+    ],
+    [
+     "directive_2082.pdf",
+     23
+    ],
+    [
+     "directive_2082.pdf",
+     22
+    ],
+    [
+     "directive_2082.pdf",
+     21
+    ]
+   ],
+   "ctx_chars": 8215
+  },
+  {
+   "family": "MOBILE_LIMIT",
+   "style": "short",
+   "q": "mob banking limit",
+   "status": "PARTIAL",
+   "note": "retrieved directive_2082.pdf:42,directive_2082.pdf:45,directive_2082.pdf:10",
+   "pages": [
+    [
+     "directive_2082.pdf",
+     42
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     409
+    ],
+    [
+     "directive_2082.pdf",
+     45
+    ],
+    [
+     "directive_2082.pdf",
+     10
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     129
+    ]
+   ],
+   "ctx_chars": 8220
   }
  ],
  "behaviour": [
