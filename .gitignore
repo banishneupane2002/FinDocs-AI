@@ -35,3 +35,6 @@ ngrok.exe
 
 # Per-run test output (baseline_results.json IS committed)
 tests/latest_results*.json
+
+# Question log written when no Google Sheet is configured (may contain user questions)
+logs/
