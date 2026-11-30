@@ -17,6 +17,9 @@ from core.routing import (extract_target_directive_number, get_directive_ranges_
 # 0.7 was chosen with tests/run_eval.py: 0.7, 0.5 and 0.35 gave the same gains, so the gentlest
 # one is used; schedule-only answers (e.g. Capital Adequacy Framework risk weights) still pass.
 SCHEDULE_PAGE_WEIGHT = 0.7
+# Weight of the best-matching translated phrase in keyword search; equal to the user's own keyword
+# search (1.3), so the Groq translation can help a question but never outvote it.
+TRANSLATED_PHRASE_WEIGHT = 1.3
 _SCHEDULE_INTENT = re.compile(r'अनुसूची|फाराम|ढाँचा|schedule|annex|form\b|forms\b|format|template', re.IGNORECASE)
 
 _TRANSLATION_CACHE = {}
@@ -279,6 +282,10 @@ def hybrid_search(user_query: str, table, model, translated_terms: str = "", sel
             pass
 
     # 4. Multi-Concept Sparse Search on Translated Terms (handles compound concepts without LLM calls)
+    # Each translated phrase is searched separately, but a page only keeps its BEST phrase score,
+    # weighted like the user's own keyword search. Previously every phrase hit was ADDED (weight
+    # 2.2 each), so 3-6 phrases could outvote the question itself 5-10x and drag English questions
+    # (answer in an English schedule) to Nepali chapters. Tuned with tests/run_eval.py --expansion.
     s_trans_scores = {}
     s_trans_rows = {}
     if translated_terms and translated_terms.strip():
@@ -300,7 +307,7 @@ def hybrid_search(user_query: str, table, model, translated_terms: str = "", sel
                         s_t = s_t.where(where_filter)
                     for rank, (_, row) in enumerate(s_t.limit(20).to_pandas().iterrows(), 1):
                         k = (row['source'], int(row['page']))
-                        s_trans_scores[k] = s_trans_scores.get(k, 0.0) + (2.2 / (k_const + rank))
+                        s_trans_scores[k] = max(s_trans_scores.get(k, 0.0), TRANSLATED_PHRASE_WEIGHT / (k_const + rank))
                         if k not in s_trans_rows:
                             s_trans_rows[k] = row
                 except Exception:
