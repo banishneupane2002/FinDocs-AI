@@ -41,7 +41,7 @@ This guide explains **every single problem faced during development**, what caus
 20. [Problem 20: The "Ghost Citation" Hallucination Bug](#problem-20-the-ghost-citation-hallucination-bug)
 21. [Problem 21: The 200-Page PDF Manual Scrolling Fatigue](#problem-21-the-200-page-pdf-manual-scrolling-fatigue)
 
-**Part 2: The Retrieval Quality Audit:** [Problems 30–37](#part-2-the-retrieval-quality-audit-problems-3037)
+**Part 2: The Retrieval Quality Audit:** [Problems 30–38](#part-2-the-retrieval-quality-audit-problems-3038)
 
 ---
 
@@ -676,7 +676,7 @@ During end-to-end user testing of regulatory queries, two critical operational i
 
 ---
 
-## Part 2: The Retrieval Quality Audit (Problems 30–37)
+## Part 2: The Retrieval Quality Audit (Problems 30–38)
 
 The fixes below came from one audit question: **when an employee asks something, does the correct answer actually reach the AI?** The AI can only answer from the pages it is given (the "context"), so a wrong or missing page means a wrong or "not found" answer, however good the AI is.
 
@@ -810,6 +810,24 @@ Most of these are **cross-language** gaps (question and answer in different lang
 
 ---
 
+### 38. The Translation That Outvoted the Question
+
+#### In Simple Words
+Before searching, the app asks Groq to translate the question's key words (English ⇄ Nepali), and then searches with both the question and the translation. Think of the search as a **vote**: the question had about 1 vote, but **each** translated phrase had about 2 votes, and there are 3–6 phrases. So the translation always won.
+
+That went wrong for: *"risk weight for Claims on Foreign Government and Central Bank"*. Groq translated it correctly into Nepali (*"विदेशी सरकार … जोखिम तौल"*), but the answer is in an **English** table (page 246, rule on page 267). The Nepali words outvoted the English question and pulled the search to the Nepali *Risk Management* chapter, so the AI said *"not found"*.
+
+The earlier tests could not see this because, to save tokens, they skipped the translation step.
+
+#### The Technical Solution
+* **Record once, replay forever:** `tests/record_expansions.py` ran *only* the translation step once for all 49 test questions (rate-limited) and saved the results in `tests/expansions.json`. `python tests/run_eval.py --expansion` replays them, so the tests now measure what the live app really does, at zero token cost.
+* **Fair voting:** each translated phrase is still searched, but a page keeps only its **best** phrase score, at the **same weight as the user's own words** (`TRANSLATED_PHRASE_WEIGHT = 1.3` in `core/search.py`). Translation can now help a question but never outvote it.
+* **Result (real app behaviour):** **38 → 44 of 49** questions answered, including the reported one. Without translation nothing changed (41 of 49).
+* **Honest trade-off:** 2 questions that were only rescued *because* translation dominated now miss (*"wallet bata bank ma kati pathauna milcha"* and *"सञ्चालकले आफ्नै संस्थाबाट कर्जा लिन पाउँछ?"*). Every setting that kept those two broke 4–6 others, so the fair vote was chosen.
+* **Token use is unchanged:** the answer context stays capped at 5 pages / 8,000 characters. The translation call itself costs roughly 1,300 tokens per English question; the replayed tests now make it possible to measure whether that call is worth keeping.
+
+---
+
 ### Summary Checklist
 
 | # | Challenge Solved | Primary Module | Benefit |
@@ -851,3 +869,4 @@ Most of these are **cross-language** gaps (question and answer in different lang
 | **35** | Answers hidden in glossary and prompts | Figures removed, term translations kept | No stale numbers; search got better |
 | **36** | Forms crowding out rules; reports penalised | Schedule weight 0.7, neutral-question fix | 37 of 45 questions answered (was 27) |
 | **37** | Off-topic cut-off; open gaps | Measured and documented | Unsafe cut-off rejected; 8 known gaps listed |
+| **38** | Groq translation outvoted the question | Recorded translations + best-phrase vote at equal weight | Real app: 38 → 44 of 49 questions answered |
