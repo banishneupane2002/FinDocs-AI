@@ -33,6 +33,8 @@ FAMILIES = {
     "RW_RESI":   (UD, r"residential propert.{0,400}60 ?%|60 ?%.{0,60}residential", r"Unified"),
     "RW_OD":     (UD, r"Overdraft Loans shall attract risk weight of 150 ?%", r"Unified"),
     "CAR_BREACH": (UD, r"inform NRB within 30 days", r"Unified"),
+    # Reported by the user (answer on p246 table; also p222/p267 text)
+    "RW_FOREIGN": (UD, r"(?i)foreign\s+government\S*\s+and\s+(?:their\s+)?central\s+banks?.{0,120}(?:ECA|\d+\s?%)", r"Unified"),
 }
 
 # (family, style, question) -- styles mimic how different employees actually type.
@@ -85,6 +87,7 @@ CASES = [
     ("RW_RESI", "en", "What is the risk weight for claims secured by residential property?"),
     ("RW_OD", "en", "What risk weight applies to personal overdraft loans?"),
     ("CAR_BREACH", "en", "Within how many days must a bank inform NRB of a breach of minimum capital adequacy?"),
+    ("RW_FOREIGN", "en", "risk weight for Claims on Foreign Government and Central Bank"),
 ]
 
 # Behaviour cases: vague, greeting and out-of-scope questions.

@@ -64,6 +64,8 @@ def grade(family, res):
         if not m:
             continue
         src, pg = m.group(1).strip(), int(m.group(2))
+        # PDF text breaks lines mid-sentence; compare answers with whitespace collapsed
+        part = re.sub(r"\s+", " ", part)
         if re.search(doc_re, src):
             if re.search(ans_re, part, re.S):
                 answer_pages.append(f"{src}:{pg}")

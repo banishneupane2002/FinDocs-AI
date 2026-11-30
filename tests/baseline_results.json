@@ -1286,6 +1286,32 @@
     ]
    ],
    "ctx_chars": 10867
+  },
+  {
+   "family": "RW_FOREIGN",
+   "style": "en",
+   "q": "risk weight for Claims on Foreign Government and Central Bank",
+   "status": "PASS",
+   "note": "Unified_directive_2082.pdf:267,Unified_directive_2082.pdf:246",
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     267
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     222
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     246
+    ],
+    [
+     "Unified_directive_2081.pdf",
+     262
+    ]
+   ],
+   "ctx_chars": 8932
   }
  ],
  "behaviour": [
