@@ -28,6 +28,10 @@ FAMILIES = {
     "DIR_LOAN":  (r"Annual_Report_2025|Unified_directive_2082", r"educational loan|hire purchase|शैक्षिक कर्जा", r"Unified|Annual"),
     "NBL":       (r"Annual_Report_202[45]", r"1937", r"Annual_Report"),
     "SOL_2080":  (r"Unified_directive_2080", r"२५ प्रतिशत", r"Unified"),
+    # Answers that exist ONLY in the schedules (अनुसूची) -- the English Capital Adequacy Framework
+    "RW_RESI":   (UD, r"residential propert.{0,400}60 ?%|60 ?%.{0,60}residential", r"Unified"),
+    "RW_OD":     (UD, r"Overdraft Loans shall attract risk weight of 150 ?%", r"Unified"),
+    "CAR_BREACH": (UD, r"inform NRB within 30 days", r"Unified"),
 }
 
 # (family, style, question) -- styles mimic how different employees actually type.
@@ -77,6 +81,9 @@ CASES = [
     ("SOL_2080", "year", "2080 को निर्देशन अनुसार एकल ग्राहक कर्जा सीमा कति थियो?"),
     ("SOL", "noyear", "What is the single obligor limit in the 2083 directive?"),
     ("CRR", "multi", "What are the CRR and SLR for finance companies, and what is the penalty if not maintained?"),
+    ("RW_RESI", "en", "What is the risk weight for claims secured by residential property?"),
+    ("RW_OD", "en", "What risk weight applies to personal overdraft loans?"),
+    ("CAR_BREACH", "en", "Within how many days must a bank inform NRB of a breach of minimum capital adequacy?"),
 ]
 
 # Behaviour cases: vague, greeting and out-of-scope questions.

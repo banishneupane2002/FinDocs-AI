@@ -146,6 +146,15 @@ def get_directive_ranges_for_pdf(pdf_filename: str) -> dict[int, tuple[int, int]
     return get_directive_layout(pdf_filename)["ranges"]
 
 
+def is_schedule_page(page, pdf_filename: str) -> bool:
+    """True if the page lies in the PDF's schedules section (अनुसूची / forms / formats)."""
+    try:
+        start = get_directive_layout(pdf_filename)["annex_start"]
+        return bool(start) and int(page) >= start
+    except Exception:
+        return False
+
+
 def to_devanagari_digits(n) -> str:
     return "".join(ARABIC_TO_NEP.get(c, c) for c in str(n))
 

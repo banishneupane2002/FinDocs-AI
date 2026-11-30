@@ -17,14 +17,14 @@
     ],
     [
      "Unified_directive_2082.pdf",
-     41
+     26
     ],
     [
      "Unified_directive_2081.pdf",
      37
     ]
    ],
-   "ctx_chars": 10915
+   "ctx_chars": 10961
   },
   {
    "family": "LTV_FHB",
@@ -50,7 +50,7 @@
      37
     ]
    ],
-   "ctx_chars": 10897
+   "ctx_chars": 10891
   },
   {
    "family": "LTV_FHB",
@@ -68,15 +68,15 @@
      397
     ],
     [
-     "Unified_directive_2082.pdf",
-     396
+     "Annual_Report_2025.pdf",
+     28
     ],
     [
-     "Unified_directive_2081.pdf",
-     37
+     "Annual_Report_2024.pdf",
+     27
     ]
    ],
-   "ctx_chars": 9883
+   "ctx_chars": 9823
   },
   {
    "family": "LTV_FHB",
@@ -87,10 +87,6 @@
    "pages": [
     [
      "Unified_directive_2082.pdf",
-     40
-    ],
-    [
-     "Unified_directive_2082.pdf",
      171
     ],
     [
@@ -98,11 +94,15 @@
      26
     ],
     [
+     "Unified_directive_2082.pdf",
+     40
+    ],
+    [
      "Unified_directive_2081.pdf",
-     25
+     167
     ]
    ],
-   "ctx_chars": 10936
+   "ctx_chars": 10951
   },
   {
    "family": "LTV_FHB",
@@ -113,22 +113,22 @@
    "pages": [
     [
      "Unified_directive_2082.pdf",
+     40
+    ],
+    [
+     "Unified_directive_2082.pdf",
      397
     ],
     [
      "Unified_directive_2082.pdf",
-     396
+     26
     ],
     [
-     "Unified_directive_2082.pdf",
-     40
-    ],
-    [
-     "Unified_directive_2081.pdf",
-     392
+     "Annual_Report_2025.pdf",
+     28
     ]
    ],
-   "ctx_chars": 9845
+   "ctx_chars": 10359
   },
   {
    "family": "LTV_RE",
@@ -143,18 +143,18 @@
     ],
     [
      "Unified_directive_2082.pdf",
-     396
+     397
     ],
     [
      "Unified_directive_2082.pdf",
-     397
+     396
     ],
     [
      "Unified_directive_2081.pdf",
      37
     ]
    ],
-   "ctx_chars": 9883
+   "ctx_chars": 9884
   },
   {
    "family": "LTV_RE",
@@ -173,40 +173,40 @@
     ],
     [
      "Unified_directive_2082.pdf",
-     33
-    ],
-    [
-     "Unified_directive_2081.pdf",
-     392
-    ]
-   ],
-   "ctx_chars": 10907
-  },
-  {
-   "family": "LTV_RE",
-   "style": "sloppy",
-   "q": "real estat lone ltv kati",
-   "status": "PASS",
-   "note": "Unified_directive_2082.pdf:40,Unified_directive_2082.pdf:26",
-   "pages": [
-    [
-     "Unified_directive_2082.pdf",
-     40
-    ],
-    [
-     "Unified_directive_2082.pdf",
-     26
-    ],
-    [
-     "Unified_directive_2082.pdf",
-     397
+     407
     ],
     [
      "Unified_directive_2081.pdf",
      37
     ]
    ],
-   "ctx_chars": 10945
+   "ctx_chars": 10298
+  },
+  {
+   "family": "LTV_RE",
+   "style": "sloppy",
+   "q": "real estat lone ltv kati",
+   "status": "PASS",
+   "note": "Unified_directive_2082.pdf:26,Unified_directive_2082.pdf:40",
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     26
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     40
+    ],
+    [
+     "Annual_Report_2024.pdf",
+     10
+    ],
+    [
+     "Annual_Report_2025.pdf",
+     10
+    ]
+   ],
+   "ctx_chars": 8438
   },
   {
    "family": "SOL",
@@ -224,15 +224,15 @@
      37
     ],
     [
-     "Unified_directive_2082.pdf",
-     448
-    ],
-    [
      "Unified_directive_2081.pdf",
      34
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     448
     ]
    ],
-   "ctx_chars": 10837
+   "ctx_chars": 10827
   },
   {
    "family": "SOL",
@@ -243,22 +243,22 @@
    "pages": [
     [
      "Unified_directive_2082.pdf",
-     36
-    ],
-    [
-     "Unified_directive_2082.pdf",
      448
     ],
     [
      "Unified_directive_2082.pdf",
-     39
+     36
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     37
     ],
     [
      "Unified_directive_2081.pdf",
      34
     ]
    ],
-   "ctx_chars": 10837
+   "ctx_chars": 10827
   },
   {
    "family": "SOL",
@@ -277,14 +277,14 @@
     ],
     [
      "Unified_directive_2082.pdf",
-     385
+     33
     ],
     [
      "Unified_directive_2081.pdf",
      33
     ]
    ],
-   "ctx_chars": 10913
+   "ctx_chars": 10917
   },
   {
    "family": "SOL",
@@ -306,15 +306,15 @@
      227
     ],
     [
-     "Unified_directive_2081.pdf",
-     330
+     "directive_2082.pdf",
+     11
     ],
     [
      "directive_2082.pdf",
      83
     ]
    ],
-   "ctx_chars": 10087
+   "ctx_chars": 9665
   },
   {
    "family": "SOL",
@@ -325,7 +325,7 @@
    "pages": [
     [
      "Unified_directive_2082.pdf",
-     37
+     103
     ],
     [
      "Unified_directive_2082.pdf",
@@ -333,21 +333,21 @@
     ],
     [
      "Unified_directive_2082.pdf",
-     448
+     37
     ],
     [
      "directive_2082.pdf",
-     16
+     79
     ]
    ],
-   "ctx_chars": 9239
+   "ctx_chars": 9589
   },
   {
    "family": "CRR",
    "style": "en",
    "q": "What is the CRR requirement for finance companies?",
-   "status": "PARTIAL",
-   "note": "retrieved Unified_directive_2082.pdf:450,Unified_directive_2082.pdf:268,Unified_directive_2082.pdf:84",
+   "status": "PASS",
+   "note": "Unified_directive_2082.pdf:118",
    "pages": [
     [
      "Unified_directive_2082.pdf",
@@ -355,18 +355,18 @@
     ],
     [
      "Unified_directive_2082.pdf",
-     268
+     120
     ],
     [
      "Unified_directive_2082.pdf",
-     84
+     118
     ],
     [
-     "directive_2082.pdf",
-     62
+     "Unified-Directives-2077.pdf",
+     437
     ]
    ],
-   "ctx_chars": 10041
+   "ctx_chars": 10304
   },
   {
    "family": "CRR",
@@ -385,14 +385,14 @@
     ],
     [
      "Unified_directive_2082.pdf",
-     117
+     119
     ],
     [
-     "Unified_directive_2081.pdf",
-     414
+     "directive_2082.pdf",
+     66
     ]
    ],
-   "ctx_chars": 10489
+   "ctx_chars": 9895
   },
   {
    "family": "CRR",
@@ -403,7 +403,7 @@
    "pages": [
     [
      "Unified_directive_2082.pdf",
-     197
+     120
     ],
     [
      "Unified_directive_2082.pdf",
@@ -411,40 +411,40 @@
     ],
     [
      "Unified_directive_2082.pdf",
-     120
+     197
     ],
     [
      "Unified_directive_2081.pdf",
-     115
+     117
     ]
    ],
-   "ctx_chars": 10089
+   "ctx_chars": 10470
   },
   {
    "family": "CRR",
    "style": "sloppy",
    "q": "how much cash reserve we need to keep in nrb",
-   "status": "PARTIAL",
-   "note": "retrieved Unified_directive_2082.pdf:373,Unified_directive_2082.pdf:372,Unified_directive_2082.pdf:197",
+   "status": "PASS",
+   "note": "Unified_directive_2082.pdf:118",
    "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     120
+    ],
     [
      "Unified_directive_2082.pdf",
      373
     ],
     [
      "Unified_directive_2082.pdf",
-     372
+     118
     ],
     [
-     "Unified_directive_2082.pdf",
-     197
-    ],
-    [
-     "Unified_directive_2081.pdf",
-     368
+     "Annual_Report_2024.pdf",
+     9
     ]
    ],
-   "ctx_chars": 10901
+   "ctx_chars": 9044
   },
   {
    "family": "SLR",
@@ -462,15 +462,15 @@
      121
     ],
     [
-     "Unified_directive_2082.pdf",
-     450
+     "Annual_Report_2025.pdf",
+     43
     ],
     [
      "Unified_directive_2081.pdf",
      117
     ]
    ],
-   "ctx_chars": 9828
+   "ctx_chars": 9920
   },
   {
    "family": "SLR",
@@ -485,18 +485,18 @@
     ],
     [
      "Unified_directive_2082.pdf",
-     384
+     121
     ],
     [
      "Unified_directive_2082.pdf",
-     419
+     17
     ],
     [
      "Unified_directive_2081.pdf",
      117
     ]
    ],
-   "ctx_chars": 10564
+   "ctx_chars": 10002
   },
   {
    "family": "SLR",
@@ -507,52 +507,56 @@
    "pages": [
     [
      "Unified_directive_2082.pdf",
-     121
-    ],
-    [
-     "Unified_directive_2082.pdf",
      120
     ],
     [
      "Unified_directive_2082.pdf",
-     54
+     121
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     186
     ],
     [
      "directive_2082.pdf",
-     85
+     11
+    ],
+    [
+     "directive_2082.pdf",
+     79
     ]
    ],
-   "ctx_chars": 9523
+   "ctx_chars": 10280
   },
   {
    "family": "WALLET",
    "style": "en",
    "q": "What is the daily limit for transferring from a wallet to a bank account?",
    "status": "PARTIAL",
-   "note": "retrieved directive_2082.pdf:47,directive_2082.pdf:22,directive_2082.pdf:20",
+   "note": "retrieved directive_2082.pdf:22,directive_2082.pdf:23,directive_2082.pdf:47",
    "pages": [
-    [
-     "directive_2082.pdf",
-     47
-    ],
     [
      "directive_2082.pdf",
      22
     ],
     [
      "directive_2082.pdf",
-     20
+     23
+    ],
+    [
+     "directive_2082.pdf",
+     47
+    ],
+    [
+     "directive_2081.pdf",
+     22
     ],
     [
      "Unified_directive_2082.pdf",
-     238
-    ],
-    [
-     "Unified_directive_2082.pdf",
-     282
+     17
     ]
    ],
-   "ctx_chars": 9805
+   "ctx_chars": 9471
   },
   {
    "family": "WALLET",
@@ -563,11 +567,7 @@
    "pages": [
     [
      "directive_2082.pdf",
-     21
-    ],
-    [
-     "Unified_directive_2082.pdf",
-     195
+     18
     ],
     [
      "directive_2082.pdf",
@@ -575,17 +575,21 @@
     ],
     [
      "directive_2082.pdf",
-     35
+     21
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     195
     ]
    ],
-   "ctx_chars": 8819
+   "ctx_chars": 8693
   },
   {
    "family": "WALLET",
    "style": "roman",
    "q": "wallet bata bank ma kati pathauna milcha",
    "status": "PARTIAL",
-   "note": "retrieved directive_2082.pdf:4,directive_2082.pdf:48,directive_2082.pdf:83",
+   "note": "retrieved directive_2082.pdf:4,directive_2082.pdf:18,directive_2082.pdf:20",
    "pages": [
     [
      "Unified_directive_2082.pdf",
@@ -593,29 +597,59 @@
     ],
     [
      "Unified_directive_2082.pdf",
-     23
+     187
     ],
     [
      "Unified_directive_2082.pdf",
-     128
+     23
     ],
     [
      "directive_2082.pdf",
      4
     ]
    ],
-   "ctx_chars": 9938
+   "ctx_chars": 10024
   },
   {
    "family": "OVERNIGHT",
    "style": "en",
    "q": "What is the maximum overnight balance allowed in a wallet?",
    "status": "PASS",
-   "note": "directive_2082.pdf:20,directive_2082.pdf:22,directive_2082.pdf:21",
+   "note": "directive_2082.pdf:22",
    "pages": [
     [
      "directive_2082.pdf",
-     20
+     22
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     118
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     180
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     187
+    ]
+   ],
+   "ctx_chars": 9929
+  },
+  {
+   "family": "OVERNIGHT",
+   "style": "sloppy",
+   "q": "how much money can stay in esewa wallet at night",
+   "status": "PASS",
+   "note": "directive_2082.pdf:22",
+   "pages": [
+    [
+     "directive_2082.pdf",
+     23
+    ],
+    [
+     "directive_2082.pdf",
+     48
     ],
     [
      "directive_2082.pdf",
@@ -626,97 +660,67 @@
      180
     ],
     [
-     "directive_2082.pdf",
-     21
+     "Unified_directive_2082.pdf",
+     198
     ]
    ],
-   "ctx_chars": 8508
-  },
-  {
-   "family": "OVERNIGHT",
-   "style": "sloppy",
-   "q": "how much money can stay in esewa wallet at night",
-   "status": "PARTIAL",
-   "note": "retrieved directive_2082.pdf:48,directive_2082.pdf:47,directive_2082.pdf:49",
-   "pages": [
-    [
-     "directive_2082.pdf",
-     48
-    ],
-    [
-     "directive_2082.pdf",
-     47
-    ],
-    [
-     "directive_2082.pdf",
-     49
-    ],
-    [
-     "Unified_directive_2082.pdf",
-     180
-    ],
-    [
-     "Unified_directive_2082.pdf",
-     368
-    ]
-   ],
-   "ctx_chars": 6657
+   "ctx_chars": 10660
   },
   {
    "family": "IBFT",
    "style": "en",
    "q": "What is the maximum IBFT fee per transaction?",
    "status": "PASS",
-   "note": "directive_2082.pdf:24,directive_2082.pdf:23",
+   "note": "directive_2082.pdf:23,directive_2082.pdf:22,directive_2082.pdf:24",
    "pages": [
-    [
-     "directive_2082.pdf",
-     24
-    ],
-    [
-     "directive_2082.pdf",
-     21
-    ],
     [
      "directive_2082.pdf",
      23
     ],
     [
-     "directive_2081.pdf",
-     24
+     "directive_2082.pdf",
+     22
     ],
     [
-     "Unified_directive_2082.pdf",
-     175
-    ]
-   ],
-   "ctx_chars": 8555
-  },
-  {
-   "family": "IBFT",
-   "style": "sloppy",
-   "q": "charge for sending money to other bank from mobile app",
-   "status": "PASS",
-   "note": "directive_2082.pdf:24",
-   "pages": [
+     "directive_2082.pdf",
+     24
+    ],
     [
      "Unified_directive_2082.pdf",
      181
     ],
     [
      "Unified_directive_2082.pdf",
-     231
-    ],
+     171
+    ]
+   ],
+   "ctx_chars": 10795
+  },
+  {
+   "family": "IBFT",
+   "style": "sloppy",
+   "q": "charge for sending money to other bank from mobile app",
+   "status": "PASS",
+   "note": "directive_2082.pdf:23",
+   "pages": [
     [
-     "Unified_directive_2082.pdf",
-     275
+     "directive_2082.pdf",
+     23
     ],
     [
      "directive_2082.pdf",
-     24
+     21
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     181
+    ],
+    [
+     "directive_2081.pdf",
+     23
     ]
    ],
-   "ctx_chars": 9320
+   "ctx_chars": 8604
   },
   {
    "family": "CCTV",
@@ -727,33 +731,33 @@
    "pages": [
     [
      "directive_2082.pdf",
+     7
+    ],
+    [
+     "directive_2082.pdf",
      20
     ],
     [
      "directive_2082.pdf",
-     45
+     5
     ],
     [
-     "directive_2082.pdf",
+     "directive_2081.pdf",
      7
     ],
     [
      "Unified_directive_2082.pdf",
-     385
-    ],
-    [
-     "Unified_directive_2082.pdf",
-     425
+     104
     ]
    ],
-   "ctx_chars": 10491
+   "ctx_chars": 9744
   },
   {
    "family": "CCTV",
    "style": "sloppy",
    "q": "atm camera recording kati din rakhnu parcha",
-   "status": "PARTIAL",
-   "note": "retrieved directive_2082.pdf:20,directive_2082.pdf:45,directive_2082.pdf:47",
+   "status": "PASS",
+   "note": "directive_2082.pdf:7",
    "pages": [
     [
      "directive_2082.pdf",
@@ -761,22 +765,22 @@
     ],
     [
      "directive_2082.pdf",
+     7
+    ],
+    [
+     "directive_2082.pdf",
      45
     ],
     [
-     "Unified_directive_2082.pdf",
-     409
+     "directive_2081.pdf",
+     20
     ],
     [
      "Unified_directive_2082.pdf",
-     189
-    ],
-    [
-     "Unified_directive_2082.pdf",
-     416
+     6
     ]
    ],
-   "ctx_chars": 7561
+   "ctx_chars": 8280
   },
   {
    "family": "TTR",
@@ -786,23 +790,27 @@
    "note": "directive_2082.pdf:80",
    "pages": [
     [
-     "Unified_directive_2082.pdf",
-     170
-    ],
-    [
      "directive_2082.pdf",
      80
     ],
     [
      "Unified_directive_2082.pdf",
-     443
+     170
+    ],
+    [
+     "directive_2082.pdf",
+     54
+    ],
+    [
+     "directive_2081.pdf",
+     79
     ],
     [
      "Unified_directive_2082.pdf",
-     37
+     443
     ]
    ],
-   "ctx_chars": 9315
+   "ctx_chars": 8796
   },
   {
    "family": "TTR",
@@ -818,7 +826,7 @@
    "style": "en",
    "q": "What is the daily ATM cash withdrawal limit on a debit card?",
    "status": "PASS",
-   "note": "directive_2082.pdf:20",
+   "note": "directive_2082.pdf:20,directive_2082.pdf:22",
    "pages": [
     [
      "directive_2082.pdf",
@@ -826,22 +834,22 @@
     ],
     [
      "directive_2082.pdf",
-     45
+     22
     ],
     [
-     "Unified_directive_2082.pdf",
-     409
+     "directive_2082.pdf",
+     7
     ],
     [
      "directive_2081.pdf",
      20
     ],
     [
-     "directive_2082.pdf",
-     47
+     "Unified_directive_2082.pdf",
+     17
     ]
    ],
-   "ctx_chars": 6573
+   "ctx_chars": 10485
   },
   {
    "family": "ATM_2082",
@@ -852,26 +860,26 @@
    "pages": [
     [
      "directive_2082.pdf",
-     45
-    ],
-    [
-     "directive_2082.pdf",
      20
     ],
     [
-     "Unified_directive_2082.pdf",
-     410
+     "directive_2082.pdf",
+     45
     ],
     [
      "directive_2082.pdf",
      5
     ],
     [
+     "directive_2081.pdf",
+     20
+    ],
+    [
      "Unified_directive_2082.pdf",
-     372
+     180
     ]
    ],
-   "ctx_chars": 8986
+   "ctx_chars": 9582
   },
   {
    "family": "ATM_2082",
@@ -882,7 +890,7 @@
    "pages": [
     [
      "Unified_directive_2082.pdf",
-     425
+     190
     ],
     [
      "directive_2081.pdf",
@@ -894,21 +902,17 @@
     ],
     [
      "Unified_directive_2082.pdf",
-     409
-    ],
-    [
-     "directive_2082.pdf",
-     45
+     17
     ]
    ],
-   "ctx_chars": 9013
+   "ctx_chars": 9140
   },
   {
    "family": "NPL_FC24",
    "style": "en",
    "q": "What was the NPL ratio of finance companies in mid-July 2024?",
    "status": "PASS",
-   "note": "Annual_Report_2024.pdf:13",
+   "note": "Annual_Report_2024.pdf:13,Annual_Report_2024.pdf:37",
    "pages": [
     [
      "Annual_Report_2024.pdf",
@@ -916,7 +920,7 @@
     ],
     [
      "Annual_Report_2024.pdf",
-     28
+     37
     ],
     [
      "Annual_Report_2024.pdf",
@@ -924,17 +928,21 @@
     ],
     [
      "Annual_Report_2024.pdf",
-     21
+     10
+    ],
+    [
+     "Annual_Report_2024.pdf",
+     28
     ]
    ],
-   "ctx_chars": 8783
+   "ctx_chars": 9448
   },
   {
    "family": "NPL_FC24",
    "style": "np",
    "q": "२०२४ मा वित्त कम्पनीहरूको खराब कर्जा अनुपात कति थियो?",
    "status": "PARTIAL",
-   "note": "retrieved Annual_Report_2024.pdf:32,Annual_Report_2024.pdf:26,Annual_Report_2024.pdf:41",
+   "note": "retrieved Annual_Report_2024.pdf:32,Annual_Report_2024.pdf:92,Annual_Report_2024.pdf:72",
    "pages": [
     [
      "Annual_Report_2024.pdf",
@@ -942,7 +950,41 @@
     ],
     [
      "Annual_Report_2024.pdf",
+     92
+    ],
+    [
+     "Annual_Report_2024.pdf",
+     72
+    ],
+    [
+     "Annual_Report_2024.pdf",
      26
+    ],
+    [
+     "Annual_Report_2024.pdf",
+     41
+    ]
+   ],
+   "ctx_chars": 10301
+  },
+  {
+   "family": "NPL_FC24",
+   "style": "short",
+   "q": "fc npl 2024",
+   "status": "PASS",
+   "note": "Annual_Report_2024.pdf:13",
+   "pages": [
+    [
+     "Annual_Report_2024.pdf",
+     83
+    ],
+    [
+     "Annual_Report_2024.pdf",
+     92
+    ],
+    [
+     "Annual_Report_2024.pdf",
+     13
     ],
     [
      "Annual_Report_2024.pdf",
@@ -953,37 +995,7 @@
      10
     ]
    ],
-   "ctx_chars": 8650
-  },
-  {
-   "family": "NPL_FC24",
-   "style": "short",
-   "q": "fc npl 2024",
-   "status": "PASS",
-   "note": "Annual_Report_2024.pdf:13,Annual_Report_2024.pdf:90",
-   "pages": [
-    [
-     "Annual_Report_2024.pdf",
-     13
-    ],
-    [
-     "Annual_Report_2024.pdf",
-     92
-    ],
-    [
-     "Annual_Report_2024.pdf",
-     83
-    ],
-    [
-     "Annual_Report_2024.pdf",
-     41
-    ],
-    [
-     "Annual_Report_2024.pdf",
-     90
-    ]
-   ],
-   "ctx_chars": 8806
+   "ctx_chars": 9073
   },
   {
    "family": "FC_PROFIT",
@@ -998,11 +1010,11 @@
     ],
     [
      "Annual_Report_2025.pdf",
-     41
+     10
     ],
     [
      "Annual_Report_2025.pdf",
-     83
+     44
     ],
     [
      "Annual_Report_2025.pdf",
@@ -1010,47 +1022,43 @@
     ],
     [
      "Annual_Report_2025.pdf",
-     10
+     41
     ]
    ],
-   "ctx_chars": 7175
+   "ctx_chars": 8371
   },
   {
    "family": "FC_PROFIT",
    "style": "vague",
    "q": "finance companies were in loss last year?",
    "status": "PARTIAL",
-   "note": "retrieved Annual_Report_2025.pdf:89",
+   "note": "retrieved Annual_Report_2025.pdf:43",
    "pages": [
     [
-     "Unified_directive_2082.pdf",
-     345
+     "Annual_Report_2025.pdf",
+     43
     ],
     [
      "Unified_directive_2082.pdf",
-     27
-    ],
-    [
-     "Unified_directive_2082.pdf",
-     367
-    ],
-    [
-     "Unified_directive_2081.pdf",
-     340
+     18
     ],
     [
      "Annual_Report_2024.pdf",
-     80
+     33
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     14
     ]
    ],
-   "ctx_chars": 9323
+   "ctx_chars": 9191
   },
   {
    "family": "DIR_LOAN",
    "style": "en",
    "q": "Can directors take a loan from their own finance company?",
    "status": "PARTIAL",
-   "note": "retrieved Unified_directive_2082.pdf:39,Unified_directive_2082.pdf:112,Unified_directive_2082.pdf:239",
+   "note": "retrieved Unified_directive_2082.pdf:39,Unified_directive_2082.pdf:112,Unified_directive_2082.pdf:8",
    "pages": [
     [
      "Unified_directive_2082.pdf",
@@ -1062,66 +1070,66 @@
     ],
     [
      "Unified_directive_2082.pdf",
-     239
+     8
     ],
     [
-     "Unified_directive_2081.pdf",
-     36
+     "Annual_Report_2024.pdf",
+     42
     ]
    ],
-   "ctx_chars": 10934
+   "ctx_chars": 10453
   },
   {
    "family": "DIR_LOAN",
    "style": "np",
    "q": "सञ्चालकले आफ्नै संस्थाबाट कर्जा लिन पाउँछ?",
    "status": "PARTIAL",
-   "note": "retrieved Unified_directive_2082.pdf:112,Unified_directive_2082.pdf:58,Unified_directive_2082.pdf:57",
+   "note": "retrieved Unified_directive_2082.pdf:112,Unified_directive_2082.pdf:60,Unified_directive_2082.pdf:58",
    "pages": [
-    [
-     "Unified_directive_2082.pdf",
-     112
-    ],
     [
      "directive_2082.pdf",
      56
     ],
     [
      "Unified_directive_2082.pdf",
-     58
+     112
     ],
     [
      "Unified_directive_2082.pdf",
-     57
+     60
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     58
     ]
    ],
-   "ctx_chars": 9524
+   "ctx_chars": 10017
   },
   {
    "family": "NBL",
    "style": "en",
    "q": "When was Nepal Bank Limited established?",
    "status": "PASS",
-   "note": "Annual_Report_2024.pdf:11",
+   "note": "Annual_Report_2024.pdf:11,Annual_Report_2025.pdf:11",
    "pages": [
+    [
+     "Annual_Report_2024.pdf",
+     11
+    ],
+    [
+     "Annual_Report_2025.pdf",
+     11
+    ],
     [
      "Unified_directive_2082.pdf",
      279
     ],
     [
      "Unified_directive_2082.pdf",
-     235
-    ],
-    [
-     "Unified_directive_2082.pdf",
-     203
-    ],
-    [
-     "Annual_Report_2024.pdf",
-     11
+     7
     ]
    ],
-   "ctx_chars": 10799
+   "ctx_chars": 9873
   },
   {
    "family": "SOL_2080",
@@ -1136,18 +1144,18 @@
     ],
     [
      "Unified_directive_2080.pdf",
-     177
-    ],
-    [
-     "Unified_directive_2080.pdf",
-     136
-    ],
-    [
-     "Unified_directive_2080.pdf",
      66
+    ],
+    [
+     "Unified_directive_2080.pdf",
+     210
+    ],
+    [
+     "Unified_directive_2080.pdf",
+     203
     ]
    ],
-   "ctx_chars": 9369
+   "ctx_chars": 10484
   },
   {
    "family": "SOL",
@@ -1162,25 +1170,25 @@
     ],
     [
      "Unified_directive_2082.pdf",
-     37
+     36
     ],
     [
      "Unified_directive_2082.pdf",
-     36
+     37
     ],
     [
      "Unified_directive_2081.pdf",
      34
     ]
    ],
-   "ctx_chars": 10837
+   "ctx_chars": 10827
   },
   {
    "family": "CRR",
    "style": "multi",
    "q": "What are the CRR and SLR for finance companies, and what is the penalty if not maintained?",
-   "status": "PARTIAL",
-   "note": "retrieved Unified_directive_2082.pdf:121,Unified_directive_2082.pdf:450,Unified_directive_2082.pdf:120",
+   "status": "PASS",
+   "note": "Unified_directive_2082.pdf:118",
    "pages": [
     [
      "Unified_directive_2082.pdf",
@@ -1188,18 +1196,96 @@
     ],
     [
      "Unified_directive_2082.pdf",
-     450
-    ],
-    [
-     "Unified_directive_2082.pdf",
      120
     ],
     [
+     "Unified_directive_2082.pdf",
+     118
+    ],
+    [
      "Unified_directive_2081.pdf",
-     117
+     118
     ]
    ],
-   "ctx_chars": 9828
+   "ctx_chars": 8722
+  },
+  {
+   "family": "RW_RESI",
+   "style": "en",
+   "q": "What is the risk weight for claims secured by residential property?",
+   "status": "PASS",
+   "note": "Unified_directive_2082.pdf:269,Unified_directive_2082.pdf:225",
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     269
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     225
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     40
+    ],
+    [
+     "Annual_Report_2025.pdf",
+     28
+    ]
+   ],
+   "ctx_chars": 10347
+  },
+  {
+   "family": "RW_OD",
+   "style": "en",
+   "q": "What risk weight applies to personal overdraft loans?",
+   "status": "PASS",
+   "note": "Unified_directive_2082.pdf:270,Unified_directive_2082.pdf:226",
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     270
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     26
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     226
+    ],
+    [
+     "Annual_Report_2025.pdf",
+     28
+    ]
+   ],
+   "ctx_chars": 10328
+  },
+  {
+   "family": "CAR_BREACH",
+   "style": "en",
+   "q": "Within how many days must a bank inform NRB of a breach of minimum capital adequacy?",
+   "status": "PASS",
+   "note": "Unified_directive_2082.pdf:287,Unified_directive_2082.pdf:243",
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     287
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     243
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     203
+    ],
+    [
+     "Unified_directive_2081.pdf",
+     239
+    ]
+   ],
+   "ctx_chars": 10867
   }
  ],
  "behaviour": [
@@ -1248,8 +1334,8 @@
      340
     ],
     [
-     "Unified_directive_2082.pdf",
-     341
+     "directive_2082.pdf",
+     24
     ]
    ]
   },
@@ -1367,15 +1453,15 @@
    "pages": [
     [
      "Unified_directive_2082.pdf",
-     404
-    ],
-    [
-     "Unified_directive_2082.pdf",
      196
     ],
     [
      "Unified_directive_2082.pdf",
-     150
+     180
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     27
     ]
    ]
   },
@@ -1393,11 +1479,11 @@
     ],
     [
      "Unified_directive_2082.pdf",
-     333
+     257
     ],
     [
      "Unified_directive_2082.pdf",
-     257
+     297
     ]
    ]
   },
@@ -1411,11 +1497,11 @@
    "pages": [
     [
      "Unified_directive_2082.pdf",
-     400
+     27
     ],
     [
      "Unified_directive_2082.pdf",
-     27
+     75
     ],
     [
      "Unified_directive_2082.pdf",
@@ -1437,11 +1523,11 @@
     ],
     [
      "Unified_directive_2082.pdf",
-     7
+     139
     ],
     [
      "Unified_directive_2082.pdf",
-     139
+     145
     ]
    ]
   }

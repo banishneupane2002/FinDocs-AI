@@ -8,7 +8,16 @@ from core.lexicon import extract_meaningful_keywords, BANKING_DOMAIN_LEXICON, no
 from core.preeti import decode_preeti_text
 from core.llm import MODELS_TO_TRY
 from core.routing import (extract_target_directive_number, get_directive_ranges_for_pdf,
-                          get_directive_for_page, get_directive_title, to_devanagari_digits)
+                          get_directive_for_page, get_directive_title, to_devanagari_digits,
+                          is_schedule_page)
+
+# Schedule pages (forms, reporting formats, the English annex frameworks) share vocabulary with
+# almost any question and used to crowd out the directive text itself. Unless the question asks
+# for a schedule/form, their score is multiplied by this factor (1.0 = no effect).
+# 0.7 was chosen with tests/run_eval.py: 0.7, 0.5 and 0.35 gave the same gains, so the gentlest
+# one is used; schedule-only answers (e.g. Capital Adequacy Framework risk weights) still pass.
+SCHEDULE_PAGE_WEIGHT = 0.7
+_SCHEDULE_INTENT = re.compile(r'अनुसूची|फाराम|ढाँचा|schedule|annex|form\b|forms\b|format|template', re.IGNORECASE)
 
 _TRANSLATION_CACHE = {}
 
@@ -48,24 +57,24 @@ def expand_query_crosslingual(q: str, client, cache: dict = None) -> str:
             "You are a specialized bilingual terminology engine for Nepal Rastra Bank annual supervision reports.\n"
             "The user question is in Nepali seeking statistical data or financial indicators from English Annual Reports.\n"
             "Translate the core banking entities and financial metrics into their official English terminology and table references:\n"
-            "- एकीकृत वित्तीय स्थिति / वित्तीय विवरण -> Consolidated Statement of Financial Position, Financial Position, Annex 3.3, Balance Sheet\n"
-            "- विकास बैंक -> Development Banks, DBs, Table 3.6\n"
-            "- वाणिज्य बैंक -> Commercial Banks, CBs, Table 1.1\n"
-            "- वित्त कम्पनी -> Finance Companies, FCs, Table 4.5\n"
+            "- एकीकृत वित्तीय स्थिति / वित्तीय विवरण -> Consolidated Statement of Financial Position, Financial Position, Balance Sheet\n"
+            "- विकास बैंक -> Development Banks, DBs\n"
+            "- वाणिज्य बैंक -> Commercial Banks, CBs\n"
+            "- वित्त कम्पनी -> Finance Companies, FCs\n"
             "- जुलाई / मध्य जुलाई -> Mid-July, July\n"
             "- कुल सम्पत्ति / दायित्व -> Total Assets, Total Liabilities, Equity\n"
-            "- इन्टरनेट बैंकिङ प्रयोग गर्ने ग्राहक संख्या -> Internet Banking Customers, DBs, Table 3.6, 599,316\n"
-            "- मोबाइल बैंकिङ ग्राहक संख्या -> Mobile Banking Customers, Table 4.5, Table 3.6, 294,739\n"
-            "- कुल एटीएम संख्या -> Total ATMs, Indicators Summary, Table 3.6, Table 4.5, 5,222\n"
-            "- डेबिट कार्ड संख्या -> Debit Cards, Table 3.6, 1,216,322\n"
+            "- इन्टरनेट बैंकिङ प्रयोग गर्ने ग्राहक संख्या -> Internet Banking Customers, DBs\n"
+            "- मोबाइल बैंकिङ ग्राहक संख्या -> Mobile Banking Customers\n"
+            "- कुल एटीएम संख्या -> Total ATMs, Indicators Summary\n"
+            "- डेबिट कार्ड संख्या -> Debit Cards\n"
             "- वञ्चित क्षेत्र कर्जा -> Deprived Sector Lending\n"
             "- आधार दर -> Base Rate\n"
-            "- तनाव परीक्षण / स्ट्रेस टेस्टिङ -> Stress Testing, Liquidity Shock, Credit Shock C1\n"
+            "- तनाव परीक्षण / स्ट्रेस टेस्टिङ -> Stress Testing, Liquidity Shock\n"
             "- शीघ्र सुधारात्मक कारबाही -> Prompt Corrective Action, PCA\n"
-            "- निष्कृय कर्जा / खराब कर्जा -> Non-Performing Loans, NPL, NPL ratio, Gross NPL, Table 1.2\n"
-            "- कुल शाखा संख्या / शाखा -> Total branches, number of branches, Table 1.1, Structure of Financial Sector\n"
-            "- प्रदेश अनुसार शाखा / कर्णाली प्रदेश -> Province-wise Branch Network, Karnali Province, DB branches, FC branches, Figure 1.2\n"
-            "- वित्त कम्पनीहरूको सूची -> List of FCs, Annex 4.1, Table 2.3, Finance Companies, Best Finance Ltd., ICFC, Manjushree\n"
+            "- निष्कृय कर्जा / खराब कर्जा -> Non-Performing Loans, NPL, NPL ratio, Gross NPL\n"
+            "- कुल शाखा संख्या / शाखा -> Total branches, number of branches, Structure of Financial Sector\n"
+            "- प्रदेश अनुसार शाखा / कर्णाली प्रदेश -> Province-wise Branch Network, Karnali Province, DB branches, FC branches\n"
+            "- वित्त कम्पनीहरूको सूची -> List of FCs, Finance Companies\n"
             "- नाफा / घाटा -> net profit, net loss\n"
             "Output 3-5 comma-separated official English terms, nothing else."
         )
@@ -74,18 +83,18 @@ def expand_query_crosslingual(q: str, client, cache: dict = None) -> str:
             "You are a specialized regulatory terminology engine for Nepal Rastra Bank Unified and Payment Directives.\n"
             "The user question is in Nepali seeking regulatory provisions, limits, and timelines from Nepali directives.\n"
             "Expand key regulatory concepts into their official NRB Devanagari terminology, clause references, and numerical caps:\n"
-            "- वालेटबाट बैंक खातामा दैनिक फण्ड ट्रान्सफर सीमा -> वालेटबाट अन्य बैंक खातामा, २ लाख, १० लाख, प्रतिदिन, विद्युतीय वालेट\n"
-            "- एजेन्टमार्फत वालेटमा नगद जम्मा -> आधिकारिक प्रतिनिधि, एजेन्ट, नगद जम्मा, २५ हजार, १ लाख, प्रतिदिन\n"
-            "- एजेन्टमार्फत वालेटबाट नगद झिक्ने सीमा -> आधिकारिक प्रतिनिधि, एजेन्ट, नगद झिक्ने, ५ हजार, २५ हजार\n"
-            "- वालेटमा अधिकतम ओभरनाइट मौज्दात -> ओभरनाइट मौज्दात, ५० हजार, ५०,०००, निक्षेप बैंक खाता\n"
-            "- स्व-घोषणासम्बन्धी व्यवस्था -> सञ्चालक, स्वघोषणा, स्वःघोषणा, अनुसूची ११.१, १५ दिन\n"
-            "- कालोसूचीमा परेको एजेन्टको कुलिङ पिरियड -> आधिकारिक प्रतिनिधि, एजेन्ट, कालोसूची, फुकुवा भएको कम्तीमा ३ वर्ष पूरा भएको, ३ वर्ष, स्वघोषणा\n"
-            "- संस्थागत सुशासनसम्बन्धी व्यवस्था -> संस्थागत सुशासन, निर्देशन नं. ११, निर्देशन नं. ६, ११/०८२, ११/०८१\n"
-            "- युएसएसडी भुक्तानी सीमा -> ग्क्क्म्, USSD, १०,०००, ५,०००, दैनिक रु.१०,०००, प्रति कारोबार रु.५,०००\n"
-            "- व्यक्तिगत आवासीय घर कर्जाको अधिकतम सीमा -> व्यक्तिगत आवासीय घर कर्जा, ३ करोड, सीमा गणना गर्दा, रु. ३ करोड, ८० प्रतिशत\n"
-            "- विफल कारोबार फिर्ता / दाबी फर्छ्यौट -> विफल कारोबार, दाबी फर्छ्यौट, Force Settlement, T+1, T+3, T+30, अर्को दिन, फिर्ता\n"
-            "- सीमा कारोबार र शंकास्पद कारोबार -> सीमा कारोबार, त्त्च्, १० लाख, १५ दिन, शंकास्पद कारोबार, क्त्च्, ३ दिन, goAML\n"
-            "- पुँजी पर्याप्तता फ्रेमवर्क -> Capital Adequacy Framework, जोखिम तौल, ६० प्रतिशत\n"
+            "- वालेटबाट बैंक खातामा दैनिक फण्ड ट्रान्सफर सीमा -> वालेटबाट अन्य बैंक खातामा, प्रतिदिन, विद्युतीय वालेट\n"
+            "- एजेन्टमार्फत वालेटमा नगद जम्मा -> आधिकारिक प्रतिनिधि, एजेन्ट, नगद जम्मा, प्रतिदिन\n"
+            "- एजेन्टमार्फत वालेटबाट नगद झिक्ने सीमा -> आधिकारिक प्रतिनिधि, एजेन्ट, नगद झिक्ने\n"
+            "- वालेटमा अधिकतम ओभरनाइट मौज्दात -> ओभरनाइट मौज्दात, निक्षेप बैंक खाता\n"
+            "- स्व-घोषणासम्बन्धी व्यवस्था -> सञ्चालक, स्वघोषणा, स्वःघोषणा\n"
+            "- कालोसूचीमा परेको एजेन्टको कुलिङ पिरियड -> आधिकारिक प्रतिनिधि, एजेन्ट, कालोसूची, स्वघोषणा\n"
+            "- संस्थागत सुशासनसम्बन्धी व्यवस्था -> संस्थागत सुशासन\n"
+            "- युएसएसडी भुक्तानी सीमा -> USSD\n"
+            "- व्यक्तिगत आवासीय घर कर्जाको अधिकतम सीमा -> व्यक्तिगत आवासीय घर कर्जा, सीमा गणना गर्दा\n"
+            "- विफल कारोबार फिर्ता / दाबी फर्छ्यौट -> विफल कारोबार, दाबी फर्छ्यौट, Force Settlement, फिर्ता\n"
+            "- सीमा कारोबार र शंकास्पद कारोबार -> सीमा कारोबार, शंकास्पद कारोबार, goAML\n"
+            "- पुँजी पर्याप्तता फ्रेमवर्क -> Capital Adequacy Framework, जोखिम तौल\n"
             "- सञ्चालक ऋण -> सञ्चालक कर्जा, लिन पाउने छैन, प्रतिबन्ध\n"
             "Output 3-6 comma-separated official Devanagari terms, nothing else."
         )
@@ -94,13 +103,13 @@ def expand_query_crosslingual(q: str, client, cache: dict = None) -> str:
             "You are a specialized banking terminology engine for Nepal Rastra Bank annual supervision reports.\n"
             "The user question is in English seeking statistical data or metrics from English Annual Reports.\n"
             "Expand key entities into their official report table references, section titles, and indicators:\n"
-            "- debit cards issued by Development Banks -> Debit Cards, Development Banks, DBs, Table 3.6, Mid-July 2025, 1,216,322\n"
-            "- mobile banking customers in Finance Companies -> Mobile Banking Customers, Finance Companies, FCs, Table 4.5, 294,739\n"
-            "- total ATMs across all banks -> Total ATMs, Indicators Summary, Table 3.6, Table 4.5, 5,222\n"
-            "- NPL ratio of Finance Companies vs Commercial Banks -> NPL ratio, Gross NPL, Table 1.2, Non-Performing Loans, Financial Soundness Indicators\n"
-            "- total branches -> Total branches, number of branches, Table 1.1, Structure of Financial Sector\n"
-            "- province-wise branches Karnali -> Province-wise Branch Network, Karnali Province, DB branches, FC branches, Figure 1.2\n"
-            "- list of finance companies / finance companies in Nepal -> List of FCs, Annex 4.1, Table 2.3, Finance Companies, Best Finance Ltd., ICFC Finance, 17\n"
+            "- debit cards issued by Development Banks -> Debit Cards, Development Banks, DBs\n"
+            "- mobile banking customers in Finance Companies -> Mobile Banking Customers, Finance Companies, FCs\n"
+            "- total ATMs across all banks -> Total ATMs, Indicators Summary\n"
+            "- NPL ratio of Finance Companies vs Commercial Banks -> NPL ratio, Gross NPL, Non-Performing Loans, Financial Soundness Indicators\n"
+            "- total branches -> Total branches, number of branches, Structure of Financial Sector\n"
+            "- province-wise branches -> Province-wise Branch Network, Karnali Province, DB branches, FC branches\n"
+            "- list of finance companies / finance companies in Nepal -> List of FCs, Finance Companies\n"
             "Output 3-5 comma-separated English terms, nothing else."
         )
     else:
@@ -113,43 +122,43 @@ def expand_query_crosslingual(q: str, client, cache: dict = None) -> str:
             "- cash deposit -> नगद जम्मा\n"
             "- cash withdrawal -> नगद झिक्ने, नगद प्राप्त\n"
             "- blacklisting -> कालोसूची, फुकुवा\n"
-            "- watchlist / loan classification / provision -> सूक्ष्म निगरानी, सुक्ष्म निगरानी, कर्जा वर्गीकरण, १ देखि ३ महिना, कर्जा नोक्सानी व्यवस्था, ५ प्रतिशत, असल १ प्रतिशत, खराब १०० प्रतिशत\n"
-            "- personal guarantee / additional provision -> व्यक्तिगत जमानी, थप २० प्रतिशत कर्जा नोक्सानी व्यवस्था\n"
-            "- blacklisted borrower loan classification -> कर्जा सूचना केन्द्र, कालोसूचीमा कायम खराब वर्ग वर्गीकरण, खराब कर्जा १०० प्रतिशत कर्जा नोक्सानी व्यवस्था\n"
-            "- CD ratio / credit deposit -> कर्जा निक्षेप अनुपात, Credit to Deposit, ९० प्रतिशत, हर्जाना, बैंक दर\n"
-            "- SLR / CRR / liquidity / cash reserve -> ४ प्रतिशत अनिवार्य नगद मौज्दात, १० प्रतिशत वैधानिक तरलता अनुपात\n"
-            "- CAR / Capital Adequacy / residential property risk weight -> Capital Adequacy Framework, residential property, mortgages, 60%, ६० प्रतिशत, risk-weighted\n"
-            "- deprived sector lending -> विपन्न वर्ग कर्जा, ५.० प्रतिशत, ५ प्रतिशत\n"
-            "- MSME / agriculture lending requirement -> तोकिएका क्षेत्र, कृषि, साना तथा मझौला, १३ प्रतिशत, १५ प्रतिशत, २०८४, २०८५\n"
-            "- personal residential home loan limit -> व्यक्तिगत आवासीय घर कर्जा, ३ करोड, ३० मिलियन\n"
-            "- single obligor limit / SOL -> एकल ग्राहक कर्जा सीमा, प्राथमिक पुँजी, २५ प्रतिशत\n"
-            "- margin lending / share loan / LTV -> Margin Lending, शेयर धितो कर्जा, मार्जिन कर्जा, ७० प्रतिशत, १८० दिन, बजार मूल्य\n"
-            "- CEO age limit -> प्रमुख कार्यकारी अधिकृत, ६५ वर्ष, ६९ वर्ष\n"
-            "- CEO vacancy / appointment -> प्रमुख कार्यकारी अधिकृत, रिक्त पद, पदपूर्ति, ३ महिना, तीन महिना\n"
+            "- watchlist / loan classification / provision -> सूक्ष्म निगरानी, सुक्ष्म निगरानी, कर्जा वर्गीकरण, कर्जा नोक्सानी व्यवस्था\n"
+            "- personal guarantee / additional provision -> व्यक्तिगत जमानी\n"
+            "- blacklisted borrower loan classification -> कर्जा सूचना केन्द्र, कालोसूचीमा कायम खराब वर्ग वर्गीकरण\n"
+            "- CD ratio / credit deposit -> कर्जा निक्षेप अनुपात, Credit to Deposit, हर्जाना, बैंक दर\n"
+            "- SLR / CRR / liquidity / cash reserve -> अनिवार्य नगद मौज्दात, वैधानिक तरलता अनुपात\n"
+            "- CAR / Capital Adequacy / residential property risk weight -> Capital Adequacy Framework, residential property, mortgages, risk-weighted\n"
+            "- deprived sector lending -> विपन्न वर्ग कर्जा\n"
+            "- MSME / agriculture lending requirement -> तोकिएका क्षेत्र, कृषि, साना तथा मझौला\n"
+            "- personal residential home loan limit -> व्यक्तिगत आवासीय घर कर्जा\n"
+            "- single obligor limit / SOL -> एकल ग्राहक कर्जा सीमा, प्राथमिक पुँजी\n"
+            "- margin lending / share loan / LTV -> Margin Lending, शेयर धितो कर्जा, मार्जिन कर्जा, बजार मूल्य\n"
+            "- CEO age limit -> प्रमुख कार्यकारी अधिकृत\n"
+            "- CEO vacancy / appointment -> प्रमुख कार्यकारी अधिकृत, रिक्त पद, पदपूर्ति\n"
             "- director loan -> सञ्चालक कर्जा, लिन पाउने छैन, प्रतिबन्ध\n"
             "- self-declaration -> स्वघोषणा\n"
-            "- threshold transaction / TTR -> सीमा कारोबार, त्त्च्, १० लाख, १५ दिन, goAML\n"
-            "- suspicious transaction / STR -> शंकास्पद कारोबार, क्त्च्, ३ दिन, तीन दिन, ३ कार्यदिन\n"
-            "- blacklisting minimum loan default amount -> कालोसूचीमा समावेश दश लाख कर्जा सूचना केन्द्र, १० लाख, ९० दिन\n"
-            "- mobile banking / QR transfer daily limit -> मोबाइल बैंकिङ्ग, क्युआर कोड, ३ लाख प्रतिदिन, ३,००,०००\n"
-            "- bank account to digital wallet transfer -> बैंक खाताबाट वालेट, २ लाख, १० लाख, प्रतिदिन\n"
-            "- suspicious activity / SAR -> शंकास्पद गतिविधि, क्ब्च्\n"
-            "- USSD -> ग्क्क्म्, USSD\n"
-            "- CCTV / camera / backup -> ऋऋत्ख्, क्यामेरा, ब्याकअप, नब्बे दिन, ९०, एटीएम\n"
-            "- force settlement -> Force Settlement, ँयचअभ, क्भततभिफभलत, त्ंघ, त्ंज्ञ\n"
-            "- simplified KYC -> सरलीकृत ग्राहक पहिचान, मचर्ेन्ट, १,००,०००\n"
-            "- IBFT / fund transfer -> अन्तर बैंक, रकमान्तर, क्ष्धँत्, रु. १०\n"
-            "- system audit -> System Audit, क्थकतभफ ब्गमष्त, प्रणाली परीक्षण, १ वर्ष, २ आर्थिक वर्ष\n"
-            "- overnight balance -> ओभरनाइट मौज्दात, ५० हजार, बैंक खाता\n"
-            "- debit card / ATM cash withdrawal limit -> कार्डबाट नगद झिक्ने अधिकतम सीमा, डेबिट कार्ड, २५ हजार, १ लाख, ४ लाख, नगद झिक्ने, एटीएम\n"
-            "- contactless -> Contactless, कन्ट्याक्टलेस, ५ हजार, ५,०००\n"
-            "- blacklisted agent / previously blacklisted agent -> आधिकारिक प्रतिनिधि, एजेन्ट, कालोसूची, फुकुवा भएको कम्तीमा ३ वर्ष पूरा भएको, ३ वर्ष, स्वघोषणा\n"
-            "- NPL ratio / non-performing loan ratio -> NPL ratio, Gross NPL, Table 1.2, Non-Performing Loans, Financial Soundness Indicators\n"
-            "- total branches / branch count -> Total branches, number of branches, Table 1.1, Structure of Financial Sector\n"
-            "- threshold and suspicious transaction / TTR and STR -> सीमा कारोबार, त्त्च्, १० लाख, १५ दिन, शंकास्पद कारोबार, क्त्च्, ३ दिन, goAML\n"
-            "- real estate loan LTV / home loan LTV -> घरजग्गा तथा रियल स्टेट कर्जा, Loan to Value Ratio, ५० प्रतिशत, ७० प्रतिशत, ८० प्रतिशत, ३ करोड, First Home Buyer\n"
-            "- failed transaction reversal / refund timeframe -> विफल कारोबार, दाबी फर्छ्यौट, Force Settlement, T+1, T+3, T+30, अर्को दिन, फिर्ता, Reversal, ATM, POS, QR\n"
-            "- wallet to bank transfer limit -> वालेटबाट अन्य बैंक खातामा, २ लाख, १० लाख, विद्युतीय वालेट, अधिकतम सीमा, प्रतिदिन\n"
+            "- threshold transaction / TTR -> सीमा कारोबार, TTR, goAML\n"
+            "- suspicious transaction / STR -> शंकास्पद कारोबार, STR\n"
+            "- blacklisting minimum loan default amount -> कालोसूची, कर्जा सूचना केन्द्र\n"
+            "- mobile banking / QR transfer daily limit -> मोबाइल बैंकिङ्ग, क्युआर कोड\n"
+            "- bank account to digital wallet transfer -> बैंक खाताबाट वालेट, प्रतिदिन\n"
+            "- suspicious activity / SAR -> शंकास्पद गतिविधि, SAR\n"
+            "- USSD -> USSD\n"
+            "- CCTV / camera / backup -> CCTV, क्यामेरा, ब्याकअप, एटीएम\n"
+            "- force settlement -> Force Settlement\n"
+            "- simplified KYC -> सरलीकृत ग्राहक पहिचान, मर्चेन्ट, KYC\n"
+            "- IBFT / fund transfer -> IBFT, अन्तर बैंक, रकमान्तर\n"
+            "- system audit -> System Audit, प्रणाली परीक्षण\n"
+            "- overnight balance -> ओभरनाइट मौज्दात, बैंक खाता\n"
+            "- debit card / ATM cash withdrawal limit -> कार्डबाट नगद झिक्ने अधिकतम सीमा, डेबिट कार्ड, नगद झिक्ने, एटीएम\n"
+            "- contactless -> Contactless, कन्ट्याक्टलेस\n"
+            "- blacklisted agent / previously blacklisted agent -> आधिकारिक प्रतिनिधि, एजेन्ट, कालोसूची, स्वघोषणा\n"
+            "- NPL ratio / non-performing loan ratio -> NPL ratio, Gross NPL, Non-Performing Loans, Financial Soundness Indicators\n"
+            "- total branches / branch count -> Total branches, number of branches, Structure of Financial Sector\n"
+            "- threshold and suspicious transaction / TTR and STR -> सीमा कारोबार, TTR, शंकास्पद कारोबार, STR, goAML\n"
+            "- real estate loan LTV / home loan LTV -> घरजग्गा तथा रियल स्टेट कर्जा, Loan to Value Ratio, First Home Buyer\n"
+            "- failed transaction reversal / refund timeframe -> विफल कारोबार, दाबी फर्छ्यौट, Force Settlement, फिर्ता, Reversal, ATM, POS, QR\n"
+            "- wallet to bank transfer limit -> वालेटबाट अन्य बैंक खातामा, विद्युतीय वालेट, अधिकतम सीमा, प्रतिदिन\n"
             "- finance companies letter of credit / LC import -> प्रतितपत्र, Letter of Credit, LC, वाणिज्य बैंकले जमानत तथा प्रतितपत्र जारी, ग वर्गका वित्तीय संस्था\n"
             "- compliance officer / qualification of compliance officer -> व्यवस्थापकीय तहको कार्यान्वयन अधिकारी, Compliance Officer, AML/CFT, योग्यता, एकाघर परिवार\n"
             "- directors meeting allowance / meeting allowance -> सञ्चालक समितिको बैठक, बैठक भत्ता, नियमावलीमा तोकिए बमोजिम, भत्ता तथा सुविधा\n"
@@ -188,7 +197,8 @@ def hybrid_search(user_query: str, table, model, translated_terms: str = "", sel
 
     # Query Intent Detection: Financial/Annual/Supervision Reports vs Regulatory Directives
     has_directive_intent = bool(re.search(
-        r'\b(?:directive|clause|circular|limit|withdrawal|rules?|provision|guidelines?|eligibility|penalty|fines?|rates?|fees?)\b'
+        r'\b(?:directive|clause|circular|limit|withdrawal|rules?|provision|guidelines?|eligibility|penalty|fines?|rates?|fees?'
+        r'|requirements?|required|must|mandatory|allowed|permitted)\b'
         r'|(?:निर्देशन|परिपत्र|बुँदा|दफा|व्यवस्था|प्रावधान|सीमा|झिक्ने|नोक्सानी|हर्जाना|नियम|शुल्क|ब्याजदर)',
         user_query,
         re.IGNORECASE
@@ -305,6 +315,7 @@ def hybrid_search(user_query: str, table, model, translated_terms: str = "", sel
     max_bs_year = max(bs_years, default=0)
     max_ad_year = max(ad_years, default=0)
 
+    wants_schedule = bool(_SCHEDULE_INTENT.search(user_query))
     rrf_scores = {}
     for k in all_keys:
         score = 0.0
@@ -342,8 +353,11 @@ def hybrid_search(user_query: str, table, model, translated_terms: str = "", sel
                 score *= 0.75
             elif is_bs:
                 score *= 0.40
-            else:
+            elif has_directive_intent or not (max_ad_year > 0 and doc_yr >= max_ad_year - 1):
+                # Report pages are penalised for questions that clearly ask about directive rules
                 score *= 0.40
+            # else: a neutral question (no directive or report keywords) keeps recent report pages
+            # at full weight, e.g. "When was Nepal Bank Limited established?" (answer: annual report)
 
         # Directive-Aware Chapter Routing: If user specifically asks for Directive X, lock to that chapter dynamically
         if target_dir_num:
@@ -357,6 +371,9 @@ def hybrid_search(user_query: str, table, model, translated_terms: str = "", sel
                     score *= 0.02  # Suppress wrong directive chapters so they never overshadow the target
             else:
                 score *= 0.02  # Strongly suppress documents that do not have this directive chapter
+
+        if SCHEDULE_PAGE_WEIGHT != 1.0 and not wants_schedule and is_schedule_page(k[1], k[0]):
+            score *= SCHEDULE_PAGE_WEIGHT
 
         rrf_scores[k] = (score, row_obj)
 
