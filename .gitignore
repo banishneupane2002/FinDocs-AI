@@ -34,4 +34,4 @@ ngrok.exe
 # system documentation.md
 
 # Per-run test output (baseline_results.json IS committed)
-tests/latest_results.json
+tests/latest_results*.json

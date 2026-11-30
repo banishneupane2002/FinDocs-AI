@@ -5,6 +5,10 @@ Uses the real production code in core/ and never calls Groq (no tokens are spent
 Usage (from the project root):
     python tests/run_eval.py                 # run and compare with tests/baseline_results.json
     python tests/run_eval.py --save-baseline # run and store the result as the new baseline
+    python tests/run_eval.py --expansion     # replay the Groq query translations recorded in
+                                             # tests/expansions.json (= real app behaviour, 0 tokens);
+                                             # compared with tests/baseline_results_expansion.json
+Run BOTH modes before accepting a change.
 
 Exit code 1 if any question that passed in the baseline no longer passes (a regression).
 
@@ -33,8 +37,14 @@ from core.context import route_query, interleave_multi_year, build_page_context
 from core.routing import get_directive_for_page
 from eval_cases import FAMILIES, CASES, BEHAVIOUR
 
-BASELINE = os.path.join(ROOT, "tests", "baseline_results.json")
-LATEST = os.path.join(ROOT, "tests", "latest_results.json")
+EXPANSION_MODE = "--expansion" in sys.argv
+SUFFIX = "_expansion" if EXPANSION_MODE else ""
+BASELINE = os.path.join(ROOT, "tests", f"baseline_results{SUFFIX}.json")
+LATEST = os.path.join(ROOT, "tests", f"latest_results{SUFFIX}.json")
+EXPANSIONS_FILE = os.path.join(ROOT, "tests", "expansions.json")
+EXPANSIONS = json.load(open(EXPANSIONS_FILE, encoding="utf-8")) if (EXPANSION_MODE and os.path.exists(EXPANSIONS_FILE)) else {}
+if EXPANSION_MODE and not EXPANSIONS:
+    sys.exit("No tests/expansions.json yet: run python tests/record_expansions.py first.")
 
 table = lancedb.connect("./lancedb_data").open_table("bank_documents")
 model = SentenceTransformer("paraphrase-multilingual-MiniLM-L12-v2")
@@ -42,9 +52,11 @@ doc_year_map = build_document_year_map(table)
 
 
 def build_context(question):
-    """Same sequence as app.py, with the UI defaults (all categories, all documents) and no Groq."""
+    """Same sequence as app.py, with the UI defaults (all categories, all documents).
+    Default mode: no query translation. --expansion: the recorded Groq translation for this question."""
     matched_years, effective_doc, _, search_query = route_query(question, doc_year_map)
-    results = hybrid_search(search_query, table, model, translated_terms="", selected_doc=effective_doc, top_k=8)
+    translated = EXPANSIONS.get(question, {}).get("terms", "") if EXPANSION_MODE else ""
+    results = hybrid_search(search_query, table, model, translated_terms=translated, selected_doc=effective_doc, top_k=8)
     is_amb, info = detect_query_disambiguation(question, results, selected_cat="all", table=table)
     if is_amb and info:
         return {"card": info, "context": "", "pages": [], "results": [(r["source"], int(r["page"])) for r in results]}
