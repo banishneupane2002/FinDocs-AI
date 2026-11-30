@@ -80,7 +80,13 @@ def _worksheet():
             json_text = secrets.get("gcp_service_account_json", None) if hasattr(secrets, "get") else None
         except Exception:   # no secrets file at all (normal when running locally)
             cfg, account = None, None
+        # Also accept it placed under [query_log] (everything below a [section] line belongs to it)
+        if not json_text and cfg and hasattr(cfg, "get"):
+            json_text = cfg.get("gcp_service_account_json", None)
         if json_text:
+            json_text = str(json_text).strip()
+            if not json_text.startswith("{"):        # outer braces lost while copying
+                json_text = "{" + json_text.rstrip(",") + "}"
             try:
                 account = json.loads(json_text)
             except Exception as exc:
