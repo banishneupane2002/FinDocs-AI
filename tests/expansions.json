@@ -206,5 +206,61 @@
  "mob banking limit": {
   "search_query": "mob banking limit",
   "terms": "मोबाइल बैंकिङ्ग, दैनिक सीमा, क्युआर कोड"
+ },
+ "Single Obligor Limit for fund-based loans in Class C?": {
+  "search_query": "Single Obligor Limit for fund-based loans in Class C?",
+  "terms": "एकल ग्राहक कर्जा सीमा, फण्ड‑आधारित कर्जा, वर्ग C"
+ },
+ "Real estate loan LTV ratio inside Kathmandu Valley?": {
+  "search_query": "Real estate loan LTV ratio inside Kathmandu Valley?",
+  "terms": "घरजग्गा तथा रियल स्टेट कर्जा, Loan to Value Ratio, काठमाडौँ उपत्यका"
+ },
+ "व्यक्तिगत आवासीय घर कर्जाको अधिकतम सीमा कति हो?": {
+  "search_query": "व्यक्तिगत आवासीय घर कर्जाको अधिकतम सीमा कति हो?",
+  "terms": "व्यक्तिगत आवासीय घर कर्जा, सीमा गणना गर्दा, अधिकतम सीमा"
+ },
+ "Minimum CRR and SLR requirement for finance companies?": {
+  "search_query": "Minimum CRR and SLR requirement for finance companies?",
+  "terms": "वित्तीय कम्पनी, अनिवार्य नगद मौज्दात, वैधानिक तरलता अनुपात"
+ },
+ "Penalty calculation for CRR or SLR shortfall?": {
+  "search_query": "Penalty calculation for CRR or SLR shortfall?",
+  "terms": "दण्ड गणना, अनिवार्य नगद मौज्दात, वैधानिक तरलता अनुपात, अभाव"
+ },
+ "Share margin loan maximum ceiling per individual borrower?": {
+  "search_query": "Share margin loan maximum ceiling per individual borrower?",
+  "terms": "मार्जिन कर्जा, एकल ग्राहक कर्जा सीमा, शेयर धितो कर्जा"
+ },
+ "Penalty for breaching the 90% CD Ratio limit?": {
+  "search_query": "Penalty for breaching the 90% CD Ratio limit?",
+  "terms": "कर्जा निक्षेप अनुपात, दण्ड, ९०% सीमा"
+ },
+ "Can board directors obtain credit from their own institution?": {
+  "search_query": "Can board directors obtain credit from their own institution?",
+  "terms": "सञ्चालक कर्जा, कर्जा, बैंकिङ्ग"
+ },
+ "Reporting deadline for TTR and STR to FIU?": {
+  "search_query": "Reporting deadline for TTR and STR to FIU?",
+  "terms": "सीमा कारोबार, शंकास्पद कारोबार, FIU"
+ },
+ "Reversal timeframe for failed ATM or QR transactions?": {
+  "search_query": "Reversal timeframe for failed ATM or QR transactions?",
+  "terms": "विफल कारोबार, फिर्ता, एटीएम, क्युआर कोड"
+ },
+ "वालेटबाट बैंक खातामा दैनिक फण्ड ट्रान्सफर सीमा कति हो?": {
+  "search_query": "वालेटबाट बैंक खातामा दैनिक फण्ड ट्रान्सफर सीमा कति हो?",
+  "terms": "वालेटबाट अन्य बैंक खातामा, प्रतिदिन, विद्युतीय वालेट, फण्ड ट्रान्सफर सीमा"
+ },
+ "Cooling-off period required for blacklisted agent?": {
+  "search_query": "Cooling-off period required for blacklisted agent?",
+  "terms": "कालोसूची आधिकारिक प्रतिनिधि, शीतल अवधि, स्वघोषणा"
+ },
+ "NPL ratio of Finance Companies in 2024/25 report?": {
+  "search_query": "NPL ratio of Finance Companies ?",
+  "terms": "NPL ratio, Gross NPL, Non-Performing Loans, Financial Soundness Indicators"
+ },
+ "कर्णाली प्रदेशमा फाइनान्स कम्पनीको शाखा संख्या कति छ?": {
+  "search_query": "कर्णाली प्रदेशमा फाइनान्स कम्पनीको शाखा संख्या कति छ?",
+  "terms": "Finance Companies, Karnali Province, Province-wise Branch Network, Total branches"
  }
 }
