@@ -38,3 +38,6 @@ tests/latest_results*.json
 
 # Question log written when no Google Sheet is configured (may contain user questions)
 logs/
+
+# Streamlit secrets (Groq key, Google service-account key) -- never commit
+.streamlit/secrets.toml
