@@ -44,6 +44,15 @@ from core import (
     MODELS_TO_TRY
 )
 from core.context import route_query, interleave_multi_year, build_page_context
+from core.query_log import (log_event, new_id, answer_status, read_log,
+                            questions_with_feedback, backend_name)
+
+
+def _record_feedback(log_id: str, question: str, widget_key: str):
+    """Called when an employee clicks 👍/👎 under an answer."""
+    value = st.session_state.get(widget_key)
+    if value is not None:
+        log_event(id=log_id, event="feedback", question=question, feedback="👍" if value == 1 else "👎")
 
 # 2. Page Configuration
 st.set_page_config(
@@ -552,6 +561,11 @@ def render_assistant_page():
                             if st.button("View in sidebar →", key=f"btn_src_{i}", type="secondary"):
                                 st.session_state.show_right_sidebar = True
                                 st.session_state.active_source_msg_idx = i
+                    # Was this answer correct? (feeds the question log on the admin page)
+                    if msg.get("log_id"):
+                        fb_key = f"fb_{msg['log_id']}"
+                        st.feedback("thumbs", key=fb_key, on_change=_record_feedback,
+                                    args=(msg["log_id"], msg.get("question", ""), fb_key))
 
     # Input Box ALWAYS AT BOTTOM OF SCREEN
     pending_q = st.session_state.pop("pending_query", None)
@@ -612,6 +626,9 @@ def render_assistant_page():
             is_ambiguous, disambig_info = detect_query_disambiguation(active_query, results, selected_cat=selected_cat, table=live_table)
             if is_ambiguous and disambig_info:
                 status_placeholder.empty()
+                log_event(id=new_id(), event="question", question=active_query, status="card",
+                          scope=effective_doc or "All Documents",
+                          answer_preview=" | ".join(o.get("label", "") for o in disambig_info.get("options", [])))
                 st.session_state.messages.append({
                     "role": "assistant",
                     "content": disambig_info["message"],
@@ -741,6 +758,14 @@ def render_assistant_page():
                             'text': full_page_map.get(k, r.get('text', ''))
                         })
 
+                # Record the question (for finding unanswered questions later)
+                log_id = new_id()
+                log_event(id=log_id, event="question", question=active_query,
+                          status=answer_status(full_response),
+                          scope=effective_doc or "All Documents",
+                          pages=list(full_page_map.keys()), model=active_model_used,
+                          latency_s=round(elapsed_sec, 2), answer_preview=full_response)
+
                 # Save to Session State
                 st.session_state.messages.append({
                     "role": "assistant",
@@ -749,7 +774,9 @@ def render_assistant_page():
                     "other_sources": other_candidates,
                     "target_years": list(matched_years) if matched_years else [],
                     "target_doc": effective_doc if isinstance(effective_doc, (str, list)) else None,
-                    "latency": latency_str
+                    "latency": latency_str,
+                    "log_id": log_id,
+                    "question": active_query
                 })
 
                 # Automatically slide open the right sidebar with the latest source
@@ -763,6 +790,8 @@ def render_assistant_page():
             status_placeholder.empty()
             err_msg = f"⚠️ अनुरोध प्रशोधन गर्दा समस्या आयो ({str(e)})। कृपया पुनः प्रयास गर्नुहोस्।"
             st.error(err_msg)
+            log_event(id=new_id(), event="question", question=active_query, status="error",
+                      answer_preview=str(e))
             st.session_state.messages.append({
                 "role": "assistant",
                 "content": err_msg,
@@ -784,6 +813,8 @@ def render_assistant_page():
             active_source_msg = assistant_with_sources[-1] if assistant_with_sources else None
 
         render_right_sources_panel(active_source_msg, key_prefix="rs_drawer")
+
+    st.caption("Questions and 👍/👎 feedback are recorded to improve this assistant.")
 
     # Bottom spacer so the final message and citations are never obscured by the docked input bar
     st.markdown("<div style='height: 110px;'></div>", unsafe_allow_html=True)
@@ -1079,6 +1110,49 @@ def render_admin_page():
                             st.toast(f"Removed '{fname}' from system and database!")
                             time.sleep(0.6)
                             st.rerun()
+
+    render_question_log()
+
+
+def render_question_log():
+    """Admin: questions people asked, with the ones that need attention first."""
+    st.markdown("<div style='height: 24px;'></div>", unsafe_allow_html=True)
+    st.markdown("""
+    <div style="margin-bottom: 6px;">
+        <div style="font-size: 0.72rem; font-weight: 700; color: #64748B; letter-spacing: 0.08em; text-transform: uppercase;">Usage</div>
+        <h2 style="font-family: var(--font-helvetica-bold); font-size: 1.25rem; font-weight: 700; color: #111827; margin: 2px 0 0 0;">Question log</h2>
+    </div>
+    """, unsafe_allow_html=True)
+
+    rows = questions_with_feedback(read_log())
+    st.caption(f"Saved to: {backend_name()}. Questions marked for review: not found, 👎, error, or a clarification card.")
+    if not rows:
+        st.info("No questions recorded yet.")
+        return
+
+    review = [r for r in rows if r["needs_review"]]
+    c1, c2, c3 = st.columns(3)
+    c1.metric("Questions asked", len(rows))
+    c2.metric("Need review", len(review))
+    c3.metric("👎 feedback", sum(1 for r in rows if r.get("feedback") == "👎"))
+
+    view_cols = ["timestamp", "question", "status", "feedback", "pages", "answer_preview"]
+    st.markdown("**Needs review**")
+    if review:
+        st.dataframe([{c: r.get(c, "") for c in view_cols} for r in review], width="stretch", hide_index=True)
+    else:
+        st.success("Nothing to review: every recorded question was answered and none got 👎.")
+
+    with st.expander(f"All questions ({len(rows)})"):
+        st.dataframe([{c: r.get(c, "") for c in view_cols} for r in rows], width="stretch", hide_index=True)
+
+    import csv, io
+    buf = io.StringIO()
+    writer = csv.DictWriter(buf, fieldnames=view_cols + ["model", "latency_s", "scope", "id"], extrasaction="ignore")
+    writer.writeheader()
+    writer.writerows(rows)
+    st.download_button("Download question log (CSV)", buf.getvalue().encode("utf-8-sig"),
+                       file_name="question_log.csv", mime="text/csv")
 
 
 # ==========================================
