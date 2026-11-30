@@ -25,7 +25,8 @@ FAMILIES = {
     "ATM_2082":  (PD, r"५० हजार|५०,०००", r"directive_20"),
     "NPL_FC24":  (r"Annual_Report_2024", r"10\.31", r"Annual_Report"),
     "FC_PROFIT": (r"Annual_Report_2025", r"0\.67", r"Annual_Report"),
-    "DIR_LOAN":  (r"Annual_Report_2025|Unified_directive_2082", r"educational loan|hire purchase|शैक्षिक कर्जा", r"Unified|Annual"),
+    # Directive 6 clause 14 (p75) / p27: "शिक्षा कर्जा, हायर पर्चेज कर्जा, घर कर्जा ... बाहेक"; also Annual Report 2025 p45
+    "DIR_LOAN":  (r"Annual_Report_2025|Unified_directive_2082", r"educational loan|hire purchase|शिक्षा कर्जा|हायर पर्चेज", r"Unified|Annual"),
     "NBL":       (r"Annual_Report_202[45]", r"1937", r"Annual_Report"),
     "SOL_2080":  (r"Unified_directive_2080", r"२५ प्रतिशत", r"Unified"),
     # Answers that exist ONLY in the schedules (अनुसूची) -- the English Capital Adequacy Framework
