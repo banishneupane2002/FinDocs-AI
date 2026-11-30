@@ -816,10 +816,27 @@
    "family": "TTR",
    "style": "short",
    "q": "TTR",
-   "status": "CARD",
-   "note": "cross_category",
-   "pages": [],
-   "ctx_chars": 0
+   "status": "PASS",
+   "note": "directive_2082.pdf:80",
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     171
+    ],
+    [
+     "directive_2082.pdf",
+     80
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     170
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     169
+    ]
+   ],
+   "ctx_chars": 10262
   },
   {
    "family": "ATM_2082",
@@ -1006,6 +1023,10 @@
    "pages": [
     [
      "Annual_Report_2025.pdf",
+     41
+    ],
+    [
+     "Annual_Report_2025.pdf",
      35
     ],
     [
@@ -1019,10 +1040,6 @@
     [
      "Annual_Report_2025.pdf",
      23
-    ],
-    [
-     "Annual_Report_2025.pdf",
-     41
     ]
    ],
    "ctx_chars": 8371
@@ -1032,52 +1049,56 @@
    "style": "vague",
    "q": "finance companies were in loss last year?",
    "status": "PARTIAL",
-   "note": "retrieved Annual_Report_2025.pdf:43",
+   "note": "retrieved Annual_Report_2025.pdf:43,Annual_Report_2025.pdf:23,Annual_Report_2025.pdf:10",
    "pages": [
     [
      "Annual_Report_2025.pdf",
      43
     ],
     [
-     "Unified_directive_2082.pdf",
-     18
+     "Annual_Report_2025.pdf",
+     23
+    ],
+    [
+     "Annual_Report_2025.pdf",
+     10
     ],
     [
      "Annual_Report_2024.pdf",
      33
     ],
     [
-     "Unified_directive_2082.pdf",
-     14
+     "Unified_directive_2080.pdf",
+     56
     ]
    ],
-   "ctx_chars": 9191
+   "ctx_chars": 9962
   },
   {
    "family": "DIR_LOAN",
    "style": "en",
    "q": "Can directors take a loan from their own finance company?",
-   "status": "PARTIAL",
-   "note": "retrieved Unified_directive_2082.pdf:39,Unified_directive_2082.pdf:112,Unified_directive_2082.pdf:8",
+   "status": "PASS",
+   "note": "Annual_Report_2025.pdf:45",
    "pages": [
     [
      "Unified_directive_2082.pdf",
      39
     ],
     [
-     "Unified_directive_2082.pdf",
-     112
+     "Annual_Report_2025.pdf",
+     45
     ],
     [
      "Unified_directive_2082.pdf",
-     8
+     66
     ],
     [
      "Annual_Report_2024.pdf",
-     42
+     22
     ]
    ],
-   "ctx_chars": 10453
+   "ctx_chars": 9426
   },
   {
    "family": "DIR_LOAN",
@@ -1483,7 +1504,7 @@
     ],
     [
      "Unified_directive_2082.pdf",
-     180
+     404
     ],
     [
      "Unified_directive_2082.pdf",

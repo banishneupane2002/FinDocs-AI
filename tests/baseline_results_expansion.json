@@ -788,10 +788,27 @@
    "family": "TTR",
    "style": "short",
    "q": "TTR",
-   "status": "CARD",
-   "note": "cross_category",
-   "pages": [],
-   "ctx_chars": 0
+   "status": "PASS",
+   "note": "directive_2082.pdf:80",
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     171
+    ],
+    [
+     "directive_2082.pdf",
+     80
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     170
+    ],
+    [
+     "directive_2082.pdf",
+     27
+    ]
+   ],
+   "ctx_chars": 9559
   },
   {
    "family": "ATM_2082",
@@ -978,44 +995,48 @@
     ],
     [
      "Annual_Report_2025.pdf",
+     41
+    ],
+    [
+     "Annual_Report_2025.pdf",
      83
     ],
     [
      "Annual_Report_2025.pdf",
-     22
-    ],
-    [
-     "Annual_Report_2025.pdf",
-     41
+     89
     ]
    ],
-   "ctx_chars": 7905
+   "ctx_chars": 6602
   },
   {
    "family": "FC_PROFIT",
    "style": "vague",
    "q": "finance companies were in loss last year?",
    "status": "PARTIAL",
-   "note": "retrieved Annual_Report_2025.pdf:43",
+   "note": "retrieved Annual_Report_2025.pdf:43,Annual_Report_2025.pdf:23,Annual_Report_2025.pdf:10",
    "pages": [
-    [
-     "Unified_directive_2082.pdf",
-     178
-    ],
-    [
-     "Unified_directive_2082.pdf",
-     23
-    ],
     [
      "Annual_Report_2025.pdf",
      43
     ],
     [
-     "Unified_directive_2082.pdf",
-     44
+     "Annual_Report_2025.pdf",
+     23
+    ],
+    [
+     "Annual_Report_2025.pdf",
+     10
+    ],
+    [
+     "Annual_Report_2024.pdf",
+     30
+    ],
+    [
+     "Unified_directive_2080.pdf",
+     69
     ]
    ],
-   "ctx_chars": 10469
+   "ctx_chars": 10086
   },
   {
    "family": "DIR_LOAN",
@@ -1451,7 +1472,7 @@
     ],
     [
      "Unified_directive_2082.pdf",
-     180
+     404
     ],
     [
      "Unified_directive_2082.pdf",

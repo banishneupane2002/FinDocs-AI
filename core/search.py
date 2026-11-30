@@ -209,8 +209,11 @@ def hybrid_search(user_query: str, table, model, translated_terms: str = "", sel
 
     is_report_query = (not has_directive_intent) and bool(re.search(
         r'\b(?:annual\s*report|supervision\s*report|supervision|balance\s*sheet|financial\s*position|financial\s*statement|total\s*assets|total\s*liabilities|commercial\s*bank\s*list|development\s*bank\s*list|growth\s*rate|overall\s*npl|npl\s*ratio|npl\s*percentage|total\s*branch(?:es)?|number\s*of\s*branches|number\s*of\s*customers|mobile\s*banking\s*customers|internet\s*banking\s*customers|total\s*atms?|indicators\s*summary'
-        r'|list\s*of\s*(?:finance\s*companies|finance\s*company|fcs|development\s*banks?|dbs?|commercial\s*banks?|cbs?|banks|bfis|institutions)|(?:finance\s*compan(?:y|ies)|development\s*banks?|commercial\s*banks?|fcs?|dbs?|cbs?)\s*list|names?\s*of\s*(?:finance\s*companies|fcs|development\s*banks|commercial\s*banks)|operating\s*finance\s*companies|annex\s*4\.1|annex\s*3\.1|annex\s*1\.1)\b'
-        r'|(?:वार्षिक\s*प्रतिवेदन|सुपरीवेक्षण|कुल\s*शाखा|शाखा\s*संख्या|प्रदेश\s*शाखा|शाखा\s*सञ्जाल|ग्राहक\s*संख्या|ग्राहकसंख्या|प्रयोग\s*गर्ने\s*ग्राहक|वित्त\s*कम्पनी(?:हरू)?को\s*सूची|विकास\s*बैंक(?:हरू)?को\s*सूची|वाणिज्य\s*बैंक(?:हरू)?को\s*सूची|बैंक(?:हरू)?को\s*सूची|संस्थाहरूको\s*सूची)',
+        r'|list\s*of\s*(?:finance\s*companies|finance\s*company|fcs|development\s*banks?|dbs?|commercial\s*banks?|cbs?|banks|bfis|institutions)|(?:finance\s*compan(?:y|ies)|development\s*banks?|commercial\s*banks?|fcs?|dbs?|cbs?)\s*list|names?\s*of\s*(?:finance\s*companies|fcs|development\s*banks|commercial\s*banks)|operating\s*finance\s*companies|annex\s*4\.1|annex\s*3\.1|annex\s*1\.1'
+        # financial results only exist in the annual reports
+        r'|profits?|loss(?:es)?|earnings|performance)\b'
+        r'|(?:वार्षिक\s*प्रतिवेदन|सुपरीवेक्षण|कुल\s*शाखा|शाखा\s*संख्या|प्रदेश\s*शाखा|शाखा\s*सञ्जाल|ग्राहक\s*संख्या|ग्राहकसंख्या|प्रयोग\s*गर्ने\s*ग्राहक|वित्त\s*कम्पनी(?:हरू)?को\s*सूची|विकास\s*बैंक(?:हरू)?को\s*सूची|वाणिज्य\s*बैंक(?:हरू)?को\s*सूची|बैंक(?:हरू)?को\s*सूची|संस्थाहरूको\s*सूची'
+        r'|नाफा|घाटा|मुनाफा)',
         user_query,
         re.IGNORECASE
     ))
@@ -726,6 +729,11 @@ def is_specific_query(query: str) -> bool:
     """
     clean_q = query.strip()
     q_lower = clean_q.lower()
+    # A bare abbreviation typed in capitals (TTR, SLR, IBFT, NPL) names one specific concept.
+    # Topics with a curated card (e.g. "kyc") are checked first in detect_query_disambiguation.
+    if re.fullmatch(r'[A-Z][A-Z0-9/&-]{1,5}\s*\??', clean_q) and not any(
+            re.search(t["pattern"], q_lower) for t in BROAD_TOPICS.values()):
+        return True
     for pat in SPECIFIC_ANCHORS:
         if re.search(pat, q_lower, re.IGNORECASE):
             return True
