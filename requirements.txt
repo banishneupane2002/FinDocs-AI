@@ -1,11 +1,27 @@
-streamlit>=1.30.0
-lancedb>=0.4.0
-sentence-transformers>=2.2.0
-groq>=0.4.0
-pymupdf>=1.24.0
-pypdf>=4.0.0
-watchdog>=4.0.0
-python-docx>=1.1.0
-pyarrow>=14.0.0
-pandas>=2.0.0
-python-dotenv>=1.0.0
+# Exact versions tested on the local machine (Python 3.12).
+# Pinned so Streamlit Cloud installs the same thing every time it restarts,
+# instead of whatever was released most recently.
+
+# App
+streamlit==1.65.0
+groq==1.7.0
+python-dotenv==1.0.1
+
+# Database
+lancedb==0.39.0
+pyarrow==25.0.1
+pandas==2.2.3
+
+# Embedding model (these decide the search vectors, so keep them identical to local)
+sentence-transformers==3.3.1
+transformers==4.48.1
+tokenizers==0.21.0
+huggingface-hub==0.27.1
+torch==2.5.1
+numpy==2.2.2
+
+# Document reading (used by INGEST.PY)
+pymupdf==1.28.2
+pypdf==6.19.0
+python-docx==1.2.0
+watchdog==6.0.0
