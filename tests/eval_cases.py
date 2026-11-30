@@ -33,6 +33,8 @@ FAMILIES = {
     "RW_RESI":   (UD, r"residential propert.{0,400}60 ?%|60 ?%.{0,60}residential", r"Unified"),
     "RW_OD":     (UD, r"Overdraft Loans shall attract risk weight of 150 ?%", r"Unified"),
     "CAR_BREACH": (UD, r"inform NRB within 30 days", r"Unified"),
+    # Reported by the user: directive_2082 p21 (mobile app incl. QR: ३ लाख/day; web application: २० लाख/day)
+    "MOBILE_LIMIT": (PD, r"मोबाइल एप्लिकेशन.{0,80}३ लाख", r"directive_20"),
     # Reported by the user (answer on p246 table; also p222/p267 text)
     "RW_FOREIGN": (UD, r"(?i)foreign\s+government\S*\s+and\s+(?:their\s+)?central\s+banks?.{0,120}(?:ECA|\d+\s?%)", r"Unified"),
 }
@@ -88,6 +90,9 @@ CASES = [
     ("RW_OD", "en", "What risk weight applies to personal overdraft loans?"),
     ("CAR_BREACH", "en", "Within how many days must a bank inform NRB of a breach of minimum capital adequacy?"),
     ("RW_FOREIGN", "en", "risk weight for Claims on Foreign Government and Central Bank"),
+    ("MOBILE_LIMIT", "en", "What is the daily transaction limit for mobile banking?"),
+    ("MOBILE_LIMIT", "np", "मोबाइल बैंकिङको दैनिक कारोबार सीमा कति हो?"),
+    ("MOBILE_LIMIT", "short", "mob banking limit"),
 ]
 
 # Behaviour cases: vague, greeting and out-of-scope questions.

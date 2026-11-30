@@ -17,9 +17,9 @@ from core.routing import (extract_target_directive_number, get_directive_ranges_
 # 0.7 was chosen with tests/run_eval.py: 0.7, 0.5 and 0.35 gave the same gains, so the gentlest
 # one is used; schedule-only answers (e.g. Capital Adequacy Framework risk weights) still pass.
 SCHEDULE_PAGE_WEIGHT = 0.7
-# Weight of the best-matching translated phrase in keyword search; equal to the user's own keyword
+# Weight of the best-matching translated phrase in keyword search; below the user's own keyword
 # search (1.3), so the Groq translation can help a question but never outvote it.
-TRANSLATED_PHRASE_WEIGHT = 1.3
+TRANSLATED_PHRASE_WEIGHT = 0.8   # 1.3 -> 0.8 after the diversity-cap change: 47 vs 46/52, 0 regressions (0.5 worse: 45)
 _SCHEDULE_INTENT = re.compile(r'अनुसूची|फाराम|ढाँचा|schedule|annex|form\b|forms\b|format|template', re.IGNORECASE)
 
 _TRANSLATION_CACHE = {}
@@ -403,7 +403,10 @@ def hybrid_search(user_query: str, table, model, translated_terms: str = "", sel
                     is_prevailing = (not is_bs and max_ad_year > 0 and yr == max_ad_year)
                 else:
                     is_prevailing = (is_bs and max_bs_year > 0 and yr == max_bs_year)
-                max_for_doc = 3 if is_prevailing else 1
+                # 4 (was 3): a 4th page of the CURRENT document beats a page from an older
+                # version; e.g. the mobile-banking limits (directive_2082 p21) lost its slot to
+                # directive_2078/2079/2080 copies. Chosen with tests/run_eval.py (4, 5, 8 equal).
+                max_for_doc = 4 if is_prevailing else 1
                 if doc_counts.get(src, 0) < max_for_doc:
                     doc_counts[src] = doc_counts.get(src, 0) + 1
                     r_dict = r.to_dict() if hasattr(r, 'to_dict') else dict(r)

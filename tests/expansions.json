@@ -194,5 +194,17 @@
  "risk weight for Claims on Foreign Government and Central Bank": {
   "search_query": "risk weight for Claims on Foreign Government and Central Bank",
   "terms": "विदेशी सरकार तथा केन्द्रीय बैंकमा हुने दाबीको जोखिम तौल"
+ },
+ "What is the daily transaction limit for mobile banking?": {
+  "search_query": "What is the daily transaction limit for mobile banking?",
+  "terms": "मोबाइल बैंकिङ्ग, प्रतिदिन, अधिकतम सीमा"
+ },
+ "मोबाइल बैंकिङको दैनिक कारोबार सीमा कति हो?": {
+  "search_query": "मोबाइल बैंकिङको दैनिक कारोबार सीमा कति हो?",
+  "terms": "मोबाइल बैंकिङ, दैनिक कारोबार सीमा, विद्युतीय भुक्तानी"
+ },
+ "mob banking limit": {
+  "search_query": "mob banking limit",
+  "terms": "मोबाइल बैंकिङ्ग, दैनिक सीमा, क्युआर कोड"
  }
 }
