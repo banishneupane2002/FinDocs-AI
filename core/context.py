@@ -13,7 +13,7 @@ from core.ingestion import categorize_file
 MAX_CONTEXT_PAGES = 5
 MAX_CONTEXT_CHARS = 8000
 # Pages longer than this are trimmed to a window around the matched chunk.
-PAGE_WINDOW_CHARS = 2400
+PAGE_WINDOW_CHARS = 2600
 
 
 def route_query(active_query: str, doc_year_map: dict, selected_doc="All Documents",
@@ -91,10 +91,30 @@ def interleave_multi_year(results: list, matched_years: set, doc_year_map: dict)
     return interleaved or results
 
 
+def join_chunks_without_overlap(chunks: list) -> str:
+    """Joins a page's chunks, dropping the text each chunk repeats from the previous one.
+
+    INGEST.PY overlaps consecutive chunks by up to ~250 characters so clauses are never cut in
+    half. Joining them naively repeats that overlap (~20% of a long page), which wastes the LLM
+    context budget and pushed long pages over the window limit, cutting the answer out.
+    """
+    if not chunks:
+        return ""
+    joined = chunks[0]
+    for chunk in chunks[1:]:
+        overlap = 0
+        for n in range(min(len(chunk), 400), 20, -1):
+            if joined.endswith(chunk[:n]):
+                overlap = n
+                break
+        joined += "\n" + chunk[overlap:]
+    return joined
+
+
 def load_page_text(live_table, source: str, page) -> str:
-    """Reconstructs a page's text from its chunks."""
+    """Reconstructs a page's text from its chunks (overlap removed)."""
     page_records = live_table.search().where(f"source = '{source}' AND page = {page}").select(["text"]).to_pandas()
-    return "\n".join(page_records['text'].tolist())
+    return join_chunks_without_overlap(page_records['text'].tolist())
 
 
 def build_page_context(results: list, live_table):
@@ -119,14 +139,15 @@ def build_page_context(results: list, live_table):
 
         full_page_text = decode_preeti_text(full_page_text)
 
-        # Targeted Clause Windowing: if the page is very long, keep a window around the matched clause
+        # Targeted Clause Windowing: if the page is very long, keep a fixed-size window
+        # centred on the matched clause (uses the full window instead of ~1000 characters).
         if len(full_page_text) > PAGE_WINDOW_CHARS:
             chunk_txt = decode_preeti_text(item.get('text', ''))
             pos = full_page_text.find(chunk_txt[:80]) if len(chunk_txt) >= 80 else -1
             if pos != -1:
-                start = max(0, pos - 400)
-                end = min(len(full_page_text), pos + len(chunk_txt) + 600)
-                page_excerpt = full_page_text[start:end]
+                mid = pos + len(chunk_txt) // 2
+                start = max(0, min(mid - PAGE_WINDOW_CHARS // 2, len(full_page_text) - PAGE_WINDOW_CHARS))
+                page_excerpt = full_page_text[start:start + PAGE_WINDOW_CHARS]
             else:
                 page_excerpt = full_page_text[:PAGE_WINDOW_CHARS]
         else:
