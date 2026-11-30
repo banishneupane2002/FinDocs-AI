@@ -41,6 +41,8 @@ This guide explains **every single problem faced during development**, what caus
 20. [Problem 20: The "Ghost Citation" Hallucination Bug](#problem-20-the-ghost-citation-hallucination-bug)
 21. [Problem 21: The 200-Page PDF Manual Scrolling Fatigue](#problem-21-the-200-page-pdf-manual-scrolling-fatigue)
 
+**Part 2: The Retrieval Quality Audit:** [Problems 30–37](#part-2-the-retrieval-quality-audit-problems-3037)
+
 ---
 
 ### Problem 1: The "Slow Laptop / 4GB VRAM GPU" Crash
@@ -674,6 +676,140 @@ During end-to-end user testing of regulatory queries, two critical operational i
 
 ---
 
+## Part 2: The Retrieval Quality Audit (Problems 30–37)
+
+The fixes below came from one audit question: **when an employee asks something, does the correct answer actually reach the AI?** The AI can only answer from the pages it is given (the "context"), so a wrong or missing page means a wrong or "not found" answer, however good the AI is.
+
+**How it was measured (no AI tokens spent):** 45 test questions on 15 topics, each asked the way different employees really type: proper English, proper Nepali, sloppy English with typos, romanized Nepali (*"crr kati ho"*), bare keywords (*"SLR"*), year-specific and comparison questions. The correct answer for every question was first located by searching the document text directly. A question **passes** only if that exact answer text (for example *"२५ प्रतिशत"* on the right page) is inside what the AI receives.
+
+| | Before | After |
+| :--- | :---: | :---: |
+| Questions whose answer reaches the AI (original 45) | **27 (60%)** | **37 (82%)** |
+| Questions that got worse | – | **0** |
+
+---
+
+### 30. The Safety Net: Automatic Retrieval Tests (`tests/run_eval.py`)
+
+#### In Simple Words
+Search systems are like a see-saw: pushing one question up can push another one down without anyone noticing. Earlier fixes were checked by trying a handful of questions by hand, so a fix could quietly break something else. During this audit, two promising-looking changes did exactly that (one broke 1 question, another broke 9), and they were only caught because of this safety net.
+
+#### The Technical Solution
+* **One copy of the logic:** everything between the question and the AI call (year routing, search, cards, page windowing) moved from `app.py` into `core/context.py`. The app and the tests now run the *same* code, so the tests cannot drift away from what employees actually experience.
+* **`tests/eval_cases.py`:** the question set and the verified answer for each one.
+* **`tests/run_eval.py`:** builds the exact AI context for every question **without calling Groq** (zero tokens), grades it, and compares with `tests/baseline_results.json`. It exits with an error if *any* question that used to pass now fails. It also simulates clicking every clarification-card option and checks that the pages returned really belong to the directive the option names.
+* **Rule from now on:** run `python tests/run_eval.py` before every change; only save a new baseline (`--save-baseline`) when there are 0 regressions.
+
+---
+
+### 31. The "Photocopied Twice" Page Bug (Answers Cut Out of Long Pages)
+
+#### In Simple Words
+Pages are stored in overlapping pieces (chunks) so that no rule is cut in half. When the app rebuilt a page for the AI, it glued the pieces together *without removing the overlap*, so about 20% of every long page was repeated, like a photocopy with paragraphs printed twice. That made pages look longer than the 2,400-character limit, and the app then kept only a small ~1,000-character slice. The slice often missed the answer: for *"What is the single obligor limit?"* the correct page was ranked **#1**, but the sentence with **25%** was cut away.
+
+#### The Technical Solution
+* `join_chunks_without_overlap()` in `core/context.py` removes the repeated text when rebuilding a page.
+* Long pages now keep a fixed **2,600-character window centred on the matched clause** instead of ~1,000 characters.
+* The total sent to the AI is unchanged (5 pages / 8,000 characters), so Groq token use and rate-limit behaviour (Problem 29) stay the same.
+* **Result:** 27 → 32 passing, 0 regressions.
+
+---
+
+### 32. The "Wrong Signposts" Bug (Clarification Cards Pointing to the Wrong Chapter)
+
+#### In Simple Words
+When a question is vague, the app shows option cards such as *"एकीकृत निर्देशन (अध्याय 13): …"*. The chapter names came from a hand-typed table, and **9 of the 21 names were wrong**: chapter 13 was labelled *consumer protection*, but in the real directive it is **CRR/SLR**. Worse, clicking an option tells the search engine *"only look in chapter 13"* (score ×5 inside, ×0.02 outside), so the employee was **guaranteed** the wrong rules. A second hand-typed list, used in the page headers shown to the AI, had chapter 10 wrong.
+
+#### The Technical Solution
+* **Read the names from the document itself:** `get_directive_layout()` (`core/routing.py`) scans the PDF once and finds where each directive starts; `get_directive_title()` reads the official title printed under *"निर्देशन नं. X/०८२"*. Both hand-typed tables were deleted.
+* **Cards are built from evidence:** `extract_matched_chapters_from_chunks()` counts which directive each retrieved page *belongs to* (by its page number) instead of matching keyword lists.
+* When NRB renumbers or renames chapters next year, the cards and headers follow automatically.
+* *"help"* now shows suggested questions instead of regulation categories.
+* The curated cards for the bare words *"loan"* and *"kyc"* were **kept on purpose**: the automatic cards are now correct for Nepali topic words (*"निक्षेप"* → Directive 16, *"ब्याजदर"* → Directive 15), but for *"loan"* they are still more generic than the hand-written options (see Problem 37).
+
+---
+
+### 33. The "Everything Is Directive 21" Bug (Appendices Mislabelled)
+
+#### In Simple Words
+The Unified Directive has two parts: the 21 directives (Part क), then about 250 pages of appendices (Part ख): forms, reporting formats and the English Capital Adequacy Framework. The old code thought the last directive ran to the end of the PDF, so **every appendix page was presented to the AI as "निर्देशन नं. २१: विविध व्यवस्था"**. The AI was effectively told that capital-adequacy tables and reporting forms were "miscellaneous provisions".
+
+#### The Technical Solution
+* The PDF scan detects where Part ख begins (its *"खण्ड–२ (अनुसूचीहरु)"* cover and *"खण्ड ख"* page headers) and stops Directive 21 there (page 199 instead of 453 in the 2082 edition).
+* Each appendix block says which directive it belongs to (*"इ.प्रा.निर्देशन नं. १/०८२ सँग सम्बन्धित अनुसूची"* or *"अनुसूची नं. १.१"*), so every appendix page is now labelled correctly, e.g. **"अनुसूची (निर्देशन नं. १: न्यूनतम पुँजीकोष सम्बन्धी व्यवस्था)"**.
+* A body-text reference such as *"खण्ड (२) बमोजिम"* is not mistaken for the appendix section (this mistake was caught in the 2078 edition while testing).
+
+---
+
+### 34. The Typewriter Spelling Damage (Preeti Conversion Errors)
+
+#### In Simple Words
+Converting the old Preeti typewriter font to Unicode left about **3% of all Nepali words misspelled**, in a few repeating ways. Some of the most important banking words were affected everywhere: in the 2082 directive, **निक्षेप (deposit), क्षेत्र and वर्गीकरण never appeared correctly spelled even once**. An employee typing the correct word could not match them. Earlier fixes (Problem 5) patched about a dozen words by hand; there were over a thousand.
+
+| Damage pattern | Stored as | Should be |
+| :--- | :--- | :--- |
+| "र्" placed after the letter | `पनर्ेछ`, `वगर्ीकरण` | पर्नेछ, वर्गीकरण |
+| half letter + "f" | `निक्ष्ोप`, `व्यवस्थ्ाा` | निक्षेप, व्यवस्था |
+| "ि" inside a joined letter | `राष्िट्रय`, `निष्िक्रय` | राष्ट्रिय, निष्क्रिय |
+| broken joined letters | `बैंकिË`, `मूल्याÍन`, `चुत्तफा`, `सम्भफनु` | बैंकिङ्ग, मूल्याङ्कन, चुक्ता, सम्झनु |
+| clause brackets | `९द्द०` | (२) |
+
+#### The Technical Solution
+* **`repair_devanagari()`** (`core/preeti.py`) fixes each *pattern* with one general rule. Every rule only rewrites letter sequences that are **impossible in correct Unicode** (such as a halant followed directly by a vowel sign), so correctly spelled text can never be changed.
+* It runs in three places so everything matches: when documents are indexed (`INGEST.PY`), when questions are processed (`normalize_devanagari`), and when context is shown.
+* The database was rebuilt from the 12 PDFs. Invalid letter sequences: **20,473 → 650**.
+
+---
+
+### 35. The Hidden Answer Key (Answers Written Into the Prompts and Glossary)
+
+#### In Simple Words
+Imagine a student who passes a test because the answers were written on the back of the question paper. Several parts of the system contained the **answers themselves**:
+* the Groq translation prompt (e.g. *"Mobile Banking Customers … 294,739"*),
+* the bilingual glossary used by keyword search (**203 figures in 90 of 193 entries**, e.g. *NPL → "10.31"*),
+* the AI's rules (e.g. *"maximum 50% LTV … 70% … 80%"*).
+
+This made the old test questions look perfect, but it is dangerous in real use: when NRB changes a number, the system keeps steering searches toward the **old** number. This had already happened: the glossary entry for *ATM* contained the **old** limits (*१ लाख per day*), while the 2082 directive sets **५० हजार**.
+
+#### The Technical Solution
+* Removed every figure, table/annex number, chapter number, institution name and answer written in words (*"नब्बे दिन"*, *"दश लाख"*) from the glossary (`core/lexicon.py`) and the translation prompt (`core/search.py`). The genuine **term translations** were kept (*wallet → वालेट*, *SLR → वैधानिक तरलता अनुपात*), because that is real domain knowledge, not answers.
+* AI rules 6, 7 and 12 (`core/llm.py`) keep their reasoning instructions ("check for an exception in another directive", "state the general rule if no special rule exists") without baked-in facts.
+* **Result:** removing the hidden answers made search **better**, not worse: the leaked numbers were adding noise words to searches. Example: *"एकल ग्राहक कर्जा सीमा कति छ?"* was searching for *"RWE, १००, नोक्सानी, भारित, १०"* as well.
+
+---
+
+### 36. Forms Crowding Out Rules, and Reports Penalised for Neutral Questions
+
+#### In Simple Words
+Two scoring habits hid correct pages:
+1. **Appendix forms** (reporting formats, tables) share words with almost every question, so they kept taking places in the top results that belonged to the actual rules. English questions suffered most, because the English Capital Adequacy Framework appendix attracted them.
+2. Any question without "report" keywords cut annual-report pages to 40% of their score. A neutral question like *"When was Nepal Bank Limited established?"*, whose answer is only in the annual report, was being pushed down.
+
+#### The Technical Solution
+* Appendix pages get a gentle ×0.7 unless the question asks for a schedule/form (`SCHEDULE_PAGE_WEIGHT` in `core/search.py`). The value was chosen with the test suite: 0.7, 0.5 and 0.35 gave the same gains, so the gentlest was used. Three guard questions whose answers exist **only** in appendices (residential-property risk weight, overdraft risk weight, the 30-day capital-breach notice) still pass.
+* The report penalty now only applies when the question clearly asks about directive rules. Rule words such as *requirement, required, must, mandatory, allowed, permitted* were added to that detector.
+
+---
+
+### 37. Decisions Taken on Purpose, and What Is Still Open
+
+#### "Nothing relevant found" cut-off: rejected after measuring
+The idea was to stop off-topic questions (*"What is today's USD exchange rate?"*) before they reach the AI. Measurement showed it is **not safe** with the current embedding model: the valid question *"SLR"* looks as unrelated to the documents (distance 23.15) as the exchange-rate question (23.15), while the off-topic Nepali *"मलाई खाना बनाउने तरिका भन्नुस्"* (how to cook) looks **closer** (3.57) than most real questions, because the model treats any Nepali sentence as similar to Nepali documents. Any cut-off would block real questions, so off-topic questions continue to be handled by AI rule 7 ("say not found if the subject is absent").
+
+#### Still failing (8 of 48), for a later phase
+| Question | Why |
+| :--- | :--- |
+| *"What is the daily limit for transferring from a wallet to a bank account?"*, *"wallet bata bank ma kati pathauna milcha"* | English / romanized question, answer only in Nepali text |
+| *"२०२४ मा वित्त कम्पनीहरूको खराब कर्जा अनुपात कति थियो?"* | Nepali question, answer only in the English report |
+| *"Can directors take a loan…?"* (English and Nepali) | the rule (Directive 6, clause 14) is not ranked high enough |
+| *"singel obliger limt"* | heavy spelling mistakes |
+| *"finance companies were in loss last year?"* | "last year" is not turned into a year |
+| *"TTR"* | a clarification card is shown instead of the answer |
+
+Most of these are **cross-language** gaps (question and answer in different languages). In the live app, Groq's query translation helps with exactly these, so real results are likely better than this zero-token test. The lasting fix is a stronger multilingual embedding model, which needs more memory than Streamlit Community Cloud offers, so it belongs with the Docker / company-server phase. Every future attempt should be judged with `tests/run_eval.py`.
+
+---
+
 ### Summary Checklist
 
 | # | Challenge Solved | Primary Module | Benefit |
@@ -707,4 +843,11 @@ During end-to-end user testing of regulatory queries, two critical operational i
 | **27** | Historical ATM Limits & Zero-Maintenance Routing | Multi-Doc Year Locking & Intent Filtering | Prevents historical blindspots without manual keyword lists |
 | **28** | False-Positive Clarification Cards | Zero-Token Specificity Fast-Track | 100% direct answers for specific bank queries without LLM tokens |
 | **29** | Groq TPM Rate-Limit Backoff (57s) & Bylaws Delegation | Targeted Clause Windowing & Regulatory Prompting | Sub-2s Latency, Zero Context Truncation, 0% False Not Found |
-
+| **30** | No automatic check for regressions | `tests/run_eval.py` + `core/context.py` | Every change checked on 48 questions, 0 tokens |
+| **31** | Duplicated page text cut answers out | Overlap-free page rebuild + centred window | 27 → 32 questions answered, same token budget |
+| **32** | Card chapters pointed to wrong rules | Titles and page ranges read from the PDF | Cards and headers follow NRB's own numbering |
+| **33** | ~250 appendix pages labelled Directive 21 | Part ख detection + schedule ownership | Every appendix labelled with its real directive |
+| **34** | ~3% of Nepali words misspelled by Preeti conversion | `repair_devanagari()` + re-index | Invalid letter sequences 20,473 → 650 |
+| **35** | Answers hidden in glossary and prompts | Figures removed, term translations kept | No stale numbers; search got better |
+| **36** | Forms crowding out rules; reports penalised | Schedule weight 0.7, neutral-question fix | 37 of 45 questions answered (was 27) |
+| **37** | Off-topic cut-off; open gaps | Measured and documented | Unsafe cut-off rejected; 8 known gaps listed |
