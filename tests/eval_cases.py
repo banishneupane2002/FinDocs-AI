@@ -35,6 +35,19 @@ FAMILIES = {
     "CAR_BREACH": (UD, r"inform NRB within 30 days", r"Unified"),
     # Reported by the user: directive_2082 p21 (mobile app incl. QR: ३ लाख/day; web application: २० लाख/day)
     "MOBILE_LIMIT": (PD, r"मोबाइल एप्लिकेशन.{0,80}३ लाख", r"directive_20"),
+    # Supervisor's 20-question sheet -- only questions whose answer was VERIFIED in the PDFs
+    # (several "expected answers" on the sheet were wrong or not in the documents; see docs, problem 40)
+    "SHEET_SOL":     (UD, r"२५ प्रतिशतसम्मको एकल ग्राहक", r"Unified"),
+    "SHEET_HOME":    (UD, r"(निजी|व्यक्तिगत) आवासीय घर कर्जा.{0,350}७० प्रतिशत|७० प्रतिशतसम्म कायम", r"Unified"),
+    "SHEET_SLR":     (UD, r"वित्त कम्पनीले १० प्रतिशत वैधानिक तरलता", r"Unified"),
+    "SHEET_PENALTY": (UD, r"नपुग भए जति रकममा प्रचलित बैंक दरको", r"Unified"),
+    "SHEET_MARGIN":  (UD, r"मार्ज(?:नि|िन) प्रकृतिको कर्जा.{0,200}४० प्रतिशत|४० प्रतिशतसम्म मात्र प्रवाह", r"Unified"),
+    "SHEET_CD":      (UD, r"९० प्रतिशत तोकिएको|प्रचलित बैंक दरको आधारमा हर्जाना", r"Unified"),
+    "SHEET_TTR":     (r"Unified_directive_2082|^directive_2082", r"१५ दिनभित्र", r"Unified|directive_20"),
+    "SHEET_REVERSAL": (PD, r"\(T\+1\)", r"directive_20"),
+    "SHEET_AGENT":   (PD, r"फुकुवा भएको कम्तीमा ३ वर्ष", r"directive_20"),
+    "SHEET_NPL25":   (r"Annual_Report_2025", r"11\.34", r"Annual_Report"),
+    "SHEET_KARNALI": (r"Annual_Report_2025", r"21 DB branches and 3 FC branches", r"Annual_Report"),
     # Reported by the user (answer on p246 table; also p222/p267 text)
     "RW_FOREIGN": (UD, r"(?i)foreign\s+government\S*\s+and\s+(?:their\s+)?central\s+banks?.{0,120}(?:ECA|\d+\s?%)", r"Unified"),
 }
@@ -93,6 +106,21 @@ CASES = [
     ("MOBILE_LIMIT", "en", "What is the daily transaction limit for mobile banking?"),
     ("MOBILE_LIMIT", "np", "मोबाइल बैंकिङको दैनिक कारोबार सीमा कति हो?"),
     ("MOBILE_LIMIT", "short", "mob banking limit"),
+    # Supervisor's sheet, exact wording
+    ("SHEET_SOL", "sheet", "Single Obligor Limit for fund-based loans in Class C?"),
+    ("LTV_RE", "sheet", "Real estate loan LTV ratio inside Kathmandu Valley?"),
+    ("SHEET_HOME", "sheet", "व्यक्तिगत आवासीय घर कर्जाको अधिकतम सीमा कति हो?"),
+    ("SHEET_SLR", "sheet", "Minimum CRR and SLR requirement for finance companies?"),
+    ("SHEET_PENALTY", "sheet", "Penalty calculation for CRR or SLR shortfall?"),
+    ("SHEET_MARGIN", "sheet", "Share margin loan maximum ceiling per individual borrower?"),
+    ("SHEET_CD", "sheet", "Penalty for breaching the 90% CD Ratio limit?"),
+    ("DIR_LOAN", "sheet", "Can board directors obtain credit from their own institution?"),
+    ("SHEET_TTR", "sheet", "Reporting deadline for TTR and STR to FIU?"),
+    ("SHEET_REVERSAL", "sheet", "Reversal timeframe for failed ATM or QR transactions?"),
+    ("WALLET", "sheet", "वालेटबाट बैंक खातामा दैनिक फण्ड ट्रान्सफर सीमा कति हो?"),
+    ("SHEET_AGENT", "sheet", "Cooling-off period required for blacklisted agent?"),
+    ("SHEET_NPL25", "sheet", "NPL ratio of Finance Companies in 2024/25 report?"),
+    ("SHEET_KARNALI", "sheet", "कर्णाली प्रदेशमा फाइनान्स कम्पनीको शाखा संख्या कति छ?"),
 ]
 
 # Behaviour cases: vague, greeting and out-of-scope questions.

@@ -1415,6 +1415,386 @@
     ]
    ],
    "ctx_chars": 8220
+  },
+  {
+   "family": "SHEET_SOL",
+   "style": "sheet",
+   "q": "Single Obligor Limit for fund-based loans in Class C?",
+   "status": "PASS",
+   "note": "Unified_directive_2082.pdf:36",
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     448
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     36
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     222
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     37
+    ]
+   ],
+   "ctx_chars": 10794
+  },
+  {
+   "family": "LTV_RE",
+   "style": "sheet",
+   "q": "Real estate loan LTV ratio inside Kathmandu Valley?",
+   "status": "PASS",
+   "note": "Unified_directive_2082.pdf:40,Unified_directive_2082.pdf:26",
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     40
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     396
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     397
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     26
+    ]
+   ],
+   "ctx_chars": 9865
+  },
+  {
+   "family": "SHEET_HOME",
+   "style": "sheet",
+   "q": "व्यक्तिगत आवासीय घर कर्जाको अधिकतम सीमा कति हो?",
+   "status": "PASS",
+   "note": "Unified_directive_2082.pdf:40",
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     40
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     397
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     41
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     396
+    ]
+   ],
+   "ctx_chars": 9811
+  },
+  {
+   "family": "SHEET_SLR",
+   "style": "sheet",
+   "q": "Minimum CRR and SLR requirement for finance companies?",
+   "status": "PASS",
+   "note": "Unified_directive_2082.pdf:120",
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     120
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     121
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     450
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     118
+    ]
+   ],
+   "ctx_chars": 9443
+  },
+  {
+   "family": "SHEET_PENALTY",
+   "style": "sheet",
+   "q": "Penalty calculation for CRR or SLR shortfall?",
+   "status": "PASS",
+   "note": "Unified_directive_2082.pdf:118",
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     120
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     121
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     118
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     126
+    ]
+   ],
+   "ctx_chars": 9600
+  },
+  {
+   "family": "SHEET_MARGIN",
+   "style": "sheet",
+   "q": "Share margin loan maximum ceiling per individual borrower?",
+   "status": "PARTIAL",
+   "note": "retrieved Unified_directive_2082.pdf:368,Unified_directive_2082.pdf:40,Unified_directive_2082.pdf:33",
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     368
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     40
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     33
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     213
+    ]
+   ],
+   "ctx_chars": 10311
+  },
+  {
+   "family": "SHEET_CD",
+   "style": "sheet",
+   "q": "Penalty for breaching the 90% CD Ratio limit?",
+   "status": "PASS",
+   "note": "Unified_directive_2082.pdf:53",
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     53
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     185
+    ],
+    [
+     "Unified_directive_2081.pdf",
+     50
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     91
+    ]
+   ],
+   "ctx_chars": 10803
+  },
+  {
+   "family": "DIR_LOAN",
+   "style": "sheet",
+   "q": "Can board directors obtain credit from their own institution?",
+   "status": "PASS",
+   "note": "Annual_Report_2025.pdf:45",
+   "pages": [
+    [
+     "Annual_Report_2024.pdf",
+     42
+    ],
+    [
+     "Annual_Report_2025.pdf",
+     45
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     224
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     268
+    ]
+   ],
+   "ctx_chars": 10436
+  },
+  {
+   "family": "SHEET_TTR",
+   "style": "sheet",
+   "q": "Reporting deadline for TTR and STR to FIU?",
+   "status": "PASS",
+   "note": "directive_2082.pdf:80,Unified_directive_2082.pdf:169",
+   "pages": [
+    [
+     "directive_2082.pdf",
+     80
+    ],
+    [
+     "directive_2082.pdf",
+     54
+    ],
+    [
+     "directive_2082.pdf",
+     81
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     173
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     169
+    ]
+   ],
+   "ctx_chars": 10050
+  },
+  {
+   "family": "SHEET_REVERSAL",
+   "style": "sheet",
+   "q": "Reversal timeframe for failed ATM or QR transactions?",
+   "status": "PASS",
+   "note": "directive_2082.pdf:6,directive_2082.pdf:10",
+   "pages": [
+    [
+     "directive_2082.pdf",
+     6
+    ],
+    [
+     "directive_2082.pdf",
+     45
+    ],
+    [
+     "directive_2082.pdf",
+     89
+    ],
+    [
+     "directive_2082.pdf",
+     10
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     54
+    ]
+   ],
+   "ctx_chars": 10636
+  },
+  {
+   "family": "WALLET",
+   "style": "sheet",
+   "q": "वालेटबाट बैंक खातामा दैनिक फण्ड ट्रान्सफर सीमा कति हो?",
+   "status": "PASS",
+   "note": "directive_2082.pdf:21",
+   "pages": [
+    [
+     "directive_2082.pdf",
+     22
+    ],
+    [
+     "directive_2082.pdf",
+     85
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     119
+    ],
+    [
+     "directive_2082.pdf",
+     21
+    ]
+   ],
+   "ctx_chars": 8826
+  },
+  {
+   "family": "SHEET_AGENT",
+   "style": "sheet",
+   "q": "Cooling-off period required for blacklisted agent?",
+   "status": "PASS",
+   "note": "directive_2082.pdf:35",
+   "pages": [
+    [
+     "directive_2082.pdf",
+     35
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     74
+    ],
+    [
+     "directive_2082.pdf",
+     30
+    ],
+    [
+     "directive_2082.pdf",
+     59
+    ]
+   ],
+   "ctx_chars": 8720
+  },
+  {
+   "family": "SHEET_NPL25",
+   "style": "sheet",
+   "q": "NPL ratio of Finance Companies in 2024/25 report?",
+   "status": "PASS",
+   "note": "Annual_Report_2025.pdf:13",
+   "pages": [
+    [
+     "Annual_Report_2025.pdf",
+     10
+    ],
+    [
+     "Annual_Report_2025.pdf",
+     13
+    ],
+    [
+     "Annual_Report_2025.pdf",
+     79
+    ],
+    [
+     "Annual_Report_2025.pdf",
+     102
+    ],
+    [
+     "Annual_Report_2025.pdf",
+     81
+    ]
+   ],
+   "ctx_chars": 7834
+  },
+  {
+   "family": "SHEET_KARNALI",
+   "style": "sheet",
+   "q": "कर्णाली प्रदेशमा फाइनान्स कम्पनीको शाखा संख्या कति छ?",
+   "status": "PASS",
+   "note": "Annual_Report_2025.pdf:13",
+   "pages": [
+    [
+     "Annual_Report_2025.pdf",
+     13
+    ],
+    [
+     "Annual_Report_2025.pdf",
+     21
+    ],
+    [
+     "Annual_Report_2024.pdf",
+     13
+    ],
+    [
+     "Annual_Report_2025.pdf",
+     59
+    ],
+    [
+     "Unified-Directives-2077.pdf",
+     101
+    ]
+   ],
+   "ctx_chars": 10129
   }
  ],
  "behaviour": [
