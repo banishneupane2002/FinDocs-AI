@@ -9,7 +9,7 @@ from core.preeti import decode_preeti_text
 from core.llm import MODELS_TO_TRY
 from core.routing import (extract_target_directive_number, get_directive_ranges_for_pdf,
                           get_directive_for_page, get_directive_title, to_devanagari_digits,
-                          is_schedule_page)
+                          is_schedule_page, split_glued_words)
 
 # Schedule pages (forms, reporting formats, the English annex frameworks) share vocabulary with
 # almost any question and used to crowd out the directive text itself. Unless the question asks
@@ -730,11 +730,11 @@ def is_specific_query(query: str) -> bool:
     or specific attributes ensuring safe fast-tracking directly to LLM answer.
     100% deterministic local Python execution (0 Groq tokens, < 0.05ms).
     """
-    clean_q = query.strip()
+    clean_q = split_glued_words(query.strip())
     q_lower = clean_q.lower()
-    # A bare abbreviation typed in capitals (TTR, SLR, IBFT, NPL) names one specific concept.
-    # Topics with a curated card (e.g. "kyc") are checked first in detect_query_disambiguation.
-    if re.fullmatch(r'[A-Z][A-Z0-9/&-]{1,5}\s*\??', clean_q) and not any(
+    # An abbreviation typed in capitals (TTR, SLR, IBFT, ALM) names one specific concept, alone or
+    # with other words ("ALM policy"). Topics with a curated card (e.g. "kyc") keep their card.
+    if re.search(r'(?<![\w])[A-Z][A-Z0-9/&-]{1,5}(?![\w])', clean_q) and not any(
             re.search(t["pattern"], q_lower) for t in BROAD_TOPICS.values()):
         return True
     for pat in SPECIFIC_ANCHORS:
@@ -830,7 +830,7 @@ def detect_query_disambiguation(query: str, retrieved_chunks: list, selected_cat
     titles printed in the PDF (no fixed topic lists). `table` is used to read those titles.
     Runs 100% locally in Python (0 Groq tokens).
     """
-    clean_q = query.strip()
+    clean_q = split_glued_words(query.strip())
     words = clean_q.split()
 
     # Step 1: Specificity Fast-Track (Never block clear, well-formed queries)

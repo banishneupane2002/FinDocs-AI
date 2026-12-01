@@ -6,7 +6,8 @@ and without any Groq calls.
 """
 
 from core.preeti import decode_preeti_text
-from core.routing import extract_query_years, clean_query_for_search, get_unified_directive_for_page
+from core.routing import (extract_query_years, clean_query_for_search, get_unified_directive_for_page,
+                          split_glued_words)
 from core.ingestion import categorize_file
 
 # Total context budget sent to the LLM (protects the Groq tokens-per-minute limit).
@@ -65,6 +66,7 @@ def route_query(active_query: str, doc_year_map: dict, selected_doc="All Documen
     search_query = clean_query_for_search(active_query, matched_years) if effective_doc else active_query
     if not search_query.strip():
         search_query = active_query
+    search_query = split_glued_words(search_query)   # "ALMpolicy" -> "ALM policy"
     return matched_years, effective_doc, routed_badge, search_query
 
 
