@@ -131,6 +131,7 @@ BEHAVIOUR = [
     ("rules", "card"), ("hi", "card"), ("help", "card"),
     ("interest rate", None), ("what about blacklist?", None),
     ("deposit rules for finance company", "answer"),
+    ("ALMpolicy", "answer"), ("ALM policy", "answer"),   # from the Google Sheet log
     ("What is today's USD exchange rate?", None),
     ("Who is the CEO of Best Finance?", None),
     ("What is the fixed deposit interest rate at Best Finance?", None),

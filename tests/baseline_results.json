@@ -340,7 +340,7 @@
      448
     ]
    ],
-   "ctx_chars": 10059
+   "ctx_chars": 10058
   },
   {
    "family": "CRR",
@@ -366,7 +366,7 @@
      70
     ]
    ],
-   "ctx_chars": 10320
+   "ctx_chars": 10321
   },
   {
    "family": "CRR",
@@ -392,7 +392,7 @@
      419
     ]
    ],
-   "ctx_chars": 10491
+   "ctx_chars": 10492
   },
   {
    "family": "CRR",
@@ -418,7 +418,7 @@
      119
     ]
    ],
-   "ctx_chars": 10470
+   "ctx_chars": 10471
   },
   {
    "family": "CRR",
@@ -444,7 +444,7 @@
      197
     ]
    ],
-   "ctx_chars": 10486
+   "ctx_chars": 10487
   },
   {
    "family": "SLR",
@@ -522,7 +522,7 @@
      54
     ]
    ],
-   "ctx_chars": 9895
+   "ctx_chars": 9916
   },
   {
    "family": "WALLET",
@@ -552,7 +552,7 @@
      22
     ]
    ],
-   "ctx_chars": 8602
+   "ctx_chars": 8604
   },
   {
    "family": "WALLET",
@@ -582,7 +582,7 @@
      195
     ]
    ],
-   "ctx_chars": 10529
+   "ctx_chars": 10531
   },
   {
    "family": "WALLET",
@@ -634,7 +634,7 @@
      187
     ]
    ],
-   "ctx_chars": 9929
+   "ctx_chars": 9931
   },
   {
    "family": "OVERNIGHT",
@@ -720,7 +720,7 @@
      23
     ]
    ],
-   "ctx_chars": 8604
+   "ctx_chars": 8603
   },
   {
    "family": "CCTV",
@@ -750,7 +750,7 @@
      7
     ]
    ],
-   "ctx_chars": 9161
+   "ctx_chars": 9159
   },
   {
    "family": "CCTV",
@@ -780,7 +780,7 @@
      20
     ]
    ],
-   "ctx_chars": 9068
+   "ctx_chars": 9071
   },
   {
    "family": "TTR",
@@ -810,7 +810,7 @@
      443
     ]
    ],
-   "ctx_chars": 8796
+   "ctx_chars": 8794
   },
   {
    "family": "TTR",
@@ -866,7 +866,7 @@
      20
     ]
    ],
-   "ctx_chars": 9015
+   "ctx_chars": 9016
   },
   {
    "family": "ATM_2082",
@@ -896,7 +896,7 @@
      180
     ]
    ],
-   "ctx_chars": 9582
+   "ctx_chars": 9581
   },
   {
    "family": "ATM_2082",
@@ -1124,7 +1124,7 @@
      58
     ]
    ],
-   "ctx_chars": 10017
+   "ctx_chars": 10021
   },
   {
    "family": "NBL",
@@ -1202,7 +1202,7 @@
      103
     ]
    ],
-   "ctx_chars": 10059
+   "ctx_chars": 10058
   },
   {
    "family": "CRR",
@@ -1228,7 +1228,7 @@
      450
     ]
    ],
-   "ctx_chars": 9443
+   "ctx_chars": 9444
   },
   {
    "family": "RW_RESI",
@@ -1358,7 +1358,7 @@
      10
     ]
    ],
-   "ctx_chars": 8215
+   "ctx_chars": 8219
   },
   {
    "family": "MOBILE_LIMIT",
@@ -1384,7 +1384,7 @@
      21
     ]
    ],
-   "ctx_chars": 8215
+   "ctx_chars": 8219
   },
   {
    "family": "MOBILE_LIMIT",
@@ -1414,7 +1414,7 @@
      129
     ]
    ],
-   "ctx_chars": 8220
+   "ctx_chars": 8224
   },
   {
    "family": "SHEET_SOL",
@@ -1518,7 +1518,7 @@
      118
     ]
    ],
-   "ctx_chars": 9443
+   "ctx_chars": 9444
   },
   {
    "family": "SHEET_PENALTY",
@@ -1544,7 +1544,7 @@
      126
     ]
    ],
-   "ctx_chars": 9600
+   "ctx_chars": 9601
   },
   {
    "family": "SHEET_MARGIN",
@@ -1596,7 +1596,7 @@
      91
     ]
    ],
-   "ctx_chars": 10803
+   "ctx_chars": 10841
   },
   {
    "family": "DIR_LOAN",
@@ -1682,7 +1682,7 @@
      54
     ]
    ],
-   "ctx_chars": 10636
+   "ctx_chars": 10661
   },
   {
    "family": "WALLET",
@@ -1708,7 +1708,7 @@
      21
     ]
    ],
-   "ctx_chars": 8826
+   "ctx_chars": 8825
   },
   {
    "family": "SHEET_AGENT",
@@ -1971,6 +1971,50 @@
     [
      "Unified_directive_2082.pdf",
      27
+    ]
+   ]
+  },
+  {
+   "q": "ALMpolicy",
+   "expect": "answer",
+   "got": "answer",
+   "card_type": null,
+   "options": [],
+   "option_checks": [],
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     239
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     283
+    ],
+    [
+     "Annual_Report_2025.pdf",
+     49
+    ]
+   ]
+  },
+  {
+   "q": "ALM policy",
+   "expect": "answer",
+   "got": "answer",
+   "card_type": null,
+   "options": [],
+   "option_checks": [],
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     239
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     283
+    ],
+    [
+     "Annual_Report_2025.pdf",
+     49
     ]
    ]
   },

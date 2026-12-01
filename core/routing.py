@@ -155,6 +155,11 @@ def is_schedule_page(page, pdf_filename: str) -> bool:
         return False
 
 
+def split_glued_words(text: str) -> str:
+    """Separates an abbreviation typed straight into a word: "ALMpolicy" -> "ALM policy"."""
+    return re.sub(r'\b([A-Z]{2,6})([a-z]{3,})\b', r'\1 \2', text or "")
+
+
 def to_devanagari_digits(n) -> str:
     return "".join(ARABIC_TO_NEP.get(c, c) for c in str(n))
 
@@ -183,9 +188,10 @@ def get_directive_title(pdf_filename: str, directive_no: int, table=None) -> str
                     # Titles may wrap onto a second line; stop at the conventional ending "व्यवस्था"
                     if "व्यवस्था" not in title and len(lines) > 1 and len(title) + len(lines[1]) < 110:
                         title = f"{title} {lines[1]}"
-                    cut = title.find("व्यवस्था")
-                    if cut != -1:
-                        title = title[:cut + len("व्यवस्था")]
+                    # cut at the whole word "व्यवस्था" (not inside "व्यवस्थापन…", as in Directive 5)
+                    end = re.search(r"व्यवस्था(?![ऀ-ॿ])", title)
+                    if end:
+                        title = title[:end.end()]
                     title = title[:110].strip()
         except Exception:
             title = ""
