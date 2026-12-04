@@ -160,7 +160,12 @@ def _write(record: dict):
     row = {c: record.get(c, "") for c in COLUMNS}
     ws = _worksheet()
     if ws is not None:
-        ws.append_row([str(row[c]) for c in COLUMNS], value_input_option="RAW")
+        # Google's "append" writes after the block of data it detects and, by default, OVERWRITES
+        # the row it lands on. If the sheet's data was formatted as a table (or detection stops early),
+        # every new question landed on the same row (reported: row 24 overwritten each time).
+        # Anchor detection at A1 and INSERT a new row instead.
+        ws.append_row([str(row[c]) for c in COLUMNS], value_input_option="RAW",
+                      insert_data_option="INSERT_ROWS", table_range="A1")
         return
     with _lock:
         os.makedirs(os.path.dirname(LOCAL_LOG), exist_ok=True)
