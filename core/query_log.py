@@ -32,8 +32,11 @@ def new_id() -> str:
 
 
 def answer_status(answer_text: str) -> str:
-    """'not_found' if the LLM used the not-found sentence, otherwise 'answered'."""
-    return "not_found" if any(m in (answer_text or "") for m in NOT_FOUND_MARKERS) else "answered"
+    """'not_found' if the answer OPENS with the not-found sentence, otherwise 'answered'.
+    Only the beginning is checked: a full answer that says one detail "was not found" further
+    down is still an answer (the log marked such answers as not_found)."""
+    head = (answer_text or "")[:250]
+    return "not_found" if any(m in head for m in NOT_FOUND_MARKERS) else "answered"
 
 
 def _secrets():

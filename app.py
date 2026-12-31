@@ -43,7 +43,7 @@ from core import (
     get_unified_directive_for_page,
     MODELS_TO_TRY
 )
-from core.context import route_query, interleave_multi_year, build_page_context
+from core.context import route_query, search_for_question, build_page_context
 from core.query_log import (log_event, new_id, answer_status, read_log,
                             questions_with_feedback, backend_name, sheet_status,
                             test_sheet_connection, LOCAL_LOG)
@@ -621,7 +621,8 @@ def render_assistant_page():
 
             # Cross-Lingual Dual-Pass Hybrid Retrieval
             translated_terms = expand_query_crosslingual(search_query, groq_client, cache=st.session_state.translation_cache)
-            results = hybrid_search(search_query, live_table, embedding_model, translated_terms=translated_terms, selected_doc=effective_doc, top_k=8)
+            results = search_for_question(search_query, live_table, embedding_model, translated_terms,
+                                          effective_doc, matched_years, doc_year_map, top_k=8)
 
             # Check if query is ambiguous or needs clarification across directives / sub-topics (0 Groq tokens)
             is_ambiguous, disambig_info = detect_query_disambiguation(active_query, results, selected_cat=selected_cat, table=live_table)
@@ -644,8 +645,6 @@ def render_assistant_page():
                 })
                 st.rerun()
 
-            # For comparative multi-year queries, interleave results across matched documents
-            results = interleave_multi_year(results, matched_years, doc_year_map)
 
             # Parent Document Context Windowing with Preeti decoding
             context_text, full_page_map = build_page_context(results, live_table)

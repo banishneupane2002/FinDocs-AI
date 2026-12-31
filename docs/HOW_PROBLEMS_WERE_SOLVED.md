@@ -41,7 +41,7 @@ This guide explains **every single problem faced during development**, what caus
 20. [Problem 20: The "Ghost Citation" Hallucination Bug](#problem-20-the-ghost-citation-hallucination-bug)
 21. [Problem 21: The 200-Page PDF Manual Scrolling Fatigue](#problem-21-the-200-page-pdf-manual-scrolling-fatigue)
 
-**Part 2: The Retrieval Quality Audit:** [Problems 30–41](#part-2-the-retrieval-quality-audit-problems-3041)
+**Part 2: The Retrieval Quality Audit:** [Problems 30–42](#part-2-the-retrieval-quality-audit-problems-3042)
 
 ---
 
@@ -676,7 +676,7 @@ During end-to-end user testing of regulatory queries, two critical operational i
 
 ---
 
-## Part 2: The Retrieval Quality Audit (Problems 30–41)
+## Part 2: The Retrieval Quality Audit (Problems 30–42)
 
 The fixes below came from one audit question: **when an employee asks something, does the correct answer actually reach the AI?** The AI can only answer from the pages it is given (the "context"), so a wrong or missing page means a wrong or "not found" answer, however good the AI is.
 
@@ -870,6 +870,31 @@ More leftover Preeti glyphs were found: `æगÆ` for "ग" (the finance-company
 
 ---
 
+### 42. Lessons From the First Month of Real Questions (Google Sheet Log)
+
+#### In Simple Words
+79 rows were logged from real users between 30 November and 23 December. Every problem question was checked against the PDFs. Some "not found" answers were **correct** (employee leave rules, QR restrictions for retail customers, proprietorship, credit counselling are not in the 12 PDFs). Others were **wrong**, the answer was there:
+* *"about pan needing in FD"*: Directive 16, clause (8), p139 says PAN is compulsory for a fixed deposit above **Rs 50 lakh** by a natural person. A user even replied *"there is though.. in directive no. 16"*.
+* *"What is capital adequacy ratio required for a finance company?"* (asked twice): Capital Adequacy Framework 2007, p265: **Tier 1 at least 6%, total capital fund at least 10%** of risk-weighted exposure.
+* *"emoney limit"* failed while *"e-money limit"* worked: the glued word was unknown.
+* *"compare atm limit of year 2081 and 2082"*: the AI said the 2081 limits were not in the context.
+* *"Directiveno8"* got an option card instead of an answer.
+* *"director ko sub commitee"* was logged as **not_found** although a full answer was given (one detail further down said "not found").
+
+#### The Technical Solution
+* **Comparison questions search each year separately** (`search_for_question()` in `core/context.py`), then alternate the results, so the newer year can no longer crowd out the older one. Year numbers and words like *compare / between / तुलना* are removed from these per-year searches.
+* **Glossary words now match whole words only** (so a short entry like *pan* cannot fire inside *company*), and new entries were added from the log: *emoney, pan, fd, dormant, dormancy, capital adequacy ratio*. Words only, no figures.
+* **A question naming a directive number** (*"Directiveno8"*, *"directive 16"*) is treated as specific and answered directly.
+* **The log marks "not_found" only when the answer starts with the not-found sentence**, so real answers are no longer counted as failures.
+* 9 log questions were added to the tests (with recorded translations). Result: **66 of 75** without translation (was 58) and **68 of 75** in the real-app test (was 61), 0 regressions.
+
+#### Still open, found in the log
+* **Clause navigation:** *"directive 16 ko 3 ko 8"* and *"pg 86"* ask for a specific clause or page. The search finds pages by meaning, not by clause or page number. A direct "go to directive X, clause Y / page N" lookup would be a new feature.
+* **Follow-up questions:** *"Please suggest based on percentage terms"*, *"reconfirm the clause becouse i didnt found int"*, *"there is though.. in directive no. 16"* refer to the previous answer, but each question is answered on its own: the app has no conversation memory. Adding it means sending the previous question/answer to Groq (more tokens).
+* **Waiting time:** a few answers took 45–64 seconds. That is Groq's free-tier rate limit making the app wait, not the search.
+
+---
+
 ### Summary Checklist
 
 | # | Challenge Solved | Primary Module | Benefit |
@@ -915,3 +940,4 @@ More leftover Preeti glyphs were found: `æगÆ` for "ग" (the finance-company
 | **39** | Older copies took the current rule's place; AI claimed "no limit" | Cap 4 for current document + AI rule 7 | Real app: 47 of 52 questions answered |
 | **40** | Supervisor answer sheet partly wrong | Every expected answer verified in the PDFs | 14 verified questions added; all reach the AI |
 | **41** | More leftover Preeti glyphs | Repair applied to AI context (index unchanged after measuring) | AI reads clean text; 0 regressions |
+| **42** | Real-user log: wrong "not found", comparisons, glued words | Per-year search, whole-word glossary, directive-number rule, stricter not_found | Real app: 68 of 75 questions answered |
