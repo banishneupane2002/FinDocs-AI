@@ -167,6 +167,13 @@ When someone opens the app (or Streamlit restarts it):
   * `clean_query_for_search()`, `split_glued_words()`.
 * **Output:** the years found, the documents to search (`effective_doc`), a small badge text ("Auto-routed to FY 2082"), and the cleaned search text.
 
+### Step 2b: "Show me page 85": open that exact page
+* **In simple words:** If the question asks for a page (*"page 85"*, *"pg 86"*, *"p. 85"*, *"पृष्ठ ८५"*, *"पेज ८५"*), there is nothing to search for: the app opens that exact page of the document, plus the next page in case a clause continues, and hands them to the AI. Steps 3–6 are skipped, so no Groq translation call is made.
+  * The document comes from the question ("…एकीकृत निर्देशन", "…of payment directive", a year), a clicked card or the sidebar. If several editions match, the **newest** is used.
+  * If no document is named, a card asks **which document** (the newest edition of each kind). Clicking one asks again with that document added.
+  * Page numbers are **PDF page numbers**, the same numbers used in citations and by "Open Page". They can differ from the number printed at the bottom of the page (in the 2082 Unified Directive, PDF page 85 is printed page ८१).
+* **In the code:** `extract_page_request()` and `plan_page_request()` in `core/context.py`, called from `app.py` right after Step 2.
+
 ### Step 3: Translate the key words (★ Groq call 1)
 * **In simple words:** Most rules are written in Nepali, but employees ask in English, Nepali, or a mix. So the question is sent to Groq with the instruction *"give me the official NRB terms for this"*. For our example Groq answers something like: *"अनिवार्य नगद मौज्दात, वैधानिक तरलता अनुपात, वित्तीय कम्पनी"*. These extra terms help the search in Step 4.
 * **In the code:** `expand_query_crosslingual()` in `core/search.py`. It picks one of four instruction texts depending on whether the question is **Nepali or English** (is at least 30% Devanagari?) and whether it is about **annual-report statistics**. It tries the models in `MODELS_TO_TRY` in order. If all fail, it returns nothing and the search simply continues without translation.

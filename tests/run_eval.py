@@ -33,7 +33,7 @@ sys.path.insert(0, os.path.join(ROOT, "tests"))
 import lancedb
 from sentence_transformers import SentenceTransformer
 from core import build_document_year_map, hybrid_search, detect_query_disambiguation
-from core.context import route_query, search_for_question, build_page_context
+from core.context import route_query, search_for_question, build_page_context, plan_page_request
 from core.routing import get_directive_for_page
 from eval_cases import FAMILIES, CASES, BEHAVIOUR
 
@@ -55,9 +55,15 @@ def build_context(question):
     """Same sequence as app.py, with the UI defaults (all categories, all documents).
     Default mode: no query translation. --expansion: the recorded Groq translation for this question."""
     matched_years, effective_doc, _, search_query = route_query(question, doc_year_map)
-    translated = EXPANSIONS.get(question, {}).get("terms", "") if EXPANSION_MODE else ""
-    results = search_for_question(search_query, table, model, translated, effective_doc, matched_years, doc_year_map, top_k=8)
-    is_amb, info = detect_query_disambiguation(question, results, selected_cat="all", table=table)
+    page_plan = plan_page_request(question, effective_doc, doc_year_map, table)
+    if page_plan and page_plan[0] == "pages":
+        results, is_amb, info = page_plan[1], False, None
+    elif page_plan and page_plan[0] == "card":
+        results, is_amb, info = [], True, page_plan[1]
+    else:
+        translated = EXPANSIONS.get(question, {}).get("terms", "") if EXPANSION_MODE else ""
+        results = search_for_question(search_query, table, model, translated, effective_doc, matched_years, doc_year_map, top_k=8)
+        is_amb, info = detect_query_disambiguation(question, results, selected_cat="all", table=table)
     if is_amb and info:
         return {"card": info, "context": "", "pages": [], "results": [(r["source"], int(r["page"])) for r in results]}
     context, page_map = build_page_context(results, table)

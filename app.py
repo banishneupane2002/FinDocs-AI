@@ -43,7 +43,7 @@ from core import (
     get_unified_directive_for_page,
     MODELS_TO_TRY
 )
-from core.context import route_query, search_for_question, build_page_context
+from core.context import route_query, search_for_question, build_page_context, plan_page_request
 from core.query_log import (log_event, new_id, answer_status, read_log,
                             questions_with_feedback, backend_name, sheet_status,
                             test_sheet_connection, LOCAL_LOG)
@@ -631,13 +631,22 @@ def render_assistant_page():
             </div>
             """, unsafe_allow_html=True)
 
-            # Cross-Lingual Dual-Pass Hybrid Retrieval
-            translated_terms = expand_query_crosslingual(search_query, groq_client, cache=st.session_state.translation_cache)
-            results = search_for_question(search_query, live_table, embedding_model, translated_terms,
-                                          effective_doc, matched_years, doc_year_map, top_k=8)
+            # "page 85" style questions: open that exact PDF page (no translation, no search)
+            page_plan = plan_page_request(active_query, effective_doc, doc_year_map, live_table)
+            if page_plan and page_plan[0] == "pages":
+                results = page_plan[1]
+                is_ambiguous, disambig_info = False, None
+            elif page_plan and page_plan[0] == "card":
+                results = []
+                is_ambiguous, disambig_info = True, page_plan[1]
+            else:
+                # Cross-Lingual Dual-Pass Hybrid Retrieval
+                translated_terms = expand_query_crosslingual(search_query, groq_client, cache=st.session_state.translation_cache)
+                results = search_for_question(search_query, live_table, embedding_model, translated_terms,
+                                              effective_doc, matched_years, doc_year_map, top_k=8)
 
-            # Check if query is ambiguous or needs clarification across directives / sub-topics (0 Groq tokens)
-            is_ambiguous, disambig_info = detect_query_disambiguation(active_query, results, selected_cat=selected_cat, table=live_table)
+                # Check if query is ambiguous or needs clarification across directives / sub-topics (0 Groq tokens)
+                is_ambiguous, disambig_info = detect_query_disambiguation(active_query, results, selected_cat=selected_cat, table=live_table)
             if is_ambiguous and disambig_info:
                 status_placeholder.empty()
                 log_event(id=new_id(), event="question", question=active_query, status="card",
@@ -701,7 +710,8 @@ def render_assistant_page():
                     groq_client,
                     messages=[
                         {"role": "system", "content": system_prompt},
-                        {"role": "user", "content": active_query}
+                        {"role": "user", "content": active_query if not (page_plan and page_plan[0] == "pages") else
+                         f"{active_query}\n\n(The user asked for PDF page {results[0]['page']} of {results[0]['source']}: present what that page says, citing the document and page.)"}
                     ],
                     temperature=0.0,
                     max_tokens=2500,
