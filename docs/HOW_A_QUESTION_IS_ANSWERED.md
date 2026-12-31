@@ -303,7 +303,7 @@ The database holds several editions (2077–2082 directives, 2024 and 2025 repor
   3. if nothing was found, matches the retrieved pages against the answer text;
   4. if still nothing, falls back to the top search result.
   Then sorts them (matching document/year first, then order of appearance).
-* **The panel:** `render_right_sources_panel()` in `app.py`. PDF links point to `app/static/<file>#page=N` (on the online demo branch) or `/app/static/<file>#page=N` (on the local branch); Streamlit serves the PDFs from the `static/` folder.
+* **The panel:** `render_right_sources_panel()` in `app.py`. **"Open Page N ↗"** opens the **whole PDF at page N** in the bundled **PDF.js viewer** (Mozilla's free viewer, in `static/pdfviewer/`), using a link like `app/static/pdfviewer/web/viewer.html?file=../../Unified_directive_2082.pdf#page=142` (made by `pdf_page_link()`). The browsers' own PDF viewers are not used because Chrome and Edge often ignore `#page=N` and open page 1. Streamlit serves the PDFs and the viewer from the `static/` folder, which holds copies of the PDFs in `File_System/`.
 * The finished answer, its sources and the related pages are saved in `st.session_state.messages`, so they stay visible while the tab is open.
 
 ### Step 12: Save the question in the log
