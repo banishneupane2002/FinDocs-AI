@@ -267,7 +267,10 @@ def hybrid_search(user_query: str, table, model, translated_terms: str = "", sel
     kw_pri = extract_meaningful_keywords(user_query)
     q_lower = user_query.lower()
     for lex_k, synonyms in BANKING_DOMAIN_LEXICON.items():
-        if lex_k in q_lower or lex_k in kw_pri:
+        # English keys match whole words only ("pan" must not fire inside "company")
+        hit = (re.search(rf"(?<![a-z0-9]){re.escape(lex_k)}(?![a-z0-9])", q_lower) if lex_k.isascii()
+               else lex_k in q_lower)
+        if hit or lex_k in kw_pri:
             for syn in synonyms:
                 kw_pri.update(extract_meaningful_keywords(syn))
 
@@ -732,6 +735,9 @@ def is_specific_query(query: str) -> bool:
     """
     clean_q = split_glued_words(query.strip())
     q_lower = clean_q.lower()
+    # A question naming a directive number ("Directiveno8", "directive 16", "निर्देशन नं. ८") is specific
+    if extract_target_directive_number(clean_q):
+        return True
     # An abbreviation typed in capitals (TTR, SLR, IBFT, ALM) names one specific concept, alone or
     # with other words ("ALM policy"). Topics with a curated card (e.g. "kyc") keep their card.
     if re.search(r'(?<![\w])[A-Z][A-Z0-9/&-]{1,5}(?![\w])', clean_q) and not any(

@@ -262,5 +262,41 @@
  "कर्णाली प्रदेशमा फाइनान्स कम्पनीको शाखा संख्या कति छ?": {
   "search_query": "कर्णाली प्रदेशमा फाइनान्स कम्पनीको शाखा संख्या कति छ?",
   "terms": "Finance Companies, Karnali Province, Province-wise Branch Network, Total branches"
+ },
+ "about pan needing in FD": {
+  "search_query": "about pan needing in FD",
+  "terms": "PAN, बचत तथा जम्मा खाता, ग्राहक पहिचान"
+ },
+ "fixed deposit ko lagi pan chahinxa. kati fixed deposit huda chahinxa": {
+  "search_query": "fixed deposit ko lagi pan chahinxa. kati fixed deposit huda chahinxa",
+  "terms": "नियत जम्मा, न्यूनतम रकम"
+ },
+ "directive 16 ko 3 ko 8": {
+  "search_query": "directive 16 ko 3 ko 8",
+  "terms": "निर्देश १६, खण्ड ३, उपखण्ड ८"
+ },
+ "What is capital adequacy ratio required for a finance company?": {
+  "search_query": "What is capital adequacy ratio required for a finance company?",
+  "terms": "Capital Adequacy Framework, वित्तीय संस्था, पुँजी पर्याप्तता अनुपात"
+ },
+ "when will be institutional account shall be change to dormancy": {
+  "search_query": "when will be institutional account shall be change to dormancy",
+  "terms": "संस्थागत खाता, निष्क्रिय खाता, निष्क्रिय"
+ },
+ "dormant period for institution": {
+  "search_query": "dormant period for institution",
+  "terms": "निष्क्रिय अवधि"
+ },
+ "emoney limit": {
+  "search_query": "emoney limit",
+  "terms": "विद्युतीय मौद्रिक सेवा, अधिकतम सीमा"
+ },
+ "e-money limit": {
+  "search_query": "e-money limit",
+  "terms": "विद्युतीय मौद्रिक सीमा, वालेट"
+ },
+ "compare atm limit of year 2081 and 2082": {
+  "search_query": "compare atm limit of year 2081 and 2082",
+  "terms": "एटीएम, नगद झिक्ने अधिकतम सीमा, २०८१, २०८२"
  }
 }

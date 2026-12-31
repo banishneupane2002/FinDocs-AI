@@ -48,6 +48,11 @@ FAMILIES = {
     "SHEET_AGENT":   (PD, r"फुकुवा भएको कम्तीमा ३ वर्ष", r"directive_20"),
     "SHEET_NPL25":   (r"Annual_Report_2025", r"11\.34", r"Annual_Report"),
     "SHEET_KARNALI": (r"Annual_Report_2025", r"21 DB branches and 3 FC branches", r"Annual_Report"),
+    # From the Google Sheet question log (Dec 2026); answers verified in the PDFs
+    "PAN_FD":      (UD, r"५० लाख भन्दा बढीको मुद्दती निक्षेप.{0,80}स्थायी लेखा नम्बर", r"Unified"),
+    "CAR_FC":      (UD, r"Tier 1 \(core\) capital of not less than 6 percent|capital fund of not less than 10 percent", r"Unified"),
+    "DORMANT":     (UD, r"कल खाता र चल्ती खाताको हकमा १ (?:बर्ष|वर्ष)", r"Unified"),
+    "ATM_2081":    (r"^directive_2081", r"(नगद झिक्ने|ATM).{0,400}(१ लाख|१,००,०००)", r"directive_20"),
     # Reported by the user (answer on p246 table; also p222/p267 text)
     "RW_FOREIGN": (UD, r"(?i)foreign\s+government\S*\s+and\s+(?:their\s+)?central\s+banks?.{0,120}(?:ECA|\d+\s?%)", r"Unified"),
 }
@@ -121,6 +126,16 @@ CASES = [
     ("SHEET_AGENT", "sheet", "Cooling-off period required for blacklisted agent?"),
     ("SHEET_NPL25", "sheet", "NPL ratio of Finance Companies in 2024/25 report?"),
     ("SHEET_KARNALI", "sheet", "कर्णाली प्रदेशमा फाइनान्स कम्पनीको शाखा संख्या कति छ?"),
+    # Google Sheet question log, exact wording
+    ("PAN_FD", "log", "about pan needing in FD"),
+    ("PAN_FD", "log", "fixed deposit ko lagi pan chahinxa. kati fixed deposit huda chahinxa"),
+    ("PAN_FD", "log", "directive 16 ko 3 ko 8"),
+    ("CAR_FC", "log", "What is capital adequacy ratio required for a finance company?"),
+    ("DORMANT", "log", "when will be institutional account shall be change to dormancy"),
+    ("DORMANT", "log", "dormant period for institution"),
+    ("WALLET", "log", "emoney limit"),
+    ("WALLET", "log", "e-money limit"),
+    ("ATM_2081", "log", "compare atm limit of year 2081 and 2082"),
 ]
 
 # Behaviour cases: vague, greeting and out-of-scope questions.
@@ -132,6 +147,7 @@ BEHAVIOUR = [
     ("interest rate", None), ("what about blacklist?", None),
     ("deposit rules for finance company", "answer"),
     ("ALMpolicy", "answer"), ("ALM policy", "answer"),   # from the Google Sheet log
+    ("Directiveno8", "answer"), ("nrb directive16", "answer"),   # from the Google Sheet log
     ("What is today's USD exchange rate?", None),
     ("Who is the CEO of Best Finance?", None),
     ("What is the fixed deposit interest rate at Best Finance?", None),

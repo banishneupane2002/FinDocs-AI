@@ -51,7 +51,7 @@ Throughout the guide we follow one example question:
   3. Translate key words with Groq ................... expand_query_crosslingual()   ★ GROQ CALL 1
   4. Search the database 4 ways, combine scores ...... hybrid_search()               (your computer)
   5. Is the question too vague? → option card ........ detect_query_disambiguation() (your computer)
-  6. Balance pages for "compare 2080 vs 2082" ........ interleave_multi_year()       (your computer)
+  6. "compare 2081 vs 2082": search each year ........ search_for_question()         (your computer)
   7. Rebuild the best pages, trim, clean ............. build_page_context()          (your computer)
   8. Write the instructions for the AI ............... build_rag_prompt()            (your computer)
   9. Ask the AI to write the answer .................. call_groq_with_retry()         ★ GROQ CALL 2
@@ -252,9 +252,9 @@ The database holds several editions (2077–2082 directives, 2024 and 2025 repor
 * **When a card option is clicked:** its prepared question (for example *"deposit निर्देशन नं. 16"*) becomes the new question and the whole journey starts again from Step 1. The "निर्देशन नं. 16" part triggers the ×5 boost in Step 4e.
 * **A card costs no Groq tokens for the answer** (only Step 3 ran), and it is logged with status `card`.
 
-### Step 6: Balance comparison questions
-* **In simple words:** For *"compare the ATM limit in 2081 and 2082"*, make sure both years get pages, alternating 2081, 2082, 2081, 2082…, instead of one year taking all the space.
-* **In the code:** `interleave_multi_year()` in `core/context.py`. It only acts when Step 2 found two or more years.
+### Step 6: Comparison questions: search each year separately
+* **In simple words:** For *"compare the ATM limit in 2081 and 2082"*, searching all documents together lets the newest year crowd out the older one (Step 4d prefers the current edition). So each year is searched **on its own**, inside that year's documents, and the results are alternated 2081, 2082, 2081, 2082… The year numbers and words like *compare, between, vs, तुलना* are removed from these per-year searches, because each search already knows its year.
+* **In the code:** `search_for_question()` in `core/context.py`. For one year or no year it simply calls `hybrid_search()`; for two or more years (and no document chosen in the sidebar) it calls `hybrid_search()` once per year and merges the results.
 
 ### Step 7: Rebuild the pages the AI will read
 * **In simple words:** The search found *chunks*; the AI is given the *page* around each chunk so it sees the whole rule. Repeated text from overlapping chunks is removed, Preeti damage is cleaned again, very long pages are trimmed to the part around the match, and every page gets a label saying which document, page and directive it is.

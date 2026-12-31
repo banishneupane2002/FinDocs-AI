@@ -87,10 +87,6 @@
    "pages": [
     [
      "Unified_directive_2082.pdf",
-     171
-    ],
-    [
-     "Unified_directive_2082.pdf",
      26
     ],
     [
@@ -99,10 +95,14 @@
     ],
     [
      "Unified_directive_2082.pdf",
-     120
+     41
+    ],
+    [
+     "Annual_Report_2024.pdf",
+     10
     ]
    ],
-   "ctx_chars": 10921
+   "ctx_chars": 9636
   },
   {
    "family": "LTV_FHB",
@@ -589,26 +589,30 @@
    "style": "roman",
    "q": "wallet bata bank ma kati pathauna milcha",
    "status": "PARTIAL",
-   "note": "retrieved directive_2082.pdf:4,directive_2082.pdf:18,directive_2082.pdf:20",
+   "note": "retrieved directive_2082.pdf:18,directive_2082.pdf:48,directive_2082.pdf:47",
    "pages": [
     [
-     "Unified_directive_2082.pdf",
-     171
+     "directive_2082.pdf",
+     18
     ],
     [
-     "Unified_directive_2082.pdf",
-     187
+     "directive_2082.pdf",
+     48
     ],
     [
-     "Unified_directive_2082.pdf",
+     "directive_2082.pdf",
+     47
+    ],
+    [
+     "directive_2082.pdf",
      23
     ],
     [
      "Unified_directive_2082.pdf",
-     128
+     198
     ]
    ],
-   "ctx_chars": 10719
+   "ctx_chars": 8214
   },
   {
    "family": "OVERNIGHT",
@@ -903,12 +907,8 @@
    "style": "compare",
    "q": "Compare debit card daily cash withdrawal limit between 2081 and 2082",
    "status": "PASS",
-   "note": "directive_2082.pdf:20",
+   "note": "directive_2082.pdf:20,directive_2082.pdf:22",
    "pages": [
-    [
-     "Unified_directive_2082.pdf",
-     190
-    ],
     [
      "directive_2081.pdf",
      20
@@ -918,11 +918,19 @@
      20
     ],
     [
-     "Unified_directive_2082.pdf",
-     17
+     "directive_2081.pdf",
+     22
+    ],
+    [
+     "directive_2082.pdf",
+     22
+    ],
+    [
+     "directive_2081.pdf",
+     45
     ]
    ],
-   "ctx_chars": 9140
+   "ctx_chars": 9320
   },
   {
    "family": "NPL_FC24",
@@ -1131,14 +1139,14 @@
    "style": "en",
    "q": "When was Nepal Bank Limited established?",
    "status": "PASS",
-   "note": "Annual_Report_2024.pdf:11,Annual_Report_2025.pdf:11",
+   "note": "Annual_Report_2025.pdf:11,Annual_Report_2024.pdf:11",
    "pages": [
     [
-     "Annual_Report_2024.pdf",
+     "Annual_Report_2025.pdf",
      11
     ],
     [
-     "Annual_Report_2025.pdf",
+     "Annual_Report_2024.pdf",
      11
     ],
     [
@@ -1147,10 +1155,10 @@
     ],
     [
      "Unified_directive_2082.pdf",
-     7
+     203
     ]
    ],
-   "ctx_chars": 9873
+   "ctx_chars": 10731
   },
   {
    "family": "SOL_2080",
@@ -1541,10 +1549,10 @@
     ],
     [
      "Unified_directive_2082.pdf",
-     126
+     55
     ]
    ],
-   "ctx_chars": 9601
+   "ctx_chars": 9594
   },
   {
    "family": "SHEET_MARGIN",
@@ -1795,6 +1803,244 @@
     ]
    ],
    "ctx_chars": 10129
+  },
+  {
+   "family": "PAN_FD",
+   "style": "log",
+   "q": "about pan needing in FD",
+   "status": "PASS",
+   "note": "Unified_directive_2082.pdf:139",
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     139
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     135
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     27
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     133
+    ]
+   ],
+   "ctx_chars": 10839
+  },
+  {
+   "family": "PAN_FD",
+   "style": "log",
+   "q": "fixed deposit ko lagi pan chahinxa. kati fixed deposit huda chahinxa",
+   "status": "PASS",
+   "note": "Unified_directive_2082.pdf:139",
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     139
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     135
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     27
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     143
+    ]
+   ],
+   "ctx_chars": 10851
+  },
+  {
+   "family": "PAN_FD",
+   "style": "log",
+   "q": "directive 16 ko 3 ko 8",
+   "status": "PARTIAL",
+   "note": "retrieved Unified_directive_2082.pdf:145,Unified_directive_2082.pdf:138,Unified_directive_2082.pdf:142",
+   "pages": [
+    [
+     "directive_2082.pdf",
+     87
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     145
+    ],
+    [
+     "directive_2082.pdf",
+     86
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     138
+    ]
+   ],
+   "ctx_chars": 8818
+  },
+  {
+   "family": "CAR_FC",
+   "style": "log",
+   "q": "What is capital adequacy ratio required for a finance company?",
+   "status": "PASS",
+   "note": "Unified_directive_2082.pdf:265",
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     265
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     260
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     202
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     203
+    ]
+   ],
+   "ctx_chars": 10867
+  },
+  {
+   "family": "DORMANT",
+   "style": "log",
+   "q": "when will be institutional account shall be change to dormancy",
+   "status": "PASS",
+   "note": "Unified_directive_2082.pdf:139",
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     139
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     411
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     15
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     447
+    ]
+   ],
+   "ctx_chars": 9479
+  },
+  {
+   "family": "DORMANT",
+   "style": "log",
+   "q": "dormant period for institution",
+   "status": "PASS",
+   "note": "Unified_directive_2082.pdf:139",
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     15
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     139
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     143
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     8
+    ]
+   ],
+   "ctx_chars": 10786
+  },
+  {
+   "family": "WALLET",
+   "style": "log",
+   "q": "emoney limit",
+   "status": "PASS",
+   "note": "directive_2082.pdf:21",
+   "pages": [
+    [
+     "directive_2082.pdf",
+     17
+    ],
+    [
+     "directive_2082.pdf",
+     21
+    ],
+    [
+     "directive_2082.pdf",
+     3
+    ],
+    [
+     "directive_2082.pdf",
+     18
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     169
+    ]
+   ],
+   "ctx_chars": 10420
+  },
+  {
+   "family": "WALLET",
+   "style": "log",
+   "q": "e-money limit",
+   "status": "PASS",
+   "note": "directive_2082.pdf:21",
+   "pages": [
+    [
+     "directive_2082.pdf",
+     21
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     49
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     54
+    ],
+    [
+     "Unified_directive_2081.pdf",
+     34
+    ]
+   ],
+   "ctx_chars": 9748
+  },
+  {
+   "family": "ATM_2081",
+   "style": "log",
+   "q": "compare atm limit of year 2081 and 2082",
+   "status": "PASS",
+   "note": "directive_2081.pdf:20",
+   "pages": [
+    [
+     "directive_2081.pdf",
+     20
+    ],
+    [
+     "directive_2082.pdf",
+     20
+    ],
+    [
+     "directive_2081.pdf",
+     5
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     54
+    ]
+   ],
+   "ctx_chars": 8280
   }
  ],
  "behaviour": [
@@ -2015,6 +2261,50 @@
     [
      "Annual_Report_2025.pdf",
      49
+    ]
+   ]
+  },
+  {
+   "q": "Directiveno8",
+   "expect": "answer",
+   "got": "answer",
+   "card_type": null,
+   "options": [],
+   "option_checks": [],
+   "pages": [
+    [
+     "directive_2082.pdf",
+     33
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     87
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     84
+    ]
+   ]
+  },
+  {
+   "q": "nrb directive16",
+   "expect": "answer",
+   "got": "answer",
+   "card_type": null,
+   "options": [],
+   "option_checks": [],
+   "pages": [
+    [
+     "directive_2082.pdf",
+     87
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     145
+    ],
+    [
+     "directive_2082.pdf",
+     85
     ]
    ]
   },

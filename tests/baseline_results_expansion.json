@@ -98,11 +98,11 @@
      41
     ],
     [
-     "Unified_directive_2082.pdf",
-     171
+     "Unified_directive_2081.pdf",
+     37
     ]
    ],
-   "ctx_chars": 10876
+   "ctx_chars": 10907
   },
   {
    "family": "LTV_FHB",
@@ -336,7 +336,7 @@
      34
     ]
    ],
-   "ctx_chars": 10184
+   "ctx_chars": 10183
   },
   {
    "family": "CRR",
@@ -362,7 +362,7 @@
      425
     ]
    ],
-   "ctx_chars": 10507
+   "ctx_chars": 10508
   },
   {
    "family": "CRR",
@@ -388,7 +388,7 @@
      110
     ]
    ],
-   "ctx_chars": 10450
+   "ctx_chars": 10451
   },
   {
    "family": "CRR",
@@ -414,7 +414,7 @@
      198
     ]
    ],
-   "ctx_chars": 10470
+   "ctx_chars": 10471
   },
   {
    "family": "CRR",
@@ -440,7 +440,7 @@
      373
     ]
    ],
-   "ctx_chars": 10520
+   "ctx_chars": 10521
   },
   {
    "family": "SLR",
@@ -466,7 +466,7 @@
      425
     ]
    ],
-   "ctx_chars": 9994
+   "ctx_chars": 10013
   },
   {
    "family": "SLR",
@@ -518,7 +518,7 @@
      186
     ]
    ],
-   "ctx_chars": 9931
+   "ctx_chars": 9933
   },
   {
    "family": "WALLET",
@@ -548,7 +548,7 @@
      23
     ]
    ],
-   "ctx_chars": 9983
+   "ctx_chars": 9984
   },
   {
    "family": "WALLET",
@@ -585,7 +585,7 @@
    "style": "roman",
    "q": "wallet bata bank ma kati pathauna milcha",
    "status": "PARTIAL",
-   "note": "retrieved directive_2082.pdf:18,directive_2082.pdf:20,directive_2082.pdf:22",
+   "note": "retrieved directive_2082.pdf:18,directive_2082.pdf:22,directive_2082.pdf:20",
    "pages": [
     [
      "directive_2082.pdf",
@@ -593,18 +593,18 @@
     ],
     [
      "directive_2082.pdf",
-     20
-    ],
-    [
-     "Unified_directive_2082.pdf",
-     171
+     22
     ],
     [
      "directive_2082.pdf",
-     22
+     20
+    ],
+    [
+     "directive_2082.pdf",
+     35
     ]
    ],
-   "ctx_chars": 8881
+   "ctx_chars": 8380
   },
   {
    "family": "OVERNIGHT",
@@ -630,7 +630,7 @@
      180
     ]
    ],
-   "ctx_chars": 9963
+   "ctx_chars": 9965
   },
   {
    "family": "OVERNIGHT",
@@ -656,7 +656,7 @@
      193
     ]
    ],
-   "ctx_chars": 9069
+   "ctx_chars": 9070
   },
   {
    "family": "IBFT",
@@ -708,7 +708,7 @@
      10
     ]
    ],
-   "ctx_chars": 8782
+   "ctx_chars": 8785
   },
   {
    "family": "CCTV",
@@ -738,7 +738,7 @@
      20
     ]
    ],
-   "ctx_chars": 9517
+   "ctx_chars": 9519
   },
   {
    "family": "CCTV",
@@ -768,7 +768,7 @@
      21
     ]
    ],
-   "ctx_chars": 9517
+   "ctx_chars": 9519
   },
   {
    "family": "TTR",
@@ -880,7 +880,7 @@
      180
     ]
    ],
-   "ctx_chars": 8453
+   "ctx_chars": 8455
   },
   {
    "family": "ATM_2082",
@@ -890,10 +890,6 @@
    "note": "directive_2082.pdf:20",
    "pages": [
     [
-     "Unified_directive_2082.pdf",
-     17
-    ],
-    [
      "directive_2081.pdf",
      20
     ],
@@ -902,11 +898,19 @@
      20
     ],
     [
-     "Unified_directive_2082.pdf",
-     180
+     "directive_2081.pdf",
+     45
+    ],
+    [
+     "directive_2082.pdf",
+     45
+    ],
+    [
+     "directive_2081.pdf",
+     47
     ]
    ],
-   "ctx_chars": 9187
+   "ctx_chars": 6567
   },
   {
    "family": "NPL_FC24",
@@ -1130,7 +1134,7 @@
      89
     ]
    ],
-   "ctx_chars": 10272
+   "ctx_chars": 10276
   },
   {
    "family": "SOL_2080",
@@ -1156,7 +1160,7 @@
      177
     ]
    ],
-   "ctx_chars": 9246
+   "ctx_chars": 9248
   },
   {
    "family": "SOL",
@@ -1208,7 +1212,7 @@
      425
     ]
    ],
-   "ctx_chars": 9647
+   "ctx_chars": 9648
   },
   {
    "family": "RW_RESI",
@@ -1312,7 +1316,7 @@
      223
     ]
    ],
-   "ctx_chars": 9865
+   "ctx_chars": 9888
   },
   {
    "family": "MOBILE_LIMIT",
@@ -1338,7 +1342,7 @@
      23
     ]
    ],
-   "ctx_chars": 8215
+   "ctx_chars": 8219
   },
   {
    "family": "MOBILE_LIMIT",
@@ -1364,7 +1368,7 @@
      88
     ]
    ],
-   "ctx_chars": 8480
+   "ctx_chars": 8486
   },
   {
    "family": "MOBILE_LIMIT",
@@ -1394,7 +1398,7 @@
      409
     ]
    ],
-   "ctx_chars": 8298
+   "ctx_chars": 8303
   },
   {
    "family": "SHEET_SOL",
@@ -1498,7 +1502,7 @@
      152
     ]
    ],
-   "ctx_chars": 9504
+   "ctx_chars": 9505
   },
   {
    "family": "SHEET_PENALTY",
@@ -1525,10 +1529,10 @@
     ],
     [
      "Unified_directive_2082.pdf",
-     126
+     153
     ]
    ],
-   "ctx_chars": 9868
+   "ctx_chars": 9906
   },
   {
    "family": "SHEET_MARGIN",
@@ -1580,7 +1584,7 @@
      91
     ]
    ],
-   "ctx_chars": 8327
+   "ctx_chars": 8365
   },
   {
    "family": "DIR_LOAN",
@@ -1666,7 +1670,7 @@
      89
     ]
    ],
-   "ctx_chars": 10444
+   "ctx_chars": 10446
   },
   {
    "family": "WALLET",
@@ -1692,7 +1696,7 @@
      194
     ]
    ],
-   "ctx_chars": 8792
+   "ctx_chars": 8791
   },
   {
    "family": "SHEET_AGENT",
@@ -1779,6 +1783,248 @@
     ]
    ],
    "ctx_chars": 9930
+  },
+  {
+   "family": "PAN_FD",
+   "style": "log",
+   "q": "about pan needing in FD",
+   "status": "PASS",
+   "note": "Unified_directive_2082.pdf:139",
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     139
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     166
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     135
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     27
+    ]
+   ],
+   "ctx_chars": 10892
+  },
+  {
+   "family": "PAN_FD",
+   "style": "log",
+   "q": "fixed deposit ko lagi pan chahinxa. kati fixed deposit huda chahinxa",
+   "status": "PASS",
+   "note": "Unified_directive_2082.pdf:139",
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     133
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     27
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     180
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     139
+    ]
+   ],
+   "ctx_chars": 10875
+  },
+  {
+   "family": "PAN_FD",
+   "style": "log",
+   "q": "directive 16 ko 3 ko 8",
+   "status": "PARTIAL",
+   "note": "retrieved Unified_directive_2082.pdf:145,Unified_directive_2082.pdf:138,Unified_directive_2082.pdf:142",
+   "pages": [
+    [
+     "directive_2082.pdf",
+     85
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     145
+    ],
+    [
+     "directive_2082.pdf",
+     87
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     138
+    ]
+   ],
+   "ctx_chars": 8840
+  },
+  {
+   "family": "CAR_FC",
+   "style": "log",
+   "q": "What is capital adequacy ratio required for a finance company?",
+   "status": "PASS",
+   "note": "Unified_directive_2082.pdf:265",
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     203
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     265
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     260
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     143
+    ]
+   ],
+   "ctx_chars": 10861
+  },
+  {
+   "family": "DORMANT",
+   "style": "log",
+   "q": "when will be institutional account shall be change to dormancy",
+   "status": "PASS",
+   "note": "Unified_directive_2082.pdf:139",
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     139
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     407
+    ],
+    [
+     "directive_2082.pdf",
+     56
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     411
+    ],
+    [
+     "Unified_directive_2081.pdf",
+     136
+    ]
+   ],
+   "ctx_chars": 10878
+  },
+  {
+   "family": "DORMANT",
+   "style": "log",
+   "q": "dormant period for institution",
+   "status": "PARTIAL",
+   "note": "retrieved Unified_directive_2082.pdf:15,Unified_directive_2082.pdf:16,Unified_directive_2082.pdf:10",
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     15
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     16
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     10
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     85
+    ]
+   ],
+   "ctx_chars": 10904
+  },
+  {
+   "family": "WALLET",
+   "style": "log",
+   "q": "emoney limit",
+   "status": "PASS",
+   "note": "directive_2082.pdf:21",
+   "pages": [
+    [
+     "directive_2082.pdf",
+     17
+    ],
+    [
+     "directive_2082.pdf",
+     3
+    ],
+    [
+     "directive_2082.pdf",
+     22
+    ],
+    [
+     "directive_2082.pdf",
+     21
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     33
+    ]
+   ],
+   "ctx_chars": 10435
+  },
+  {
+   "family": "WALLET",
+   "style": "log",
+   "q": "e-money limit",
+   "status": "PASS",
+   "note": "directive_2082.pdf:21",
+   "pages": [
+    [
+     "directive_2082.pdf",
+     21
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     36
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     49
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     54
+    ]
+   ],
+   "ctx_chars": 9720
+  },
+  {
+   "family": "ATM_2081",
+   "style": "log",
+   "q": "compare atm limit of year 2081 and 2082",
+   "status": "PASS",
+   "note": "directive_2081.pdf:20",
+   "pages": [
+    [
+     "directive_2081.pdf",
+     20
+    ],
+    [
+     "directive_2082.pdf",
+     20
+    ],
+    [
+     "directive_2081.pdf",
+     7
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     33
+    ]
+   ],
+   "ctx_chars": 8317
   }
  ],
  "behaviour": [
@@ -1955,6 +2201,94 @@
     [
      "Unified_directive_2082.pdf",
      27
+    ]
+   ]
+  },
+  {
+   "q": "ALMpolicy",
+   "expect": "answer",
+   "got": "answer",
+   "card_type": null,
+   "options": [],
+   "option_checks": [],
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     239
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     283
+    ],
+    [
+     "Annual_Report_2025.pdf",
+     49
+    ]
+   ]
+  },
+  {
+   "q": "ALM policy",
+   "expect": "answer",
+   "got": "answer",
+   "card_type": null,
+   "options": [],
+   "option_checks": [],
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     239
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     283
+    ],
+    [
+     "Annual_Report_2025.pdf",
+     49
+    ]
+   ]
+  },
+  {
+   "q": "Directiveno8",
+   "expect": "answer",
+   "got": "answer",
+   "card_type": null,
+   "options": [],
+   "option_checks": [],
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     87
+    ],
+    [
+     "directive_2082.pdf",
+     33
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     84
+    ]
+   ]
+  },
+  {
+   "q": "nrb directive16",
+   "expect": "answer",
+   "got": "answer",
+   "card_type": null,
+   "options": [],
+   "option_checks": [],
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     145
+    ],
+    [
+     "directive_2082.pdf",
+     87
+    ],
+    [
+     "directive_2082.pdf",
+     85
     ]
    ]
   },

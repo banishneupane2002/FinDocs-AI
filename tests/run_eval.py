@@ -33,7 +33,7 @@ sys.path.insert(0, os.path.join(ROOT, "tests"))
 import lancedb
 from sentence_transformers import SentenceTransformer
 from core import build_document_year_map, hybrid_search, detect_query_disambiguation
-from core.context import route_query, interleave_multi_year, build_page_context
+from core.context import route_query, search_for_question, build_page_context
 from core.routing import get_directive_for_page
 from eval_cases import FAMILIES, CASES, BEHAVIOUR
 
@@ -56,11 +56,10 @@ def build_context(question):
     Default mode: no query translation. --expansion: the recorded Groq translation for this question."""
     matched_years, effective_doc, _, search_query = route_query(question, doc_year_map)
     translated = EXPANSIONS.get(question, {}).get("terms", "") if EXPANSION_MODE else ""
-    results = hybrid_search(search_query, table, model, translated_terms=translated, selected_doc=effective_doc, top_k=8)
+    results = search_for_question(search_query, table, model, translated, effective_doc, matched_years, doc_year_map, top_k=8)
     is_amb, info = detect_query_disambiguation(question, results, selected_cat="all", table=table)
     if is_amb and info:
         return {"card": info, "context": "", "pages": [], "results": [(r["source"], int(r["page"])) for r in results]}
-    results = interleave_multi_year(results, matched_years, doc_year_map)
     context, page_map = build_page_context(results, table)
     return {"card": None, "context": context, "pages": [(s, int(p)) for s, p in page_map.keys()],
             "results": [(r["source"], int(r["page"])) for r in results]}

@@ -7,7 +7,7 @@ and without any Groq calls.
 
 from core.preeti import decode_preeti_text
 from core.routing import (extract_query_years, clean_query_for_search, get_unified_directive_for_page,
-                          split_glued_words)
+                          split_glued_words, to_devanagari_digits)
 from core.ingestion import categorize_file
 
 # Total context budget sent to the LLM (protects the Groq tokens-per-minute limit).
@@ -68,6 +68,44 @@ def route_query(active_query: str, doc_year_map: dict, selected_doc="All Documen
         search_query = active_query
     search_query = split_glued_words(search_query)   # "ALMpolicy" -> "ALM policy"
     return matched_years, effective_doc, routed_badge, search_query
+
+
+def search_for_question(search_query: str, table, model, translated_terms: str, effective_doc,
+                        matched_years: set, doc_year_map: dict, top_k: int = 8) -> list:
+    """Runs the hybrid search. A comparison across several years ("2081 and 2082") is searched once
+    PER YEAR, inside that year's own documents, and the results are alternated, so every year gets
+    pages. (Searched together, the recency preference let the newest year crowd out the others.)"""
+    from core.search import hybrid_search
+    if len(matched_years) > 1 and effective_doc is None:
+        import re
+        # Each per-year search already knows its year: drop the years and comparison words
+        # ("compare", "between", "vs", "तुलना") so they do not add noise to the search.
+        core_query = search_query
+        for yr in matched_years:
+            core_query = re.sub(rf"(?:20\d\d[/-])?{yr}|{to_devanagari_digits(yr)}", " ", core_query)
+        core_query = re.sub(r"(?i)\b(?:compare|comparison|between|versus|vs\.?|year|years|and|of)\b|तुलना|बीच|र\b",
+                            " ", core_query)
+        core_query = re.sub(r"\s+", " ", core_query).strip() or search_query
+        per_year = []
+        for yr in sorted(matched_years):
+            covering = [d for d, yrs in doc_year_map.items() if yr in yrs]
+            primary = [d for d in covering if str(yr) in d]
+            docs = primary or covering
+            if docs:
+                per_year.append(hybrid_search(core_query, table, model, translated_terms=translated_terms,
+                                              selected_doc=docs, top_k=max(2, top_k // len(matched_years))))
+        if per_year:
+            merged, seen = [], set()
+            for i in range(max(len(r) for r in per_year)):
+                for r in per_year:
+                    if i < len(r):
+                        key = (r[i]["source"], r[i]["page"])
+                        if key not in seen:
+                            seen.add(key)
+                            merged.append(r[i])
+            return merged
+    return hybrid_search(search_query, table, model, translated_terms=translated_terms,
+                         selected_doc=effective_doc, top_k=top_k)
 
 
 def interleave_multi_year(results: list, matched_years: set, doc_year_map: dict) -> list:
