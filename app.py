@@ -155,23 +155,6 @@ def open_pdf_at_page(pdf_name: str, page: int):
     except Exception as e:
         st.error(f"Error opening document: {e}")
 
-@st.cache_data(max_entries=64, show_spinner=False)
-def render_pdf_page_png(pdf_name: str, page: int):
-    """One PDF page as a PNG image, shown inside the app. Works the same in every browser
-    (Edge's PDF viewer often ignores '#page=N' and opens page 1). None if unavailable."""
-    try:
-        import pymupdf
-        path = os.path.join("File_System", pdf_name)
-        if not os.path.exists(path):
-            return None
-        with pymupdf.open(path) as doc:
-            if not 1 <= int(page) <= len(doc):
-                return None
-            return doc[int(page) - 1].get_pixmap(dpi=110).tobytes("png")
-    except Exception:
-        return None
-
-
 def single_page_link(pdf_name: str, page: int) -> str:
     """Path (under app/static/) of a one-page PDF containing just this page, created once in
     static/_pages/. Browsers such as Chrome and Edge often ignore '#page=N' and open page 1;
@@ -349,14 +332,6 @@ def render_right_sources_panel(active_msg=None, key_prefix="rs"):
                             key=f"{key_prefix}_full_{idx}_{pg_num}"
                         )
 
-                    # The exact page, shown here in the app (does not depend on the browser's PDF viewer)
-                    if str(src_name).lower().endswith(".pdf"):
-                        with st.expander(f"View page {pg_num} here", key=f"{key_prefix}_page_{idx}_{pg_num}", expanded=(idx == 0)):
-                            page_png = render_pdf_page_png(src_name, pg_num)
-                            if page_png:
-                                st.image(page_png, width="stretch")
-                            else:
-                                st.caption("Page preview not available.")
 
                     if snippet_text:
                         with st.expander("View extracted text", key=f"{key_prefix}_exp_{idx}_{pg_num}", expanded=False):
