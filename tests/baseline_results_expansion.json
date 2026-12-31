@@ -2025,6 +2025,78 @@
     ]
    ],
    "ctx_chars": 8317
+  },
+  {
+   "family": "PAGE85_UD",
+   "style": "page",
+   "q": "page 85 (एकीकृत निर्देशन)",
+   "status": "PASS",
+   "note": "Unified_directive_2082.pdf:85",
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     85
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     86
+    ]
+   ],
+   "ctx_chars": 5423
+  },
+  {
+   "family": "PAGE86_UD",
+   "style": "page",
+   "q": "pg 86 unified directive",
+   "status": "PASS",
+   "note": "Unified_directive_2082.pdf:86,Unified_directive_2082.pdf:87",
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     86
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     87
+    ]
+   ],
+   "ctx_chars": 3239
+  },
+  {
+   "family": "PAGE85_UD",
+   "style": "page",
+   "q": "एकीकृत निर्देशनको पृष्ठ ८५ मा के छ?",
+   "status": "PASS",
+   "note": "Unified_directive_2082.pdf:85",
+   "pages": [
+    [
+     "Unified_directive_2082.pdf",
+     85
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     86
+    ]
+   ],
+   "ctx_chars": 5423
+  },
+  {
+   "family": "PAGE21_PD",
+   "style": "page",
+   "q": "page 21 of payment directive",
+   "status": "PASS",
+   "note": "directive_2082.pdf:21",
+   "pages": [
+    [
+     "directive_2082.pdf",
+     21
+    ],
+    [
+     "directive_2082.pdf",
+     22
+    ]
+   ],
+   "ctx_chars": 3872
   }
  ],
  "behaviour": [
@@ -2265,8 +2337,8 @@
      33
     ],
     [
-     "Unified_directive_2082.pdf",
-     84
+     "directive_2082.pdf",
+     37
     ]
    ]
   },
@@ -2279,18 +2351,44 @@
    "option_checks": [],
    "pages": [
     [
-     "Unified_directive_2082.pdf",
-     145
-    ],
-    [
      "directive_2082.pdf",
      87
+    ],
+    [
+     "Unified_directive_2082.pdf",
+     145
     ],
     [
      "directive_2082.pdf",
      85
     ]
    ]
+  },
+  {
+   "q": "page 85",
+   "expect": "card",
+   "got": "card",
+   "card_type": "page_request",
+   "options": [
+    "एकीकृत निर्देशन (Unified Directives 2082): page 85",
+    "भुक्तानी प्रणाली निर्देशन (Payment Directives 2082): page 85",
+    "वार्षिक / सुपरीवेक्षण प्रतिवेदन (Annual Report 2025): page 85"
+   ],
+   "option_checks": [],
+   "pages": []
+  },
+  {
+   "q": "pg 86",
+   "expect": "card",
+   "got": "card",
+   "card_type": "page_request",
+   "options": [
+    "एकीकृत निर्देशन (Unified Directives 2082): page 86",
+    "भुक्तानी प्रणाली निर्देशन (Payment Directives 2082): page 86",
+    "वार्षिक / सुपरीवेक्षण प्रतिवेदन (Annual Report 2025): page 86"
+   ],
+   "option_checks": [],
+   "pages": []
   },
   {
    "q": "What is today's USD exchange rate?",

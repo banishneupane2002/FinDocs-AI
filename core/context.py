@@ -5,6 +5,9 @@ Kept free of Streamlit so the exact production logic can be exercised by tests/ 
 and without any Groq calls.
 """
 
+import os
+import re
+
 from core.preeti import decode_preeti_text
 from core.routing import (extract_query_years, clean_query_for_search, get_unified_directive_for_page,
                           split_glued_words, to_devanagari_digits)
@@ -70,6 +73,73 @@ def route_query(active_query: str, doc_year_map: dict, selected_doc="All Documen
     return matched_years, effective_doc, routed_badge, search_query
 
 
+# "page 85", "pg 86", "pg86", "p. 85", "पृष्ठ ८५", "पेज ८५", "page no. 85"
+_PAGE_REQUEST_RE = re.compile(
+    r'(?i)(?:\bpage|\bpg\.?|\bp\.|पृष्ठ|पेज)\s*(?:no\.?|number|नं\.?)?\s*[:#-]?\s*([0-9०-९]{1,4})(?![0-9०-९])')
+_CATEGORY_PHRASE = {"unified": "एकीकृत निर्देशन", "payment": "भुक्तानी प्रणाली निर्देशन",
+                    "report": "सुपरीवेक्षण प्रतिवेदन"}
+
+
+def extract_page_request(question: str):
+    """The PDF page number the user asks for ("page 85", "पृष्ठ ८५"), or None."""
+    m = _PAGE_REQUEST_RE.search(question or "")
+    if not m:
+        return None
+    digits = "".join(str("०१२३४५६७८९".index(c)) if c in "०१२३४५६७८९" else c for c in m.group(1))
+    page = int(digits)
+    return page if 1 <= page <= 3000 else None
+
+
+def _doc_year(name: str) -> int:
+    m = re.search(r"(20\d\d)", name)
+    return int(m.group(1)) if m else 0
+
+
+def _page_chunks(table, doc: str, page: int) -> list:
+    try:
+        return table.search().where(f"source = '{doc}' AND page = {int(page)}").select(["text"]).to_pandas()["text"].tolist()
+    except Exception:
+        return []
+
+
+def plan_page_request(question: str, effective_doc, doc_year_map: dict, table):
+    """For "show me page N" questions, returns
+         ("pages", results)  - the exact PDF page N (and N+1) of the chosen document, no search needed
+         ("card",  info)     - the document is unknown: ask which document (newest edition of each kind)
+         None                - not a page request, or the page does not exist (use the normal search)
+    The document comes from routing (words in the question, a clicked card, a year, the sidebar);
+    if several editions match, the newest one is used. Page numbers are PDF page numbers, the same
+    numbers used in citations and by the "Open Page" button."""
+    page = extract_page_request(question)
+    if not page:
+        return None
+    if effective_doc is None:
+        from core.search import format_document_display_label
+        options = []
+        for cat in ("unified", "payment", "report", "other"):
+            docs = [d for d in doc_year_map if categorize_file(d) == cat]
+            if not docs:
+                continue
+            newest = max(docs, key=_doc_year)
+            hint = _CATEGORY_PHRASE.get(cat, os.path.splitext(newest)[0])
+            options.append({"label": f"{format_document_display_label(newest)}: page {page}",
+                            "category": cat, "query": f"page {page} ({hint})"})
+        return ("card", {"type": "page_request",
+                         "title": "कुन कागजातको पृष्ठ? (Which document?)",
+                         "message": f"पृष्ठ **{page}** कुन कागजातको हेर्न चाहनुहुन्छ? / Page **{page}** of which document?",
+                         "options": options})
+    candidates = [effective_doc] if isinstance(effective_doc, str) else list(effective_doc)
+    for doc in sorted(candidates, key=_doc_year, reverse=True):
+        chunks = _page_chunks(table, doc, page)
+        if chunks:
+            results = [{"source": doc, "page": page, "text": chunks[0]}]
+            nxt = _page_chunks(table, doc, page + 1)
+            if nxt:
+                results.append({"source": doc, "page": page + 1, "text": nxt[0]})
+            return ("pages", results)
+    return None
+
+
 def search_for_question(search_query: str, table, model, translated_terms: str, effective_doc,
                         matched_years: set, doc_year_map: dict, top_k: int = 8) -> list:
     """Runs the hybrid search. A comparison across several years ("2081 and 2082") is searched once
@@ -77,7 +147,6 @@ def search_for_question(search_query: str, table, model, translated_terms: str, 
     pages. (Searched together, the recency preference let the newest year crowd out the others.)"""
     from core.search import hybrid_search
     if len(matched_years) > 1 and effective_doc is None:
-        import re
         # Each per-year search already knows its year: drop the years and comparison words
         # ("compare", "between", "vs", "तुलना") so they do not add noise to the search.
         core_query = search_query

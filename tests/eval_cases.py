@@ -53,6 +53,10 @@ FAMILIES = {
     "CAR_FC":      (UD, r"Tier 1 \(core\) capital of not less than 6 percent|capital fund of not less than 10 percent", r"Unified"),
     "DORMANT":     (UD, r"कल खाता र चल्ती खाताको हकमा १ (?:बर्ष|वर्ष)", r"Unified"),
     "ATM_2081":    (r"^directive_2081", r"(नगद झिक्ने|ATM).{0,400}(१ लाख|१,००,०००)", r"directive_20"),
+    # Page requests ("page 85"): the exact PDF page must be given to the AI
+    "PAGE85_UD":  (r"^Unified_directive_2082\.pdf", r"सहायक कम्पनीले आफूले जारी गरेको", r"Unified"),
+    "PAGE86_UD":  (r"^Unified_directive_2082\.pdf", r"खारेजी र बचाउ|सहायक कम्पनी", r"Unified"),
+    "PAGE21_PD":  (PD, r"मोबाइल बैंकिङ्ग तथा वेब एप्लिकेशन", r"directive_20"),
     # Reported by the user (answer on p246 table; also p222/p267 text)
     "RW_FOREIGN": (UD, r"(?i)foreign\s+government\S*\s+and\s+(?:their\s+)?central\s+banks?.{0,120}(?:ECA|\d+\s?%)", r"Unified"),
 }
@@ -136,6 +140,10 @@ CASES = [
     ("WALLET", "log", "emoney limit"),
     ("WALLET", "log", "e-money limit"),
     ("ATM_2081", "log", "compare atm limit of year 2081 and 2082"),
+    ("PAGE85_UD", "page", "page 85 (एकीकृत निर्देशन)"),
+    ("PAGE86_UD", "page", "pg 86 unified directive"),
+    ("PAGE85_UD", "page", "एकीकृत निर्देशनको पृष्ठ ८५ मा के छ?"),
+    ("PAGE21_PD", "page", "page 21 of payment directive"),
 ]
 
 # Behaviour cases: vague, greeting and out-of-scope questions.
@@ -148,6 +156,7 @@ BEHAVIOUR = [
     ("deposit rules for finance company", "answer"),
     ("ALMpolicy", "answer"), ("ALM policy", "answer"),   # from the Google Sheet log
     ("Directiveno8", "answer"), ("nrb directive16", "answer"),   # from the Google Sheet log
+    ("page 85", "card"), ("pg 86", "card"),   # page number but no document -> "which document?" card
     ("What is today's USD exchange rate?", None),
     ("Who is the CEO of Best Finance?", None),
     ("What is the fixed deposit interest rate at Best Finance?", None),
