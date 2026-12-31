@@ -41,3 +41,7 @@ logs/
 
 # Streamlit secrets (Groq key, Google service-account key) -- never commit
 .streamlit/secrets.toml
+
+# One-page PDFs made for "Open Page N" links (static -> File_System locally)
+static/_pages/
+File_System/_pages/

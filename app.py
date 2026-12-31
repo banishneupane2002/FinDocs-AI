@@ -172,6 +172,33 @@ def render_pdf_page_png(pdf_name: str, page: int):
         return None
 
 
+def single_page_link(pdf_name: str, page: int) -> str:
+    """Path (under app/static/) of a one-page PDF containing just this page, created once in
+    static/_pages/. Browsers such as Chrome and Edge often ignore '#page=N' and open page 1;
+    a one-page file always shows the right page. Falls back to the full PDF with '#page=N'."""
+    full = f"{urllib.parse.quote(pdf_name)}#page={page}"
+    try:
+        import pymupdf
+        src = os.path.join("File_System", pdf_name)
+        if not pdf_name.lower().endswith(".pdf") or not os.path.exists(src):
+            return full
+        out_dir = os.path.join("static", "_pages")   # not scanned by INGEST.PY / the watcher
+        out_name = f"{os.path.splitext(pdf_name)[0]}_p{int(page)}.pdf"
+        out_path = os.path.join(out_dir, out_name)
+        if not os.path.exists(out_path):
+            os.makedirs(out_dir, exist_ok=True)
+            with pymupdf.open(src) as doc:
+                if not 1 <= int(page) <= len(doc):
+                    return full
+                one = pymupdf.open()
+                one.insert_pdf(doc, from_page=int(page) - 1, to_page=int(page) - 1)
+                one.save(out_path)
+                one.close()
+        return f"_pages/{urllib.parse.quote(out_name)}"
+    except Exception:
+        return full
+
+
 def render_right_sources_panel(active_msg=None, key_prefix="rs"):
     """Renders the Right Slide-Over Panel and shifts all Chatbot contents to the left."""
     cited_sources = active_msg.get("sources", []) if active_msg else []
@@ -306,12 +333,21 @@ def render_right_sources_panel(active_msg=None, key_prefix="rs"):
                     </div>
                     """, unsafe_allow_html=True)
 
-                    st.link_button(
-                        f"Open Page {pg_num} ↗", 
-                        f"/app/static/{safe_filename}#page={pg_num}",
-                        use_container_width=True,
-                        key=f"{key_prefix}_link_{idx}_{pg_num}"
-                    )
+                    col_open, col_full = st.columns([0.62, 0.38])
+                    with col_open:
+                        st.link_button(
+                            f"Open Page {pg_num} ↗",
+                            f"/app/static/{single_page_link(src_name, pg_num)}",
+                            use_container_width=True,
+                            key=f"{key_prefix}_link_{idx}_{pg_num}"
+                        )
+                    with col_full:
+                        st.link_button(
+                            "Full PDF ↗",
+                            f"/app/static/{safe_filename}#page={pg_num}",
+                            use_container_width=True,
+                            key=f"{key_prefix}_full_{idx}_{pg_num}"
+                        )
 
                     # The exact page, shown here in the app (does not depend on the browser's PDF viewer)
                     if str(src_name).lower().endswith(".pdf"):
@@ -367,8 +403,8 @@ def render_right_sources_panel(active_msg=None, key_prefix="rs"):
                             </div>
                             """, unsafe_allow_html=True)
                             st.link_button(
-                                f"Open Page {pg_num} ↗", 
-                                f"/app/static/{safe_filename}#page={pg_num}",
+                                f"Open Page {pg_num} ↗",
+                                f"/app/static/{single_page_link(src_name, pg_num)}",
                                 use_container_width=True,
                                 key=f"{key_prefix}_rem_{idx}_{pg_num}"
                             )
